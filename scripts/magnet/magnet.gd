@@ -22,6 +22,7 @@ var pole := ATTRACT
 var target: Node3D
 var board: Relic
 var trail := 0.0
+var jammed := false
 var hum: AudioStreamPlayer
 
 @onready var player: Player = get_parent()
@@ -49,7 +50,9 @@ func _physics_process(delta: float) -> void:
 		flip_pole()
 	if free and Input.is_action_just_pressed("ride"):
 		toggle_ride()
-	player.magnetic = free and not player.charging and not player.riding and not player.guarding and Input.is_action_pressed("magnet")
+	if not Input.is_action_pressed("magnet"):
+		jammed = false
+	player.magnetic = free and not jammed and not player.charging and not player.riding and not player.guarding and Input.is_action_pressed("magnet")
 	if player.magnetic:
 		use_field()
 	else:
@@ -96,6 +99,14 @@ func dress() -> void:
 	player.sprite.material_override.set_shader_parameter("glow_texture", load("res://art/characters/%s_glow.png" % look))
 
 
+## A heavy blow cuts the field until the button is pressed again.
+func jam() -> void:
+	jammed = true
+	player.magnetic = false
+	player.pull = Vector3.ZERO
+	aim_at(null)
+
+
 func flip_pole() -> void:
 	pole = -pole
 	player.floating_ride = pole == REPEL
@@ -124,6 +135,8 @@ func use_field() -> void:
 		target.magnetize(way.normalized() * (-CRATE_PULL if pole == ATTRACT else CRATE_PUSH))
 	elif target is Relic:
 		move_relic(target, way)
+	elif target is Guardian and pole == REPEL:
+		target.repel(get_physics_process_delta_time())
 	elif pole == REPEL or way.length() > 1.0:
 		player.pull = way.normalized() * PULL_SPEED * pole
 
@@ -177,6 +190,7 @@ func metals() -> Array[Node]:
 		if relic.era == Relic.Era.MEDIEVAL and not relic.held:
 			list.append(relic)
 	list.append_array(get_tree().get_nodes_in_group("anchors"))
+	list.append_array(get_tree().get_nodes_in_group("shields").filter(func(guard: Guardian) -> bool: return guard.is_metal()))
 	return list
 
 
@@ -260,7 +274,7 @@ func glide(delta: float) -> void:
 func ram() -> void:
 	for enemy: Enemy in get_tree().get_nodes_in_group("enemies"):
 		if enemy.alive and enemy.stun <= 0.0 and enemy.distance_to_player() < 0.95:
-			enemy.hit(1, player.global_position, 11.0, 0.7)
+			enemy.hit(1, player.global_position, 11.0, 0.7, "ride")
 
 
 func icon() -> AtlasTexture:

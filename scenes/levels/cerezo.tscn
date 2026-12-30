@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/guardian.tscn" id="80_guardian"]
 [ext_resource type="Script" path="res://scripts/levels/level.gd" id="1_c00gq"]
 [ext_resource type="Material" path="res://materials/grass.tres" id="2_pkxto"]
 [ext_resource type="Material" path="res://materials/cobble.tres" id="3_7mwh0"]
@@ -2125,3 +2126,6 @@ collision_layer = 2
 collision_mask = 5
 script = ExtResource("35_hsmg1")
 kind = "plant_cherry"
+
+[node name="Guardian" parent="." instance=ExtResource("80_guardian")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.0, 0.05, -1.8)

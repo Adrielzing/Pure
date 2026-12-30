@@ -1,16 +1,17 @@
 extends Node3D
 
 const TOTAL := 10
-const TILT := -65.0
-const BLADE := {"look": "blade", "speed": 10.0, "life": 0.7, "damage": 2, "color": Color("4df0ff"), "pierce": true, "width": 0.85, "push": 4.0}
+const HIT_PAUSE := 0.045
+const BUFFER := 0.18
+const BLADE := {"look": "blade", "speed": 10.0, "life": 0.7, "damage": 2, "color": Color("4df0ff"), "pierce": true, "width": 0.85, "push": 4.0, "cause": "laser"}
 const PEBBLE := {"look": "pebble", "speed": 13.0, "life": 0.8, "damage": 2, "color": Color("ffd35a"), "stun": 0.8, "push": 5.0}
-const PLASMA := {"look": "plasma", "speed": 5.5, "life": 1.5, "damage": 2, "color": Color("d870ff"), "homing": 4.0, "area": 1.8}
+const PLASMA := {"look": "plasma", "speed": 5.5, "life": 1.5, "damage": 2, "color": Color("d870ff"), "homing": 4.0, "area": 1.8, "cause": "plasma"}
 const MOVES := {
 	"stick": [
-		{"damage": 2, "reach": 1.7, "arc": 190.0, "wind": 0.07, "sweep": 0.17, "push": 8.0, "color": Color("dfe9ff"), "sharp": true},
-		{"damage": 2, "reach": 1.5, "arc": 120.0, "wind": 0.16, "sweep": 0.14, "push": 4.0, "color": Color("ffbe3d"), "sharp": true, "quake": 2.6, "stun": 1.8},
+		{"damage": 2, "reach": 1.7, "arc": 190.0, "wind": 0.07, "sweep": 0.17, "push": 8.0, "color": Color("dfe9ff"), "sharp": true, "cause": "blade"},
+		{"damage": 2, "reach": 1.5, "arc": 120.0, "wind": 0.16, "sweep": 0.14, "push": 4.0, "color": Color("ffbe3d"), "sharp": true, "quake": 2.6, "stun": 1.8, "cause": "quake"},
 		{"damage": 1, "reach": 1.25, "arc": 110.0, "wind": 0.07, "sweep": 0.15, "push": 4.0, "color": Color("d8c39a")},
-		{"damage": 2, "reach": 1.6, "arc": 150.0, "wind": 0.04, "sweep": 0.13, "push": 3.0, "color": Color("4df0ff"), "sharp": true, "shot": BLADE},
+		{"damage": 2, "reach": 1.6, "arc": 150.0, "wind": 0.04, "sweep": 0.13, "push": 3.0, "color": Color("4df0ff"), "sharp": true, "shot": BLADE, "cause": "laser"},
 	],
 	"stone": [
 		{"damage": 3, "reach": 1.8, "arc": 360.0, "wind": 0.18, "sweep": 0.36, "push": 12.0, "color": Color("b9c3d4"), "sharp": true},
@@ -33,9 +34,14 @@ var move := {}
 var clock := 0.0
 var progress := 0.0
 var fired := false
+var sounded := false
+var pause := 0.0
+var wanted := 0.0
+var poses := SwingPose.new()
 var struck: Array[Node] = []
 var safe_time := 0.0
 var spawn := Vector3.ZERO
+var dead := false
 var slash_fade: Tween
 var tufts: Array[Dictionary] = []
 
@@ -47,6 +53,8 @@ var tufts: Array[Dictionary] = []
 
 func _ready() -> void:
 	slash.visible = false
+	poses.setup(player, time_eye, slash)
+	add_child(poses)
 	life_circle.show_health.call_deferred(health, TOTAL)
 
 
@@ -60,12 +68,14 @@ func enter_level(at: Vector3) -> void:
 
 func _physics_process(delta: float) -> void:
 	safe_time = maxf(safe_time - delta, 0.0)
-	player.sprite.visible = safe_time <= 0.0 or int(safe_time * 14.0) % 2 == 0
+	player.sprite.visible = not dead and (safe_time <= 0.0 or int(safe_time * 14.0) % 2 == 0)
+	# A press during a blow is remembered for a moment, so blows can be chained.
+	wanted = BUFFER if Input.is_action_just_pressed("attack") else maxf(wanted - delta, 0.0)
 	if player.swinging:
 		swing(delta)
 	var free := not player.touching and not player.travelling and not player.swinging
 	player.guarding = free and not player.charging and not player.riding and time_eye.shield != null and Input.is_action_pressed("defend")
-	if free and not player.guarding and not player.magnetic and not player.charging and time_eye.held and Input.is_action_just_pressed("attack"):
+	if free and not player.guarding and not player.magnetic and not player.charging and time_eye.held and wanted > 0.0:
 		begin()
 
 
@@ -75,18 +85,23 @@ func begin() -> void:
 	progress = 0.0
 	fired = false
 	struck.clear()
+	sounded = false
+	pause = 0.0
+	wanted = 0.0
 	player.swinging = true
-	player.strike = false
-	pose_weapon(0.0)
+	poses.begin(time_eye.held, move)
+	poses.pose(0.0)
 
 
 func swing(delta: float) -> void:
-	clock += delta
+	pause -= delta
+	if pause <= 0.0:
+		clock += delta
 	progress = clampf((clock - move.wind) / move.sweep, 0.0, 1.0)
-	if progress > 0.0 and not player.strike:
+	if progress > 0.0 and not sounded:
+		sounded = true
 		Sfx.at(SWINGS[time_eye.held.kind][time_eye.held.era], player.global_position)
-	player.strike = progress > 0.0
-	pose_weapon(progress)
+	poses.pose(clock)
 	if progress > 0.0 and move.damage > 0:
 		draw_slash()
 		strike_enemies()
@@ -102,34 +117,10 @@ func swing(delta: float) -> void:
 		fade_slash()
 
 
-func heading() -> float:
-	var look := player.look_direction()
-	return atan2(look.x, -look.z)
-
-
-func turn() -> float:
-	return -1.0 if player.look_direction().x < -0.5 else 1.0
-
-
-func pose_weapon(amount: float) -> void:
-	var half := deg_to_rad(move.arc) * 0.5
-	var angle: float = heading() + turn() * lerpf(-half, half, amount)
-	var plane := Basis(Vector3.RIGHT, deg_to_rad(TILT))
-	time_eye.held.transform = Transform3D(plane * Basis(Vector3.BACK, -angle), Vector3(0, 0.55, 0) + plane * Vector3(sin(angle), cos(angle), 0) * 0.32)
-
-
 func draw_slash() -> void:
 	if slash_fade:
 		slash_fade.kill()
-	var arc := deg_to_rad(move.arc)
-	var material: ShaderMaterial = slash.material_override
-	slash.visible = true
-	material.set_shader_parameter("color", move.color)
-	material.set_shader_parameter("turn", turn())
-	material.set_shader_parameter("outer", move.reach)
-	material.set_shader_parameter("head", heading() + turn() * lerpf(-arc * 0.5, arc * 0.5, progress))
-	material.set_shader_parameter("tail", maxf(arc * progress * 0.85, 0.05))
-	material.set_shader_parameter("fade", 1.0)
+	slash.visible = poses.draw_trail(progress)
 
 
 func fade_slash() -> void:
@@ -150,7 +141,8 @@ func strike_enemies() -> void:
 	for enemy: Enemy in get_tree().get_nodes_in_group("enemies"):
 		if enemy.alive and not struck.has(enemy) and covers(enemy.global_position, 0.3):
 			struck.append(enemy)
-			enemy.hit(move.damage, player.global_position, move.push, move.get("stun", 0.0))
+			enemy.hit(move.damage, player.global_position, move.push, move.get("stun", 0.0), move.get("cause", ""))
+			pause = HIT_PAUSE
 
 
 func strike_trees() -> void:
@@ -203,7 +195,7 @@ func release_power() -> void:
 		for enemy: Enemy in get_tree().get_nodes_in_group("enemies"):
 			if enemy.alive and not struck.has(enemy) and enemy.global_position.distance_to(center) < move.quake:
 				struck.append(enemy)
-				enemy.hit(1, center, 4.0, move.stun)
+				enemy.hit(1, center, 4.0, move.stun, "quake")
 
 
 func cut_grass() -> void:
@@ -219,7 +211,7 @@ func cut_grass() -> void:
 				Effects.burst(player.get_parent(), tuft.at + Vector3(0, 0.2, 0), Color("9abf5e"), 5, 2.0)
 
 
-func receive(damage: int, from: Vector3, attacker: Enemy) -> String:
+func receive(damage: int, from: Vector3, attacker: Enemy, cause := "throw") -> String:
 	if safe_time > 0.0 or player.travelling:
 		return "ignored"
 	var away := from - player.global_position
@@ -236,7 +228,7 @@ func receive(damage: int, from: Vector3, attacker: Enemy) -> String:
 	Effects.burst(player.get_parent(), player.global_position + Vector3(0, 0.8, 0.2), Color("e8404a"), 12)
 	if health == 0:
 		Controls.rumble(1.0, 1.0, 0.7)
-		faint()
+		faint(Remains.CAUSES.get(attacker.kind, "throw") if attacker else cause, -away)
 	else:
 		Controls.rumble(0.6, 0.9, 0.3)
 	return "hit"
@@ -250,12 +242,12 @@ func block(power: Dictionary, direction: Vector3, attacker: Enemy) -> String:
 	Effects.flash(world, at, power.color, 2.5)
 	player.push(-direction * power.recoil)
 	if attacker:
-		attacker.hit(power.damage, player.global_position, power.push, power.stun)
+		attacker.hit(power.damage, player.global_position, power.push, power.stun, "shield")
 	if power.has("sun"):
 		Effects.ring(world, player.global_position, power.color, power.sun, 1.0)
 		for enemy: Enemy in get_tree().get_nodes_in_group("enemies"):
 			if enemy.alive and enemy != attacker and enemy.global_position.distance_to(player.global_position) < power.sun:
-				enemy.hit(0, player.global_position, 2.0, power.stun)
+				enemy.hit(0, player.global_position, 2.0, power.stun, "shield")
 	Controls.rumble(0.7, 0.3, 0.15)
 	if power.get("reflect", false) and attacker == null:
 		return "reflected"
@@ -269,24 +261,38 @@ func heal(amount: int) -> void:
 	Effects.burst(player.get_parent(), player.global_position + Vector3(0, 1.0, 0.2), Color("ff9a9a"), 12, 1.6, 1.0)
 
 
-func faint() -> void:
+func faint(way: String, direction: Vector3) -> void:
 	Sfx.at("faint", player.global_position)
+	dead = true
 	player.travelling = true
 	player.swinging = false
+	player.velocity = Vector3.ZERO
 	slash.visible = false
+	var camera: Camera3D = get_tree().get_first_node_in_group("game_camera")
 	if player.seeing:
 		time_eye.toggle()
-	var fall := create_tween()
-	fall.tween_property(player.sprite, "rotation:z", PI * 0.5, 0.35)
-	fall.tween_interval(0.7)
-	fall.tween_callback(revive)
+	else:
+		create_tween().tween_property(camera, "zoom", 0.74, 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	time_eye.visible = false
+	player.sprite.visible = false
+	Remains.of_player(player, way, direction)
+	await get_tree().create_timer(Remains.TIMES[way], false).timeout
+	await Levels.main.fade(1.0)
+	revive()
+	camera.zoom = 1.0
+	camera.focus = camera.wanted_focus()
+	camera.place()
+	await Levels.main.fade(0.0)
 
 
 func revive() -> void:
-	player.sprite.rotation.z = 0.0
+	dead = false
+	time_eye.visible = true
 	player.global_position = spawn
 	player.velocity = Vector3.ZERO
 	player.travelling = false
 	health = TOTAL
 	safe_time = 2.0
 	life_circle.show_health(health, TOTAL)
+	Effects.ring(player.get_parent(), spawn, Color("6ff5e8"), 1.4)
+	Effects.burst(player.get_parent(), spawn + Vector3(0, 0.3, 0.2), Color("6ff5e8"), 16, 2.0, 1.2)

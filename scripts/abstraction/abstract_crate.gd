@@ -180,7 +180,7 @@ func fall(delta: float) -> bool:
 func crash(hit: KinematicCollision3D, slide: Vector3) -> void:
 	var enemy := hit.get_collider() as Enemy
 	if enemy and slide.length() > CRASH_SPEED:
-		enemy.hit(2, global_position, slide.length(), 0.6)
+		enemy.hit(2, global_position, slide.length(), 0.6, "crate")
 
 
 func is_metal() -> bool:

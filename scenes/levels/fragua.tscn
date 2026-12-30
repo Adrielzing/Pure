@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/guardian.tscn" id="80_guardian"]
 [ext_resource type="Script" path="res://scripts/levels/level.gd" id="1_d6e5w"]
 [ext_resource type="Material" path="res://materials/ash.tres" id="2_h047k"]
 [ext_resource type="Material" path="res://materials/cobble.tres" id="3_ry2jv"]
@@ -1843,3 +1844,9 @@ collision_layer = 2
 collision_mask = 5
 script = ExtResource("35_ky6ft")
 kind = "plant_fire"
+
+[node name="Guardian" parent="." instance=ExtResource("80_guardian")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0, 0.05, -1.2)
+
+[node name="Guardian2" parent="." instance=ExtResource("80_guardian")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.0, 0.05, -1.8)

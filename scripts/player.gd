@@ -7,24 +7,28 @@ extends CharacterBody3D
 @export var guard_speed := 1.9
 @export var ice_acceleration := 5.0
 
-const COLUMNS := 13
+const COLUMNS := 21
 const IDLE_FRAMES := 2
 const WALK_FRAMES := 6
 const TOUCH_COLUMN := 8
 const SWING_COLUMN := 10
 const GUARD_COLUMN := 12
+const RUN_COLUMN := 13
+const RUN_FRAMES := 8
+const RUN_RATE := 16.0
+const RUN_BOB: Array[float] = [0.0, -1.0, 1.0, 2.0]
 const STREAM_HALF := 1.75
 const ROWS := {"down": 0, "up": 1, "side": 2}
 
 var facing := "down"
 var clock := 0.0
 var was_moving := false
+var was_running := false
 var step_column := 0
 var floor_body: Node
 var touching := false
 var seeing := false
 var swinging := false
-var strike := false
 var guarding := false
 var magnetic := false
 var charging := false
@@ -160,13 +164,26 @@ func stop_touch() -> void:
 	clock = 0.0
 
 
+static func is_running(column: int) -> bool:
+	return column >= RUN_COLUMN
+
+
+## How many pixels the body rises in each frame, as drawn by tools/make_player.lua.
+static func bob(column: int) -> float:
+	if is_running(column):
+		return RUN_BOB[(column - RUN_COLUMN) % 4]
+	return 1.0 if column == 3 or column == 6 else 0.0
+
+
 func animate(input: Vector2, delta: float) -> void:
 	var moving := input.length() > 0.1
 	if moving and not magnetic:
 		turn(input)
-	if moving != was_moving:
+	var running := moving and not guarding and not seeing and Input.is_action_pressed("run")
+	if moving != was_moving or running != was_running:
 		clock = 0.0
 		was_moving = moving
+		was_running = running
 	clock += delta
 	var column := 0
 	if touching:
@@ -178,16 +195,17 @@ func animate(input: Vector2, delta: float) -> void:
 	elif riding and not swinging:
 		column = 0
 	elif swinging:
-		column = SWING_COLUMN + (1 if strike else 0)
+		column = 0
 	elif guarding and not moving:
 		column = GUARD_COLUMN
+	elif running:
+		column = RUN_COLUMN + int(clock * RUN_RATE) % RUN_FRAMES
 	elif moving:
-		var rate := 13.0 if Input.is_action_pressed("run") and not seeing else 9.0
-		column = IDLE_FRAMES + int(clock * rate) % WALK_FRAMES
+		column = IDLE_FRAMES + int(clock * 9.0) % WALK_FRAMES
 	else:
 		column = int(clock * 1.8) % IDLE_FRAMES
 	if column != step_column:
 		step_column = column
-		if (column == IDLE_FRAMES or column == IDLE_FRAMES + WALK_FRAMES / 2) and is_on_floor():
-			Sfx.at(Ground.step(floor_body, global_position), global_position)
+		if column in [IDLE_FRAMES, IDLE_FRAMES + WALK_FRAMES / 2, RUN_COLUMN, RUN_COLUMN + RUN_FRAMES / 2] and is_on_floor():
+			Sfx.step(Ground.step(floor_body, global_position), global_position, Input.is_action_pressed("run") and not seeing)
 	sprite.frame = ROWS[facing] * COLUMNS + column

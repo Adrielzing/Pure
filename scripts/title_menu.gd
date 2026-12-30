@@ -4,6 +4,7 @@ extends GameMenu
 const TITLE := preload("res://art/ui/title.png")
 const EYE := preload("res://art/ui/title_eye.png")
 const SCALE := 6
+const TITLE_SCALE := 11
 const OPENING := 1.1
 
 var eye: AtlasTexture
@@ -24,7 +25,7 @@ func _ready() -> void:
 	eye.atlas = EYE
 	eye.region = Rect2(0, 0, 24, 12)
 	place(UiKit.picture(eye.region.size * SCALE, eye), Vector2(LEFT - SCALE, 110))
-	place(UiKit.picture(TITLE.get_size() * SCALE, TITLE), Vector2(LEFT - SCALE, 205))
+	place(UiKit.picture(TITLE.get_size() * TITLE_SCALE, TITLE), Vector2(LEFT - TITLE_SCALE, 200))
 	for item: CanvasItem in get_parent().get_children():
 		if not item is Overlay and not WORLD.has(String(item.name)):
 			item.modulate.a = 0.0

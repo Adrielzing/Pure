@@ -6,15 +6,18 @@ const FAR := 15.0
 const FADE := 1.6
 const REPEAT := 50
 const LOUDNESS := {
-	"step_grass": -18.0, "step_stone": -17.0, "step_wood": -15.0, "step_snow": -15.0, "step_sand": -17.0, "step_ash": -16.0, "step_metal": -19.0, "step_ice": -18.0, "hop": -18.0, "spit": -10.0, "pop": -14.0, "grass": -14.0, "leaves": -10.0, "dig": -12.0,
+	"hop": -18.0, "spit": -10.0, "pop": -14.0, "grass": -14.0, "leaves": -10.0, "dig": -12.0,
 	"swing": -12.0, "swing_light": -13.0, "swing_heavy": -9.0, "laser_swing": -13.0, "laser": -13.0,
 	"hit": -4.0, "ice_hit": -5.0, "hurt": -4.0, "quake": -3.0, "boom": -5.0, "freeze": -5.0, "steam": -10.0, "sizzle": -8.0,
 	"stun": -14.0, "touch": -12.0, "touch_end": -14.0, "change": -12.0, "switch": -8.0,
 	"ui_move": -16.0, "ui_accept": -13.0, "ui_open": -14.0, "ui_close": -14.0,
 }
 const USUAL := -9.0
+const STEP := -20.0
+const STEP_TAKES := 4
 
 static var last := {}
+static var last_take := 0
 
 
 ## A sound that belongs to a place: it pans, and fades as the player walks away.
@@ -30,6 +33,12 @@ static func at(id: String, where: Vector3, volume := 0.0) -> void:
 	sound.position = where
 	sound.volume_db = loudness(id) + volume - maxf(distance - NEAR, 0.0) * FADE
 	start(sound, id, randf_range(0.93, 1.07))
+
+
+## Never the same take twice in a row. Running steps come faster, so each one is quieter.
+static func step(id: String, where: Vector3, running: bool) -> void:
+	last_take = (last_take + randi_range(1, STEP_TAKES - 1)) % STEP_TAKES
+	at(id if last_take == 0 else "%s_%d" % [id, last_take + 1], where, randf_range(-2.0, 0.0) - (2.0 if running else 0.0))
 
 
 ## A sound for the interface: it has no place and keeps going while the game is paused.
@@ -75,7 +84,7 @@ static func stream(id: String) -> AudioStreamWAV:
 
 
 static func loudness(id: String) -> float:
-	return LOUDNESS.get(id, USUAL)
+	return STEP if id.begins_with("step_") else LOUDNESS.get(id, USUAL)
 
 
 static func repeated(id: String) -> bool:

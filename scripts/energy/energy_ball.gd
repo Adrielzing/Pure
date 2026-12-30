@@ -84,7 +84,7 @@ func explode() -> void:
 	Controls.rumble(0.6, minf(0.3 + power * 0.08, 1.0), 0.3)
 	for enemy: Enemy in get_tree().get_nodes_in_group("enemies"):
 		if enemy.alive and flat_distance(enemy) < area:
-			enemy.hit(1 + ceili(power * 0.5), global_position, 6.0 + power, 0.6)
+			enemy.hit(1 + ceili(power * 0.5), global_position, 6.0 + power, 0.6, "energy")
 	for crate: AbstractCrate in get_tree().get_nodes_in_group("crates"):
 		if flat_distance(crate) < area:
 			var way := crate.global_position - global_position

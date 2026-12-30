@@ -116,7 +116,7 @@ cast_shadow = 2
 offset = Vector2(0, 17.5)
 pixel_size = 0.041666668
 texture = ExtResource("3_f1ej7")
-hframes = 13
+hframes = 21
 vframes = 3
 
 [node name="Glove" type="Node3D" parent="." unique_id=134506075]

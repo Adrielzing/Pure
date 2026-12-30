@@ -56,7 +56,8 @@ static func burst(world: Node, at: Vector3, color: Color, amount := 14, speed :=
 	p.initial_velocity_min = speed * 0.4
 	p.initial_velocity_max = speed
 	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	p.emitting = false
+	p.position = world.global_transform.affine_inverse() * at if world is Node3D else at
 	world.add_child(p)
-	p.global_position = at
-	p.emitting = true
+	p.restart()
 	p.finished.connect(p.queue_free)

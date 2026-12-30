@@ -277,7 +277,7 @@ func build_player() -> void:
 	var sprite := Sprite3D.new()
 	sprite.name = "Sprite"
 	sprite.texture = load("res://art/characters/traveler.png")
-	sprite.hframes = 13
+	sprite.hframes = 21
 	sprite.vframes = 3
 	sprite.pixel_size = 1.0 / TEXELS
 	sprite.offset = Vector2(0, 17.5)

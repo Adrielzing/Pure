@@ -3,6 +3,8 @@ extends SceneTree
 
 const RATE := 44100
 const PEAK := 0.8
+const TAKES := 4
+const STEP_LEVEL := 0.1
 
 var track := PackedFloat32Array()
 
@@ -10,6 +12,11 @@ var track := PackedFloat32Array()
 func _initialize() -> void:
 	seed(7)
 	DirAccess.make_dir_recursive_absolute("res://audio")
+	# "-- steps" redraws the steps alone.
+	if OS.get_cmdline_user_args().has("steps"):
+		steps()
+		quit()
+		return
 	fights()
 	weapons()
 	matter()
@@ -172,10 +179,6 @@ func ice() -> void:
 	pings(26, 1800, 5200, 0.09, 0.2, 0.2, 0.9)
 	bell([1568, 2349, 3136, 4699], 0.22, 0.45, 0.95)
 	save("freeze")
-	begin(0.2)
-	noise(3800, 2200, 0.022, 0.8, 0.8, 0.0, 0.004)
-	pings(3, 2400, 4200, 0.015, 0.25, 0.0, 0.05)
-	save("step_ice")
 
 
 func liquids() -> void:
@@ -269,40 +272,51 @@ func abilities() -> void:
 	save("magnet_hum", false)
 
 
+## Steps repeat all the time, so they stay soft: slow attacks, no ringing, few highs and several takes of each.
 func steps() -> void:
-	begin(0.2)
-	tone(95, 60, 0.02, 0.6)
-	noise(2600, 4200, 0.035, 0.6, 0.8, 0.01, 0.015)
-	save("step_grass")
-	begin(0.14)
-	noise(2100, 1300, 0.009, 1.0, 1.2)
-	bell([620, 1130], 0.014, 0.5)
-	tone(150, 80, 0.016, 0.6)
-	save("step_stone")
-	begin(0.22)
-	bell([142, 236, 391], 0.04, 1.0)
-	noise(900, 500, 0.01, 0.5, 0.9)
-	save("step_wood")
-	# Snow packs under the foot: many tiny crunches squeezed together.
-	begin(0.26)
-	noise(700, 420, 0.04, 0.5, 0.8, 0.0, 0.02)
-	for i in 22:
-		noise(randf_range(1300, 2900), 1100, 0.007, randf_range(0.3, 0.8), 1.4, i * 0.007, 0.002)
-	save("step_snow")
-	begin(0.24)
-	noise(3200, 1700, 0.05, 0.8, 0.6, 0.0, 0.03)
-	noise(500, 300, 0.025, 0.4, 0.9)
-	save("step_sand")
-	begin(0.22)
-	tone(80, 50, 0.025, 0.7)
-	noise(420, 260, 0.035, 0.8, 0.8, 0.0, 0.008)
-	for i in 7:
-		noise(randf_range(1800, 3800), 1500, 0.004, randf_range(0.2, 0.6), 1.2, randf_range(0.01, 0.1), 0.001)
-	save("step_ash")
-	begin(0.4)
-	bell([410, 985, 1720, 2650], 0.07, 0.7)
-	tone(120, 70, 0.02, 0.6)
-	save("step_metal")
+	for take in TAKES:
+		begin(0.26)
+		noise(vary(800), 1500, 0.04, 0.8, 0.6, 0.0, 0.02)
+		noise(vary(1100), 1700, 0.035, 0.4, 0.6, vary(0.06), 0.02)
+		tone(vary(95), 65, 0.03, 0.25, 0.0, "sine", 0.01)
+		save_step("step_grass", take, 1900)
+		begin(0.2)
+		noise(vary(760), 480, 0.024, 1.0, 0.8, 0.0, 0.006)
+		tone(vary(125), 85, 0.025, 0.1, 0.0, "sine", 0.006)
+		noise(vary(1000), 700, 0.018, 0.35, 0.8, vary(0.055), 0.008)
+		save_step("step_stone", take, 1600)
+		begin(0.24)
+		tone(vary(210), 170, 0.03, 0.16, 0.0, "sine", 0.007)
+		noise(vary(560), 400, 0.028, 0.9, 0.9, 0.0, 0.007)
+		noise(vary(700), 480, 0.02, 0.3, 0.9, vary(0.06), 0.009)
+		save_step("step_wood", take, 1300)
+		begin(0.28)
+		noise(vary(520), 380, 0.05, 0.7, 0.7, 0.0, 0.025)
+		for i in 16:
+			noise(randf_range(700, 1500), 700, 0.012, randf_range(0.15, 0.4), 0.9, i * vary(0.008), 0.007)
+		save_step("step_snow", take, 1700)
+		begin(0.28)
+		noise(vary(1300), 750, 0.05, 0.8, 0.5, 0.0, 0.028)
+		noise(vary(400), 280, 0.03, 0.4, 0.7, 0.0, 0.012)
+		save_step("step_sand", take, 1900)
+		begin(0.26)
+		noise(vary(430), 270, 0.045, 0.9, 0.6, 0.0, 0.018)
+		noise(vary(900), 500, 0.03, 0.25, 0.6, vary(0.05), 0.015)
+		save_step("step_ash", take, 1300)
+		begin(0.26)
+		noise(vary(780), 520, 0.028, 0.9, 0.8, 0.0, 0.007)
+		tone(vary(430), 420, 0.05, 0.1, 0.0, "sine", 0.01)
+		tone(vary(130), 90, 0.025, 0.08, 0.0, "sine", 0.007)
+		save_step("step_metal", take, 1600)
+		begin(0.22)
+		noise(vary(900), 550, 0.026, 0.8, 0.6, 0.0, 0.008)
+		tone(vary(1150), 1100, 0.03, 0.05, 0.01, "sine", 0.01)
+		noise(vary(1100), 800, 0.03, 0.25, 0.6, vary(0.05), 0.015)
+		save_step("step_ice", take, 1900)
+
+
+func vary(value: float) -> float:
+	return value * randf_range(0.88, 1.12)
 
 
 func interface() -> void:
@@ -374,15 +388,44 @@ func pings(count: int, lowest: float, highest: float, decay: float, volume: floa
 		tone(pitch, pitch, decay, volume * randf_range(0.4, 1.0), start + randf() * spread)
 
 
+## Rounds off the highs and brings every surface to the same loudness as the ear hears it, not to the same peak.
+func save_step(id: String, take: int, highest: float) -> void:
+	var pull := 1.0 - exp(-TAU * highest / RATE)
+	for pass_index in 2:
+		var smooth := 0.0
+		for i in track.size():
+			smooth += (track[i] - smooth) * pull
+			track[i] = smooth
+	var bass := 0.0
+	var energy := 0.0
+	var loudest := 0.0
+	var window := int(RATE * 0.06)
+	var heard := PackedFloat32Array()
+	heard.resize(track.size())
+	for i in track.size():
+		bass += (track[i] - bass) * (1.0 - exp(-TAU * 400.0 / RATE))
+		heard[i] = pow(track[i] - bass, 2.0)
+		energy += heard[i] - (heard[i - window] if i >= window else 0.0)
+		loudest = maxf(loudest, energy / window)
+	var peak := 0.001
+	for value in track:
+		peak = maxf(peak, absf(value))
+	write(id if take == 0 else "%s_%d" % [id, take + 1], minf(STEP_LEVEL / sqrt(loudest), PEAK / peak), true)
+
+
 func save(id: String, fade := true) -> void:
 	var loudest := 0.001
 	for value in track:
 		loudest = maxf(loudest, absf(value))
+	write(id, PEAK / loudest, fade)
+
+
+func write(id: String, gain: float, fade: bool) -> void:
 	var data := PackedByteArray()
 	data.resize(track.size() * 2)
 	for i in track.size():
 		var tail := minf((track.size() - i) / (RATE * 0.02), 1.0) if fade else 1.0
-		data.encode_s16(i * 2, int(track[i] / loudest * PEAK * tail * 32767))
+		data.encode_s16(i * 2, int(track[i] * gain * tail * 32767))
 	var wave := AudioStreamWAV.new()
 	wave.format = AudioStreamWAV.FORMAT_16_BITS
 	wave.mix_rate = RATE

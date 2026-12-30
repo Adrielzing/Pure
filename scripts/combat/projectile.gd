@@ -93,13 +93,13 @@ func check_player() -> void:
 	var player: Player = get_tree().get_first_node_in_group("player")
 	if global_position.distance_to(player.global_position + Vector3(0, 0.6, 0)) > 0.55:
 		return
-	match player.get_node("Combat").receive(data.damage, global_position, null):
+	match player.get_node("Combat").receive(data.damage, global_position, null, data.get("cause", "throw")):
 		"reflected":
 			hostile = false
 			velocity = -velocity * 1.7
 			life = 2.0
 			modulate = Color(0.6, 1.6, 2.0)
-			data = data.merged({"damage": 2, "color": Color("4df0ff")}, true)
+			data = data.merged({"damage": 2, "color": Color("4df0ff"), "cause": "reflected"}, true)
 		"ignored":
 			return
 		_:
@@ -114,7 +114,7 @@ func check_enemies() -> void:
 		if Vector2(away.x, away.z).length() > data.get("width", 0.55) or absf(away.y) > 0.9:
 			continue
 		struck.append(enemy)
-		enemy.hit(data.damage, global_position - velocity, data.get("push", 3.0), data.get("stun", 0.0))
+		enemy.hit(data.damage, global_position - velocity, data.get("push", 3.0), data.get("stun", 0.0), data.get("cause", ""))
 		if not data.get("pierce", false):
 			finish()
 			return
@@ -131,5 +131,5 @@ func finish() -> void:
 		Effects.ring(get_parent(), Vector3(global_position.x, global_position.y - 0.5, global_position.z), data.color, data.area)
 		for enemy: Enemy in get_tree().get_nodes_in_group("enemies"):
 			if enemy.alive and not struck.has(enemy) and enemy.global_position.distance_to(global_position) < data.area:
-				enemy.hit(data.damage, global_position, 5.0, 0.3)
+				enemy.hit(data.damage, global_position, 5.0, 0.3, data.get("cause", ""))
 	queue_free()

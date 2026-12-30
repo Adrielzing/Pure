@@ -222,7 +222,78 @@ local function closes(part)
   if PART then img = Image(W, H, ColorMode.RGB) end
 end
 
-local function draw(dir, walk, k, touch, act)
+-- Run cycle, 8 frames. Each leg: foot x and lift, knee x and y, boot (1 flat, 2 on the toes, 3 kicked back). The far leg is 4 frames later.
+local STRIDE = {
+  { 5, 0, 4, 30, 1 }, { 1, 0, 3, 31, 1 }, { -4, 0, 0, 31, 2 }, { -8, 2, -3, 31, 2 },
+  { -8, 6, -2, 31, 3 }, { -5, 7, 3, 31, 3 }, { 3, 6, 6, 28, 1 }, { 8, 3, 6, 28, 1 },
+}
+local RUN_BOB = { 0, -1, 1, 2 }
+local function slanted(x0, y0, rows, lean)
+  for j, line in ipairs(rows) do map(x0 + round(lean * (1 - (j - 1) / (#rows - 1))), y0 + j - 1, { line }) end
+end
+local function run_boot(X, fy, kind, dark)
+  local c = dark and { "L", "K", "K", "K" } or { "P", "O", "L", "K" }
+  if kind == 1 then side_boot(X, fy, dark)
+  elseif kind == 2 then
+    limb(X, fy - 5, X + 1, fy - 2, 3, { c[3], c[2], c[2] })
+    row(X, X + 3, fy - 5, c[1])
+    row(X + 1, X + 4, fy - 1, c[2]) row(X + 2, X + 5, fy, c[4])
+  else
+    rect(X, fy - 5, X + 2, fy - 3, c[2])
+    rect(X + 3, fy - 5, X + 3, fy - 3, c[1])
+    rect(X - 1, fy - 5, X - 1, fy - 1, c[2])
+    rect(X - 2, fy - 5, X - 2, fy, c[4])
+  end
+end
+local function run_side(k, by, hem, ph)
+  local function leg(at, dark)
+    local p = STRIDE[at % 8 + 1]
+    local ramp = dark and { "y", "y", "y" } or { "z", "Z", "z" }
+    local fy = 36 - p[2]
+    local rise = by - 16
+    limb(14, 26 + rise, 14 + p[3], p[4] + rise, 4, { ramp[1], ramp[2], ramp[2], ramp[3] })
+    limb(14 + p[3], p[4] + rise, 14 + p[1] + (p[5] == 3 and 2 or 0), fy - (p[5] == 3 and 3 or 5), 3, ramp)
+    run_boot(14 + p[1], fy, p[5], dark)
+  end
+  leg(k + 4, true)
+  for Y = by + 1, PART and 0 or hem - 5 do
+    local t = (Y - by) / (hem - 5 - by)
+    local flow = 11 + math.sin(ph * 2 - t * 3.2) * 1.4
+    local x1, x2 = 13.5 - flow * t, 16.5 - 6 * t
+    if Y == hem - 5 then row(x1, x2, Y, "G") dot(x1, Y, "F") else cloth(x1, x2, Y, t, ph) end
+  end
+  leg(k, false)
+  slanted(12, by + 1, torso.side, 3)
+  -- the near arm, bent at the elbow, goes against the near leg
+  local c = -math.cos(ph)
+  local ex, ey = round(14 + c * 4), by + 7 - round(math.abs(c))
+  local X, Y = round(16 + c * 6), round(by + 6.5 - c * 2.5)
+  limb(16, by + 3, ex, ey, 3, SLEEVE)
+  limb(ex, ey, X, Y + 1, 3, SLEEVE)
+  glove(X, Y)
+  for j = 0, 3 do cloth(13 - (j > 1 and 1 or 0), 18 + (j > 0 and 1 or 0) - (j == 3 and 2 or 0), by + 1 + j, .1, 0) end
+  dot(19, by + 1, "F") dot(19, by + 2, "G")
+end
+local FRONT_LIFT = { 0, 0, 0, 3, 7, 8, 8, 4 }
+local function run_front(k, by, back)
+  local function leg(X, at, right)
+    local lift = FRONT_LIFT[at % 8 + 1]
+    local fy = 36 - lift
+    local behind = at % 8 == 4 or at % 8 == 5
+    local top = 26 + by - 16
+    rect(X, top, X + 2, fy - 4, "z") rect(X, top, X, fy - 4, right and "z" or "Z") rect(X + 2, top, X + 2, fy - 4, "y")
+    if behind and back then
+      rect(X, fy - 5, X + 2, fy, "K") rect(X, fy - 4, X + 1, fy - 3, "B") dot(X + 1, fy - 1, "B") row(X, X + 2, fy - 6, "O")
+    elseif behind then boot(X, fy, true)
+    else
+      if not back and lift > 3 then rect(X, top + 1, X + 2, top + 2, "Z") end
+      boot(X, fy, false)
+    end
+  end
+  leg(12, k, false) leg(17, k + 4, true)
+end
+
+local function draw(dir, walk, k, touch, act, run)
   img = Image(W, H, ColorMode.RGB)
   local ph = walk and (k / 6) * math.pi * 2 or 0
   local bob = (walk and k % 3 == 1) and 1 or 0
@@ -231,8 +302,21 @@ local function draw(dir, walk, k, touch, act)
   local hy = HY - bob + breathe
   local sw = walk and math.sin(ph) or 0
   local hem = 33 - bob
+  if run then
+    ph = k / 8 * math.pi * 2
+    bob = RUN_BOB[k % 4 + 1]
+    by, hy, sw, hem = 16 - bob, HY - bob + (dir == "side" and 0 or 1), math.sin(ph), 33 - bob
+  end
+  -- how far each arm is swung forward, from 0 to 1
+  local fl, fr = run and (1 - math.cos(ph)) / 2 or 0, run and (1 + math.cos(ph)) / 2 or 0
+  local lean = run and dir == "side" and 2 or 0
 
-  if dir == "side" then
+  if dir == "side" and run then
+    run_side(k, by, hem, ph)
+    if closes("base") then return img end
+    scarf_tail(13, by - 1, 10, ph * 2, 1)
+    map(13, by - 2, { ".kllRRxR.", "klRRRRxxR", ".kllllRR." })
+  elseif dir == "side" then
     local function leg(phase, dark)
       local fx = walk and math.cos(phase) * 5.5 or (dark and 1.5 or -.5)
       local lift = walk and math.max(0, -math.sin(phase)) * 3.2 or 0
@@ -296,8 +380,10 @@ local function draw(dir, walk, k, touch, act)
         dot(9.5 - g + o, Y, Y == hem and "F" or "r") dot(10.5 - g + o, Y, edge)
       end
     end
-    leg(12, la, false)
-    leg(17, lb, true)
+    if run then run_front(k, by, back) else
+      leg(12, la, false)
+      leg(17, lb, true)
+    end
     local a1 = round(sw * 2)
     local function arm(X, d, right)
       limb(X, by + 3, X + (right and .6 or -.6), by + 8 + d, 3, right and { "N", "N", "n" } or SLEEVE)
@@ -306,12 +392,16 @@ local function draw(dir, walk, k, touch, act)
     if back then
       if act == "wind" then limb(9, by + 4, 5, by - 1, 3, SLEEVE) hand(3, by - 4)
       elseif act == "hit" then limb(9, by + 4, 6, by - 3, 3, SLEEVE) hand(5, by - 6)
+      elseif run then
+        limb(8, by + 3, 7 + fl, by + 6, 3, SLEEVE) limb(7 + fl, by + 6, 7 + fl, by + 9 - round(fl * 4), 3, SLEEVE)
+        hand(7 + round(fl), by + 9 - round(fl * 4))
       else arm(8, a1, false) end
       if touch then
         limb(20, by + 4, 24, by, 3, SLEEVE)
         glove(25, by - 5) dot(25, by - 6, "U") dot(27, by - 6 - k, "U") dot(28, by - 4, "U")
       else
-        limb(21, by + 3, 21, by + 7 - a1, 3, { "N", "N", "n" }) glove(21, by + 7 - a1)
+        local low = run and 7 - round(fr * 4) or 7 - a1
+        limb(21, by + 3, 21, by + math.max(low, 4), 3, { "N", "N", "n" }) glove(21, by + low)
       end
       for Y = by + 1, PART and 0 or hem do
         local t = (Y - by) / (hem - by)
@@ -324,6 +414,9 @@ local function draw(dir, walk, k, touch, act)
       map(11, by + 1, torso.down)
       if act == "wind" then limb(20, by + 3, 24, by - 1, 3, SLEEVE) hand(25, by - 4)
       elseif act == "hit" then limb(19, by + 3, 15, by + 8, 3, SLEEVE) hand(14, by + 9)
+      elseif run then
+        limb(20, by + 3, 21, by + 6, 3, { "N", "N", "n" }) limb(21, by + 6, 21 - fr * 2, by + 9 - round(fr * 4), 3, { "N", "N", "n" })
+        hand(21 - round(fr * 2), by + 9 - round(fr * 4))
       else arm(20, -a1, true) end
       if touch then
         limb(9, by + 3, 11, by + 6, 3, SLEEVE)
@@ -332,7 +425,10 @@ local function draw(dir, walk, k, touch, act)
         rect(13, by + 8, 14, by + 9, "V") dot(14, by + 10, "v") dot(12, by + 8, "V") dot(15, by + 8, "v")
         dot(11, by + 12, "U") dot(13, by + 12 + k, "U") dot(13, by + 12, "U") dot(15, by + 12, "U")
       else
-        limb(9, by + 3, 8.4, by + 7 + a1, 3, SLEEVE) glove(8, by + 7 + a1)
+        if run then
+          limb(9, by + 3, 8, by + 6, 3, SLEEVE) limb(8, by + 6, 8 + fl * 2, by + 7 - round(fl * 3), 3, SLEEVE)
+          glove(8 + round(fl * 2), by + 7 - round(fl * 3))
+        else limb(9, by + 3, 8.4, by + 7 + a1, 3, SLEEVE) glove(8, by + 7 + a1) end
       end
       -- mantle: two cloth lapels held by a gold clasp
       map(9, by, {
@@ -360,7 +456,7 @@ local function draw(dir, walk, k, touch, act)
     end
   end
   if closes("scarf") then return img end
-  map(HX, hy, head[dir])
+  map(HX + (lean > 0 and 3 or 0), hy, head[dir])
   finish()
   return img
 end
@@ -371,22 +467,23 @@ spr.layers[1].name = "traveler"
 local n = 0
 for _, dir in ipairs({ "down", "up", "side" }) do
   local first = n + 1
-  for k = 0, 12 do
+  for k = 0, 20 do
     n = n + 1
     if n > 1 then spr:newEmptyFrame(n) end
     local walk, touch = k >= 2 and k <= 7, k == 8 or k == 9 or (k == 12 and dir ~= "up")
     local act = k == 10 and "wind" or k == 11 and "hit" or nil
-    spr:newCel(spr.layers[1], n, draw(dir, walk, touch and k % 2 or walk and k - 2 or k < 2 and k or 0, touch, act), Point(0, 0))
-    spr.frames[n].duration = walk and .1 or .5
+    spr:newCel(spr.layers[1], n, draw(dir, walk, k > 12 and k - 13 or touch and k % 2 or walk and k - 2 or k < 2 and k or 0, touch, act, k > 12), Point(0, 0))
+    spr.frames[n].duration = k > 12 and .06 or walk and .1 or .5
   end
   local a = spr:newTag(first, first + 1) a.name = "idle_" .. dir
   local b = spr:newTag(first + 2, first + 7) b.name = "walk_" .. dir
   local c = spr:newTag(first + 8, first + 9) c.name = "touch_" .. dir
   local d = spr:newTag(first + 10, first + 11) d.name = "attack_" .. dir
   local e = spr:newTag(first + 12, first + 12) e.name = "guard_" .. dir
+  local f = spr:newTag(first + 13, first + 20) f.name = "run_" .. dir
 end
 spr:saveAs(root .. "/art/source/traveler" .. suffix .. ".aseprite")
-app.command.ExportSpriteSheet { ui = false, askOverwrite = false, type = SpriteSheetType.ROWS, columns = 13, textureFilename = root .. "/art/characters/traveler" .. suffix .. ".png" }
+app.command.ExportSpriteSheet { ui = false, askOverwrite = false, type = SpriteSheetType.ROWS, columns = 21, textureFilename = root .. "/art/characters/traveler" .. suffix .. ".png" }
 
 local sheet = Image { fromFile = root .. "/art/characters/traveler" .. suffix .. ".png" }
 local glow = Image(sheet.width, sheet.height, ColorMode.RGB)
@@ -410,11 +507,11 @@ local function lit(v)
 end
 local function layer(name, part)
   PART = part
-  local sheet, glow = Image(W * 13, H * 3, ColorMode.RGB), Image(W * 13, H * 3, ColorMode.RGB)
-  for r, dir in ipairs({ "down", "up", "side" }) do for k = 0, 12 do
+  local sheet, glow = Image(W * 21, H * 3, ColorMode.RGB), Image(W * 21, H * 3, ColorMode.RGB)
+  for r, dir in ipairs({ "down", "up", "side" }) do for k = 0, 20 do
     local walk, touch = k >= 2 and k <= 7, k == 8 or k == 9 or (k == 12 and dir ~= "up")
     local act = k == 10 and "wind" or k == 11 and "hit" or nil
-    local cell = draw(dir, walk, touch and k % 2 or walk and k - 2 or k < 2 and k or 0, touch, act)
+    local cell = draw(dir, walk, k > 12 and k - 13 or touch and k % 2 or walk and k - 2 or k < 2 and k or 0, touch, act, k > 12)
     for y = 0, H - 1 do for x = 0, W - 1 do
       local v = cell:getPixel(x, y)
       if px.rgbaA(v) > 0 then

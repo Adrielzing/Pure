@@ -6,6 +6,8 @@ const FRAME := Vector2i(32, 40)
 const CANVAS := Vector2i(80, 60)
 const ORIGIN := Vector2i(24, 14)
 const TOP := 37.5
+## The hanging arm in the idle frame. It is wiped while a weapon is swung, because TimeEye draws the moving one.
+const IDLE_ARM := {"down": Rect2i(21, 21, 5, 9), "up": Rect2i(6, 18, 5, 12)}
 const LAYERS := "res://art/characters/layers/"
 
 const COLUMNS := 6
@@ -136,8 +138,14 @@ func around(degrees: float) -> Vector3:
 
 
 func bob() -> float:
-	var column := body.frame % Player.COLUMNS
-	return 1.0 if column == 3 or column == 6 else 0.0
+	return Player.bob(body.frame % Player.COLUMNS)
+
+
+## The body leans into the run; seen from the side it leans more.
+func lean(pixels: float) -> Vector3:
+	if not Player.is_running(body.frame % Player.COLUMNS):
+		return Vector3.ZERO
+	return around(180.0) * pixels * (1.0 if player.facing == "side" else 0.4) * PIXEL
 
 
 func head_bob() -> float:
@@ -150,6 +158,7 @@ func shoulder(column: int) -> Vector3:
 	var side := around(90.0)
 	var local := back * cos(angle) * SHOULDER.y + side * sin(angle) * SHOULDER.x
 	local.y = (SHOULDER_HEIGHT + bob()) * PIXEL
+	local += lean(2.0)
 	return body.global_transform * local
 
 
@@ -217,6 +226,7 @@ func strand_rest(lock: int, joint: int) -> Vector3:
 	var reach: float = data.size * joint / (JOINTS - 1)
 	var local: Vector3 = out * (data.out + way.x * reach) * PIXEL
 	local.y = (data.high + head_bob() + way.y * reach) * PIXEL
+	local += lean(3.0)
 	return body.global_transform * local
 
 
@@ -271,11 +281,14 @@ func paint() -> void:
 
 
 func stamp(layer: String) -> void:
-	var key := "%s:%d:%s" % [layer, body.frame, body.flip_h]
+	var armless := player.swinging and layer.begins_with("base") and IDLE_ARM.has(player.facing)
+	var key := "%s:%d:%s:%s" % [layer, body.frame, body.flip_h, armless]
 	if not frames.has(key):
 		var cell := Rect2i(Vector2i(body.frame % Player.COLUMNS, body.frame / Player.COLUMNS) * FRAME, FRAME)
 		var pair: Array[Image] = [sheet(layer).get_region(cell), sheet(layer + "_glow").get_region(cell)]
 		for image in pair:
+			if armless:
+				image.fill_rect(IDLE_ARM[player.facing], Color.TRANSPARENT)
 			if body.flip_h:
 				image.flip_x()
 		frames[key] = pair

@@ -277,7 +277,7 @@ func carry(delta: float) -> void:
 	var flip := -1.0 if side and player.sprite.flip_h else 1.0
 	var outward := -1.0 if player.facing == "up" else flip
 	var column := player.sprite.frame % Player.COLUMNS
-	var stride := sin((column - Player.IDLE_FRAMES) * TAU / Player.WALK_FRAMES) if is_walking(column) else 0.0
+	var stride := sin((column - Player.IDLE_FRAMES) * TAU / Player.WALK_FRAMES) if is_walking(column) else run_swing(column)
 	follow_weight(delta)
 	if was_swinging and not player.swinging and held:
 		settle(held, 0.14)
@@ -285,6 +285,9 @@ func carry(delta: float) -> void:
 	var turned := player.facing + str(flip)
 	var fist := weapon_hand(column)
 	arm.visible = held != null and not player.swinging and player.facing != "up"
+	if held == null and side and Player.is_running(column):
+		arm.visible = true
+		pose_arm(fist, column, side)
 	if held and not player.swinging:
 		var style: Dictionary = CARRY[held.kind][held.era]
 		var lean: float = -outward * (style.lean + stride * 5.0 * style.slack) + clampf(sway * style.slack, -SWAY_LIMIT, SWAY_LIMIT)
@@ -293,9 +296,7 @@ func carry(delta: float) -> void:
 		hold(held, to_body(fist) + Vector3(0, lift, depth), lean, Vector3(outward, 1, 1), flip, delta)
 		var arm_drawn := column == Player.SWING_COLUMN or column == Player.SWING_COLUMN + 1
 		arm.visible = arm.visible and not (side and arm_drawn)
-		arm.position.z = 0.075 if player.facing == "down" else -0.03
-		arm.flip_h = player.sprite.flip_h
-		arm.reach(fist, Vector2(16.0, 20.0 - bob_of(column)), side, skin())
+		pose_arm(fist, column, side)
 	if shield and not player.riding:
 		var goal := to_body(shield_hand(column)) + Vector3(0, 0, -0.06 if player.facing == "up" else 0.08)
 		var size: Vector3 = SHIELD_SIZE[player.facing]
@@ -311,12 +312,24 @@ func carry(delta: float) -> void:
 	shield_side = turned
 
 
+func pose_arm(fist: Vector2, column: int, side: bool) -> void:
+	arm.position.z = 0.075 if player.facing == "down" else -0.03
+	arm.flip_h = player.sprite.flip_h
+	arm.lit = false
+	arm.reach(fist, Vector2(18.0 if Player.is_running(column) else 16.0, 20.0 - bob_of(column)), side, skin())
+
+
+## From -1 (arm behind) to 1 (arm in front) for the hand that carries the weapon.
+func run_swing(column: int) -> float:
+	return cos((column - Player.RUN_COLUMN) * TAU / Player.RUN_FRAMES) if Player.is_running(column) else 0.0
+
+
 func is_walking(column: int) -> bool:
 	return column >= Player.IDLE_FRAMES and column < Player.IDLE_FRAMES + Player.WALK_FRAMES
 
 
 func bob_of(column: int) -> float:
-	return 1.0 if column == 3 or column == 6 else 0.0
+	return Player.bob(column)
 
 
 ## Centre of the hand in the 32x40 frame. These follow the arms drawn by tools/make_player.lua.
@@ -332,6 +345,14 @@ func weapon_hand(column: int) -> Vector2:
 			"up":
 				return Vector2(4.5, top - 3.0) if wind else Vector2(6.5, top - 5.0)
 		return Vector2(25.5, top - 1.0) if wind else Vector2(24.5, top + 7.0)
+	if Player.is_running(column):
+		var ahead := (1.0 + run_swing(column)) * 0.5
+		match player.facing:
+			"down":
+				return Vector2(22.5 - roundf(ahead * 2.0), top + 10.0 - roundf(ahead * 4.0))
+			"up":
+				return Vector2(8.5 - roundf(ahead), top + 10.0 - roundf((1.0 - ahead) * 4.0))
+		return Vector2(roundf(20.0 + run_swing(column) * 4.0) + 0.5, roundf(top + 7.0 - run_swing(column) * 2.0))
 	var swing := roundf(sin(phase) * 2.0) if walking else 0.0
 	match player.facing:
 		"down":
@@ -345,6 +366,14 @@ func shield_hand(column: int) -> Vector2:
 	var top := 16.0 - bob_of(column)
 	var phase := (column - Player.IDLE_FRAMES) * TAU / Player.WALK_FRAMES
 	var walking := is_walking(column)
+	if Player.is_running(column):
+		var ahead := (1.0 - run_swing(column)) * 0.5
+		match player.facing:
+			"down":
+				return Vector2(9.5 + roundf(ahead * 2.0), top + 9.0 - roundf(ahead * 3.0))
+			"up":
+				return Vector2(22.5, top + 9.0 - roundf((1.0 - ahead) * 4.0))
+		return Vector2(roundf(17.5 - run_swing(column) * 6.0), roundf(top + 8.5 + run_swing(column) * 2.5))
 	var swing := roundf(sin(phase) * 2.0) if walking else 0.0
 	match player.facing:
 		"down":
@@ -388,8 +417,11 @@ func hold(relic: Relic, at: Vector3, lean: float, size: Vector3, flip: float, de
 		if amount >= 1.0:
 			gliding.erase(relic)
 		pose.origin = glide.from.origin.lerp(pose.origin, amount) + Vector3.UP * sin(amount * PI) * glide.get("hop", 0.0)
-		var turn: float = lerp_angle(glide.from.basis.orthonormalized().get_euler().z, deg_to_rad(lean), amount)
-		pose.basis = Basis(Vector3.BACK, turn).scaled_local(size)
+		var from: Basis = glide.from.basis
+		if from.determinant() < 0.0:
+			from = from.scaled_local(Vector3(-1, 1, 1))
+		var turn := from.get_rotation_quaternion().slerp(tilt.get_rotation_quaternion(), amount)
+		pose.basis = Basis(turn).scaled_local(size)
 	relic.transform = pose
 
 

@@ -93,6 +93,7 @@ func _physics_process(delta: float) -> void:
 			"volley": volley(delta)
 			"burrow": burrow(delta)
 			"slam": slam(delta)
+			_: act(delta)
 	velocity += knock
 	knock = knock.move_toward(Vector3.ZERO, 26.0 * delta)
 	move_and_slide()
@@ -105,6 +106,11 @@ func _physics_process(delta: float) -> void:
 		rest_up(1.0)
 	if stun <= 0.0 and not buried and distance_to_player() < 0.72:
 		player.get_node("Combat").receive(1, global_position, self)
+
+
+## For enemies with a script of their own.
+func act(_delta: float) -> void:
+	pass
 
 
 func pose(column: int) -> void:
@@ -167,6 +173,7 @@ func shoot(turn: float) -> void:
 	var from := global_position + Vector3(0, 0.6, 0.1)
 	var way := (player.global_position + Vector3(0, 0.6, 0) - from).rotated(Vector3.UP, deg_to_rad(turn))
 	var shot := Projectile.launch(get_parent(), from, way, SEED.merged({"color": traits.shot_color}, true), true)
+	shot.data["cause"] = Remains.CAUSES.get(kind, "throw")
 	if traits.shot >= 0:
 		shot.frame = 0
 		shot.texture = SHOTS
@@ -329,7 +336,7 @@ func slam(delta: float) -> void:
 				rest_up(0.8)
 
 
-func hit(damage: int, from: Vector3, push: float, stun_time: float) -> void:
+func hit(damage: int, from: Vector3, push: float, stun_time: float, cause := "") -> void:
 	if not alive or buried:
 		return
 	health -= damage
@@ -345,13 +352,14 @@ func hit(damage: int, from: Vector3, push: float, stun_time: float) -> void:
 	create_tween().tween_method(func(v: float) -> void: sprite.set_instance_shader_parameter("flash", v), 1.0, 0.0, 0.2)
 	if health <= 0:
 		Controls.rumble(0.5, 0.6, 0.2)
-		die()
+		die(cause, away)
 	elif damage > 0:
 		Controls.rumble(0.5, 0.2, 0.12)
 
 
-func die() -> void:
+func die(cause: String, direction: Vector3) -> void:
 	alive = false
+	Remains.of_enemy(self, cause, direction)
 	Sfx.at("ice_break" if kind.ends_with("_ice") else "enemy_die", global_position)
 	visible = false
 	$Shape.set_deferred("disabled", true)

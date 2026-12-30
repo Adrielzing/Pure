@@ -8,6 +8,7 @@ const TOWNS := {
 	"nevado": "res://scenes/levels/nevado.tscn",
 	"desierto": "res://scenes/levels/desierto.tscn",
 	"fragua": "res://scenes/levels/fragua.tscn",
+	"templo": "res://scenes/levels/templo.tscn",
 }
 const FADE := 0.22
 const WARM_FRAMES := 3

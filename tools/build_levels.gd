@@ -18,7 +18,7 @@ const TOWNS := {
 		"bushes": [Vector3(-11.0, 0, 4.8), Vector3(-6.4, 0, 6.4), Vector3(1.2, 0, 5.6), Vector3(8.8, 0, 5.0), Vector3(13.0, 0, 6.0), Vector3(16.8, 0, 4.4)],
 		"crates": [[Vector3(-1.4, 0, 3.2), 0]],
 		"relics": [["stick", Vector3(-9.6, 0, 1.6)], ["board", Vector3(9.4, 0, 2.6)]],
-		"enemies": [["slime_cherry", Vector3(-6.0, 0.05, 4.6)], ["lantern", Vector3(10.6, 0.05, 1.6)], ["plant_cherry", Vector3(14.4, 0.05, 2.8)]],
+		"enemies": [["guardian", Vector3(12.0, 0.05, -1.8)], ["slime_cherry", Vector3(-6.0, 0.05, 4.6)], ["lantern", Vector3(10.6, 0.05, 1.6)], ["plant_cherry", Vector3(14.4, 0.05, 2.8)]],
 	},
 	"nevado": {
 		"title": "Pueblo Nevado", "ground": "snow", "trees": ["tree_snow"], "tufts": 0,
@@ -32,7 +32,7 @@ const TOWNS := {
 		"bushes": [Vector3(-10.6, 0, 5.2), Vector3(1.0, 0, 5.8), Vector3(13.0, 0, 5.8), Vector3(17.4, 0, 4.8)],
 		"crates": [[Vector3(-6.4, 0, 3.0), 2], [Vector3(5.6, 0, 4.6), 0]],
 		"relics": [["stone", Vector3(-10.0, 0, 2.6)], ["stick", Vector3(2.4, 0, 1.8)]],
-		"enemies": [["plant_ice", Vector3(1.4, 0.05, 2.8)], ["slime_ice", Vector3(4.8, 0.05, 1.6)], ["golem_ice", Vector3(13.0, 0.05, 2.2)], ["plant_ice", Vector3(15.0, 0.05, 3.4)]],
+		"enemies": [["guardian", Vector3(3.5, 0.05, -1.8)], ["plant_ice", Vector3(1.4, 0.05, 2.8)], ["slime_ice", Vector3(4.8, 0.05, 1.6)], ["golem_ice", Vector3(13.0, 0.05, 2.2)], ["plant_ice", Vector3(15.0, 0.05, 3.4)]],
 	},
 	"desierto": {
 		"title": "Oasis Dorado", "ground": "sand", "trees": ["tree_gold", "tree_green"], "tufts": 40, "tuft_tint": "e8c070",
@@ -46,7 +46,7 @@ const TOWNS := {
 		"bushes": [Vector3(-11.6, 0, 5.2), Vector3(0.2, 0, 5.4), Vector3(4.4, 0, 5.2), Vector3(16.4, 0, 5.2)],
 		"crates": [[Vector3(-4.4, 0, ROAD_Z), 1], [Vector3(8.2, 0, ROAD_Z), 3], [Vector3(11.4, 0, 4.4), 0]],
 		"relics": [["stick", Vector3(-9.8, 0, 2.6)], ["stone", Vector3(4.6, 0, 2.6)]],
-		"enemies": [["cactus", Vector3(-1.6, 0.05, -1.4)], ["cactus", Vector3(6.4, 0.05, 3.6)], ["slime_sand", Vector3(3.8, 0.05, 1.2)], ["scorpion", Vector3(12.6, 0.05, 1.8)], ["slime_sand", Vector3(14.0, 0.05, 3.6)]],
+		"enemies": [["guardian", Vector3(-2.0, 0.05, 2.6)], ["cactus", Vector3(-1.6, 0.05, -1.4)], ["cactus", Vector3(6.4, 0.05, 3.6)], ["slime_sand", Vector3(3.8, 0.05, 1.2)], ["scorpion", Vector3(12.6, 0.05, 1.8)], ["slime_sand", Vector3(14.0, 0.05, 3.6)]],
 	},
 	"fragua": {
 		"title": "La Fragua", "ground": "ash", "trees": ["tree_red"], "tufts": 0,
@@ -61,9 +61,11 @@ const TOWNS := {
 		"crates": [[Vector3(-5.6, 0, 4.0), 4], [Vector3(5.4, 0, 3.6), 4]],
 		"relics": [["stick", Vector3(-10.0, 0, 2.4)], ["board", Vector3(5.2, 0, 1.8)]],
 		"magnet": Vector3(-8.4, 0, 1.2),
-		"enemies": [["slime_lava", Vector3(-6.0, 0.05, 2.6)], ["plant_fire", Vector3(5.4, 0.05, -1.6)], ["slime_lava", Vector3(6.0, 0.05, 2.6)], ["golem_ember", Vector3(14.6, 0.05, 3.0)], ["plant_fire", Vector3(17.0, 0.05, 3.2)]],
+		"enemies": [["guardian", Vector3(-4.0, 0.05, -1.2)], ["guardian", Vector3(15.0, 0.05, -1.8)], ["slime_lava", Vector3(-6.0, 0.05, 2.6)], ["plant_fire", Vector3(5.4, 0.05, -1.6)], ["slime_lava", Vector3(6.0, 0.05, 2.6)], ["golem_ember", Vector3(14.6, 0.05, 3.0)], ["plant_fire", Vector3(17.0, 0.05, 3.2)]],
 	},
 }
+
+const TEMPLE_DOOR := Vector3(3.4, 0, 3.9)
 
 var boxes := {}
 var quads := {}
@@ -74,6 +76,8 @@ func _initialize() -> void:
 	load_materials()
 	if wanted.is_empty() or wanted.has("aldea"):
 		build_aldea()
+	if wanted.is_empty() or wanted.has("templo"):
+		build_templo()
 	for id: String in TOWNS:
 		if wanted.is_empty() or wanted.has(id):
 			rng.seed = hash(id)
@@ -97,6 +101,9 @@ func load_materials() -> void:
 	veil.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	veil.albedo_color = Color(0.45, 1.3, 1.25, 0.45)
 	mats["portal"] = store(veil, "res://materials/portal.tres")
+	var red: StandardMaterial3D = veil.duplicate()
+	red.albedo_color = Color(1.5, 0.35, 0.45, 0.5)
+	mats["portal_boss"] = store(red, "res://materials/portal_boss.tres")
 
 
 # Equal pieces share one mesh, so towns weigh less and draw in batches.
@@ -141,6 +148,8 @@ func build_aldea() -> void:
 	start_level("Aldea del Arroyo")
 	root_node.add_child((load("res://scenes/world.tscn") as PackedScene).instantiate())
 	portal("Este", Vector3(18.25, 0, -0.45), "cerezo", "Oeste", Vector3(-0.4, 0.1, 1.6))
+	portal("Templo", TEMPLE_DOOR, "templo", "Salida")
+	redden(root_node.get_node("Templo"))
 	place_things({
 		"relics": [["stick", Vector3(1.7, 0.05, 2.0)], ["stone", Vector3(-0.9, 0.05, -1.8)], ["board", Vector3(1.8, 0.05, -2.0)], ["stick", Vector3(8.2, 0.0, 3.4)], ["stone", Vector3(16.2, 0.0, 2.4)], ["board", Vector3(-5.6, 0.0, 1.6)]],
 		"magnet": Vector3(0.4, 0.0, -0.8),
@@ -148,6 +157,55 @@ func build_aldea() -> void:
 		"enemies": [["slime", Vector3(-8.5, 0.05, 3.2)], ["slime", Vector3(6.0, 0.05, 4.2)], ["slime", Vector3(16.0, 0.05, -3.0)], ["plant", Vector3(-11.5, 0.05, 1.0)], ["plant", Vector3(17.5, 0.05, 4.5)]],
 	})
 	save_scene(root_node, "res://scenes/levels/aldea.tscn")
+
+
+func redden(gate: Node) -> void:
+	(gate.get_node("Veil") as MeshInstance3D).material_override = mats["portal_boss"]
+	for light in gate.find_children("*", "OmniLight3D", true, false):
+		light.light_color = Color("ff5a6a")
+
+
+## The arena of the boss. Everything its armours ask for is inside: metal to make, lamps, boards and lava.
+func build_templo() -> void:
+	start_level("Templo de las Eras", {"sun_color": "e0b8ff", "sun_energy": 0.95, "ambient_color": "8070c8", "ambient_energy": 0.75, "fog_color": "c090ff", "background": "2a1c44", "camera_minimum": Vector2(-9.0, -4.0), "camera_maximum": Vector2(14.0, 3.5)})
+	build_ground("ash", [8.0])
+	var t := group("Temple", root_node)
+	block(t, "PathFloor", Vector3(18.0, 0.1, 9.4), Vector3(-2.9, 0.004, 0.9), "cobble")
+	block(t, "PathIsland", Vector3(8.6, 0.1, 9.4), Vector3(14.2, 0.004, 0.9), "cobble")
+	town_lava(8.0)
+	for i in 9:
+		var x := -13.0 + i * 4.0
+		if absf(x - 8.0) < 2.4:
+			continue
+		var tall: float = [4.2, 3.4, 4.6, 2.6][i % 4]
+		block(t, "Base", Vector3(1.3, 0.4, 1.3), Vector3(x, 0.2, -5.4), "stone_wall", true)
+		block(t, "Column", Vector3(0.85, tall, 0.85), Vector3(x, tall * 0.5, -5.4), "stone_wall", true)
+		block(t, "Capital", Vector3(1.2, 0.34, 1.2), Vector3(x, tall + 0.1, -5.4), "gold" if i % 2 == 0 else "stone_wall")
+	block(t, "Wall", Vector3(20.6, 1.5, 0.7), Vector3(-4.2, 0.75, -6.6), "stone_wall", true)
+	block(t, "Wall", Vector3(10.0, 1.5, 0.7), Vector3(14.8, 0.75, -6.6), "stone_wall", true)
+	portal("Salida", Vector3(-12.2, 0, -1.6), "aldea", "Templo")
+	var props := group("Props", root_node)
+	for at: Vector3 in [Vector3(-9.4, 0, -3.6), Vector3(-4.6, 0, -3.8), Vector3(0.4, 0, -3.8), Vector3(5.2, 0, -3.6), Vector3(-7.6, 0, 5.4), Vector3(-1.4, 0, 5.6), Vector3(4.8, 0, 5.4), Vector3(11.4, 0, -3.6), Vector3(16.8, 0, -3.6)]:
+		lamp(props, at)
+	for at: Vector3 in [Vector3(-6.4, 0, 2.6), Vector3(-5.2, 0, -1.8), Vector3(-2.2, 0, 3.8), Vector3(4.6, 0, 3.4)]:
+		var c := abstract_group("AbstractCrate", props, at, "abstract_crate", "Caja", Vector3(0, 0.45, 0), Vector3(0.9, 0.9, 0.9))
+		block(c, "Mesh", Vector3.ONE * 0.9, Vector3(0, 0.45, 0), "crate", true)
+	town_limits()
+	place_things({
+		"relics": [["stick", Vector3(-10.4, 0.05, 2.2)], ["board", Vector3(-9.2, 0.05, 3.6)], ["stone", Vector3(-10.8, 0.05, 4.2)], ["board", Vector3(2.8, 0.05, 4.6)], ["stick", Vector3(12.0, 0.05, 4.2)]],
+		"magnet": Vector3(-9.4, 0.0, 0.6),
+		"energy": Vector3(-10.8, 0.0, 0.9),
+	})
+	var boss: Node3D = (load("res://scenes/enemy.tscn") as PackedScene).instantiate()
+	boss.name = "Boss"
+	boss.set_script(load("res://scripts/combat/boss.gd"))
+	boss.position = Vector3(0, 0.05, 0)
+	root_node.add_child(boss)
+	var bar := CanvasLayer.new()
+	bar.name = "BossBar"
+	bar.set_script(load("res://scripts/combat/boss_bar.gd"))
+	root_node.add_child(bar)
+	save_scene(root_node, "res://scenes/levels/templo.tscn")
 
 
 func build_town(id: String, town: Dictionary) -> void:
@@ -368,8 +426,9 @@ func place_things(town: Dictionary) -> void:
 		var orb := group("EnergyPickup", root_node, town.energy)
 		orb.set_script(load("res://scripts/energy/energy_pickup.gd"))
 	for entry: Array in town.get("enemies", []):
-		var enemy: Node3D = (load("res://scenes/enemy.tscn") as PackedScene).instantiate()
+		var enemy: Node3D = (load("res://scenes/%s.tscn" % ("guardian" if entry[0] == "guardian" else "enemy")) as PackedScene).instantiate()
 		enemy.name = (entry[0] as String).capitalize()
-		enemy.set("kind", entry[0])
+		if entry[0] != "guardian":
+			enemy.set("kind", entry[0])
 		enemy.position = entry[1]
 		root_node.add_child(enemy, true)

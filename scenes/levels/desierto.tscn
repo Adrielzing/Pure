@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/guardian.tscn" id="80_guardian"]
 [ext_resource type="Script" path="res://scripts/levels/level.gd" id="1_o5jxj"]
 [ext_resource type="Material" path="res://materials/sand.tres" id="2_7lgxe"]
 [ext_resource type="Material" path="res://materials/cobble.tres" id="3_5mk70"]
@@ -2177,3 +2178,6 @@ collision_layer = 2
 collision_mask = 5
 script = ExtResource("38_acmog")
 kind = "slime_sand"
+
+[node name="Guardian" parent="." instance=ExtResource("80_guardian")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0, 0.05, 2.6)
