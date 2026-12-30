@@ -1,0 +1,238 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/energy/energy_panel.gd" id="96_energy"]
+[ext_resource type="Script" path="res://scripts/levels/levels.gd" id="98_levels"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_gqmmt"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="3_yc10j"]
+[ext_resource type="Script" path="res://scripts/follow_camera.gd" id="11_yq6so"]
+[ext_resource type="Shader" path="res://shaders/time_vision.gdshader" id="12_fv21b"]
+[ext_resource type="Shader" path="res://shaders/vignette.gdshader" id="13_tel4y"]
+[ext_resource type="Script" path="res://scripts/controls.gd" id="14_qkpxi"]
+[ext_resource type="Script" path="res://scripts/combat/life_circle.gd" id="15_5q0nq"]
+[ext_resource type="Script" path="res://scripts/magnet/magnet_panel.gd" id="16_dgi5k"]
+[ext_resource type="Script" path="res://scripts/abstraction/abstraction_panel.gd" id="17_j8jky"]
+[ext_resource type="Script" path="res://scripts/time_eye/timeline_panel.gd" id="18_kmb1v"]
+[ext_resource type="Script" path="res://scripts/pause_menu.gd" id="19_fuf3a"]
+[ext_resource type="Script" path="res://scripts/title_menu.gd" id="97_title"]
+[ext_resource type="Script" path="res://scripts/inventory.gd" id="99_inv"]
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_pibwh"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 21.0
+dof_blur_far_transition = 9.0
+dof_blur_near_enabled = true
+dof_blur_near_distance = 13.2
+dof_blur_near_transition = 3.5
+dof_blur_amount = 0.09
+
+[sub_resource type="Environment" id="Environment_c6pm6"]
+background_mode = 1
+background_color = Color(0.2901961, 0.2901961, 0.44705883, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.53333336, 0.5647059, 0.8156863, 1)
+ambient_light_energy = 0.55
+tonemap_mode = 2
+tonemap_white = 4.0
+ssr_enabled = true
+ssao_enabled = true
+ssao_radius = 0.9
+ssao_intensity = 2.2
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.03
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.012
+volumetric_fog_albedo = Color(1, 0.8509804, 0.6901961, 1)
+volumetric_fog_anisotropy = 0.5
+volumetric_fog_length = 48.0
+adjustment_enabled = true
+adjustment_contrast = 1.05
+adjustment_saturation = 1.08
+
+[sub_resource type="Gradient" id="Gradient_5he1u"]
+offsets = PackedFloat32Array(0, 0.25, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_5poiv"]
+gradient = SubResource("Gradient_5he1u")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2cjbq"]
+emission_shape = 3
+emission_box_extents = Vector3(13, 1.3, 9)
+direction = Vector3(1, 0.4, 0)
+spread = 180.0
+initial_velocity_min = 0.1
+initial_velocity_max = 0.35
+gravity = Vector3(0, 0, 0)
+color_ramp = SubResource("GradientTexture1D_5poiv")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chjal"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(1.5, 1.3176471, 0.8117647, 1)
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_cjqg0"]
+material = SubResource("StandardMaterial3D_chjal")
+size = Vector2(0.05, 0.05)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vchkt"]
+shader = ExtResource("12_fv21b")
+shader_parameter/era_color = Color(1, 1, 1, 1)
+shader_parameter/strength = 0.0
+shader_parameter/reach = 5.2
+shader_parameter/half_angle = 0.56
+shader_parameter/eye_position = Vector3(0, 0, 0)
+shader_parameter/aim = Vector2(0, 1)
+shader_parameter/camera_position = Vector3(0, 8, 14)
+shader_parameter/camera_right = Vector3(1, 0, 0)
+shader_parameter/camera_up = Vector3(0, 1, 0)
+shader_parameter/camera_forward = Vector3(0, 0, -1)
+shader_parameter/lens = 0.25
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_txyw0"]
+shader = ExtResource("13_tel4y")
+shader_parameter/strength = 0.55
+
+[node name="Main" type="Node3D" unique_id=448882369]
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1705777073 instance=ExtResource("2_gqmmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 1.4)
+collision_mask = 5
+floor_max_angle = 0.87266463
+floor_snap_length = 0.4
+script = ExtResource("3_yc10j")
+
+[node name="Camera" type="Camera3D" parent="." unique_id=799678470 node_paths=PackedStringArray("target") groups=["game_camera"]]
+attributes = SubResource("CameraAttributesPractical_pibwh")
+current = true
+fov = 28.0
+script = ExtResource("11_yq6so")
+target = NodePath("../Player")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=470583605 groups=["sun"]]
+transform = Transform3D(0.6156615, 0.5065235, -0.6036512, 0, 0.76604444, 0.6427876, 0.7880107, -0.39573956, 0.47162408, 0, 0, 0)
+light_color = Color(1, 0.8117647, 0.61960787, 1)
+light_energy = 1.35
+light_volumetric_fog_energy = 1.4
+shadow_enabled = true
+shadow_blur = 0.7
+directional_shadow_max_distance = 48.0
+
+[node name="Environment" type="WorldEnvironment" parent="." unique_id=977660055 groups=["world_environment"]]
+environment = SubResource("Environment_c6pm6")
+
+[node name="Fireflies" type="GPUParticles3D" parent="." unique_id=1780362580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1.3, -3)
+cast_shadow = 0
+amount = 70
+lifetime = 7.0
+preprocess = 7.0
+visibility_aabb = AABB(-16, -3, -16, 32, 12, 32)
+process_material = SubResource("ParticleProcessMaterial_2cjbq")
+draw_pass_1 = SubResource("QuadMesh_cjqg0")
+
+[node name="Interface" type="CanvasLayer" parent="." unique_id=714071378]
+
+[node name="TimeVision" type="ColorRect" parent="Interface" unique_id=894174457 groups=["time_vision"]]
+visible = false
+material = SubResource("ShaderMaterial_vchkt")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Vignette" type="ColorRect" parent="Interface" unique_id=228102061]
+material = SubResource("ShaderMaterial_txyw0")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Hint" type="Label" parent="Interface" unique_id=1183140169 groups=["controls"]]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -56.0
+offset_right = 1000.0
+offset_bottom = -22.0
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.9529412, 0.8901961, 0.7529412, 1)
+theme_override_colors/font_outline_color = Color(0.16470589, 0.101960786, 0.13333334, 1)
+theme_override_constants/outline_size = 6
+script = ExtResource("14_qkpxi")
+
+[node name="LifeCircle" type="Control" parent="Interface" unique_id=264487950 groups=["life_circle"]]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -156.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 156.0
+mouse_filter = 2
+script = ExtResource("15_5q0nq")
+
+[node name="MagnetPanel" type="PanelContainer" parent="Interface" unique_id=730053542]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -24.0
+offset_top = 172.0
+offset_right = -24.0
+grow_horizontal = 0
+script = ExtResource("16_dgi5k")
+
+[node name="EnergyPanel" type="PanelContainer" parent="Interface" node_paths=PackedStringArray("above")]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -24.0
+offset_top = 172.0
+offset_right = -24.0
+grow_horizontal = 0
+script = ExtResource("96_energy")
+above = NodePath("../MagnetPanel")
+
+[node name="AbstractionPanel" type="Control" parent="Interface" unique_id=1033100063 groups=["abstraction_panel"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("17_j8jky")
+
+[node name="TimelinePanel" type="Control" parent="Interface" unique_id=2074879966 groups=["timeline_panel"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("18_kmb1v")
+
+[node name="Inventory" type="Control" parent="Interface"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("99_inv")
+
+[node name="PauseMenu" type="Control" parent="Interface" unique_id=2047869042]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("19_fuf3a")
+
+[node name="TitleMenu" type="Control" parent="Interface"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("97_title")
+
+[node name="Levels" type="Node3D" parent="."]
+script = ExtResource("98_levels")

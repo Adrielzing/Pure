@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/water.gdshader" id="1_4lgl7"]
+[ext_resource type="Texture2D" path="res://art/tiles/water.png" id="2_6tan1"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_4lgl7")
+shader_parameter/tint_a = Color(1, 1, 1, 1)
+shader_parameter/tint_b = Color(1, 1, 1, 1)
+shader_parameter/amount_a = 0.0
+shader_parameter/amount_b = 0.0
+shader_parameter/present_a = 1.0
+shader_parameter/present_b = 1.0
+shader_parameter/wave_center = Vector3(0, 0, 0)
+shader_parameter/wave_radius = 1000.0
+shader_parameter/wave_glow = 0.0
+shader_parameter/water_texture = ExtResource("2_6tan1")
+shader_parameter/texels_per_unit = 24.0
+shader_parameter/texture_size = 48.0
+shader_parameter/phase = 0.0

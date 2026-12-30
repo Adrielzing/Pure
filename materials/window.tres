@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/props/window.png" id="1_4ixg3"]
+[ext_resource type="Texture2D" path="res://art/props/window_glow.png" id="2_ksopf"]
+
+[resource]
+albedo_texture = ExtResource("1_4ixg3")
+roughness = 0.9
+emission_enabled = true
+emission_energy_multiplier = 0.75
+emission_texture = ExtResource("2_ksopf")
+texture_filter = 0

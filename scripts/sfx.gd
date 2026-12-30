@@ -1,0 +1,86 @@
+class_name Sfx
+## Sounds from res://audio, drawn by tools/make_sounds.gd.
+
+const NEAR := 4.0
+const FAR := 15.0
+const FADE := 1.6
+const REPEAT := 50
+const LOUDNESS := {
+	"step_grass": -18.0, "step_stone": -17.0, "step_wood": -15.0, "step_snow": -15.0, "step_sand": -17.0, "step_ash": -16.0, "step_metal": -19.0, "step_ice": -18.0, "hop": -18.0, "spit": -10.0, "pop": -14.0, "grass": -14.0, "leaves": -10.0, "dig": -12.0,
+	"swing": -12.0, "swing_light": -13.0, "swing_heavy": -9.0, "laser_swing": -13.0, "laser": -13.0,
+	"hit": -4.0, "ice_hit": -5.0, "hurt": -4.0, "quake": -3.0, "boom": -5.0, "freeze": -5.0, "steam": -10.0, "sizzle": -8.0,
+	"stun": -14.0, "touch": -12.0, "touch_end": -14.0, "change": -12.0, "switch": -8.0,
+	"ui_move": -16.0, "ui_accept": -13.0, "ui_open": -14.0, "ui_close": -14.0,
+}
+const USUAL := -9.0
+
+static var last := {}
+
+
+## A sound that belongs to a place: it pans, and fades as the player walks away.
+static func at(id: String, where: Vector3, volume := 0.0) -> void:
+	var tree: SceneTree = Engine.get_main_loop()
+	var player: Node3D = tree.get_first_node_in_group("player")
+	var distance := where.distance_to(player.global_position) if player else 0.0
+	if distance > FAR or repeated(id):
+		return
+	var sound := AudioStreamPlayer3D.new()
+	sound.attenuation_model = AudioStreamPlayer3D.ATTENUATION_DISABLED
+	sound.attenuation_filter_cutoff_hz = 20500
+	sound.position = where
+	sound.volume_db = loudness(id) + volume - maxf(distance - NEAR, 0.0) * FADE
+	start(sound, id, randf_range(0.93, 1.07))
+
+
+## A sound for the interface: it has no place and keeps going while the game is paused.
+static func ui(id: String) -> void:
+	if repeated(id):
+		return
+	var sound := AudioStreamPlayer.new()
+	sound.process_mode = Node.PROCESS_MODE_ALWAYS
+	sound.volume_db = loudness(id)
+	start(sound, id, 1.0)
+
+
+static func start(sound: Node, id: String, pitch: float) -> void:
+	sound.stream = stream(id)
+	sound.pitch_scale = pitch
+	sound.autoplay = true
+	sound.finished.connect(sound.queue_free)
+	Engine.get_main_loop().root.add_child.call_deferred(sound)
+
+
+static func hum(id: String) -> AudioStreamPlayer:
+	var wave: AudioStreamWAV = stream(id).duplicate()
+	wave.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	wave.loop_end = int(wave.get_length() * wave.mix_rate)
+	var sound := AudioStreamPlayer.new()
+	sound.stream = wave
+	sound.volume_linear = 0.0
+	return sound
+
+
+## Call it every physics frame: the hum swells and fades instead of clicking on and off.
+static func sustain(sound: AudioStreamPlayer, on: bool, volume: float, pitch: float) -> void:
+	sound.volume_linear = move_toward(sound.volume_linear, volume if on else 0.0, volume * 0.12)
+	sound.pitch_scale = lerpf(sound.pitch_scale, pitch, 0.15)
+	if on and not sound.playing:
+		sound.play()
+	elif not on and sound.playing and sound.volume_linear <= 0.0:
+		sound.stop()
+
+
+static func stream(id: String) -> AudioStreamWAV:
+	return load("res://audio/%s.wav" % id)
+
+
+static func loudness(id: String) -> float:
+	return LOUDNESS.get(id, USUAL)
+
+
+static func repeated(id: String) -> bool:
+	var now := Time.get_ticks_msec()
+	if now - last.get(id, -REPEAT) < REPEAT:
+		return true
+	last[id] = now
+	return false

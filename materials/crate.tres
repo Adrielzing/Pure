@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/props/crate.png" id="1_d1x0d"]
+
+[resource]
+albedo_texture = ExtResource("1_d1x0d")
+roughness = 0.9
+uv1_scale = Vector3(3, 2, 1)
+texture_filter = 0

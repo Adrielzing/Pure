@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/pixel_sprite.gdshader" id="1_ymxjy"]
+[ext_resource type="Texture2D" path="res://art/props/tuft_3.png" id="2_84ji7"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ymxjy")
+shader_parameter/albedo_texture = ExtResource("2_84ji7")
+shader_parameter/wind = 0.05
+shader_parameter/wrap = 0.65
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/glow_energy = 0.0

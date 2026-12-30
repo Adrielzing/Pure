@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/lava.gdshader" id="1_3bw7a"]
+[ext_resource type="Texture2D" path="res://art/tiles/lava.png" id="2_fwfyw"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_3bw7a")
+shader_parameter/lava_texture = ExtResource("2_fwfyw")
+shader_parameter/phase = 0.0

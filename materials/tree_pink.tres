@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/pixel_sprite.gdshader" id="1_oi7kg"]
+[ext_resource type="Texture2D" path="res://art/props/tree_pink.png" id="2_7msjw"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_oi7kg")
+shader_parameter/albedo_texture = ExtResource("2_7msjw")
+shader_parameter/wind = 0.06
+shader_parameter/wrap = 0.65
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/glow_energy = 0.0

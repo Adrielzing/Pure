@@ -1,0 +1,171 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/energy/energy_pickup.gd" id="90_energy"]
+[ext_resource type="Script" path="res://scripts/levels/level.gd" id="1_ftk16"]
+[ext_resource type="PackedScene" path="res://scenes/world.tscn" id="2_agsj7"]
+[ext_resource type="Script" path="res://scripts/levels/portal.gd" id="3_7nmft"]
+[ext_resource type="Material" path="res://materials/stone_wall.tres" id="4_7ptkj"]
+[ext_resource type="Material" path="res://materials/portal.tres" id="5_bh5hr"]
+[ext_resource type="Script" path="res://scripts/flicker_light.gd" id="6_t0lb3"]
+[ext_resource type="PackedScene" path="res://scenes/relic.tscn" id="7_f7guq"]
+[ext_resource type="Script" path="res://scripts/time_eye/relic.gd" id="8_x37c2"]
+[ext_resource type="Script" path="res://scripts/magnet/magnet_pickup.gd" id="9_gp2s8"]
+[ext_resource type="Material" path="res://materials/magnet.tres" id="10_3a01y"]
+[ext_resource type="Texture2D" path="res://art/magnet/magnet.png" id="11_cwmng"]
+[ext_resource type="PackedScene" path="res://scenes/enemy.tscn" id="12_0lcck"]
+[ext_resource type="Script" path="res://scripts/combat/enemy.gd" id="13_1rqfi"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_72mav"]
+material = ExtResource("4_7ptkj")
+size = Vector3(0.36, 2.5, 0.42)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_85ijd"]
+size = Vector3(0.36, 2.5, 0.42)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j3seg"]
+size = Vector3(0.36, 2.5, 0.42)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rs5ly"]
+material = ExtResource("4_7ptkj")
+size = Vector3(2.6, 0.34, 0.54)
+
+[sub_resource type="QuadMesh" id="QuadMesh_vsl8h"]
+material = ExtResource("5_bh5hr")
+size = Vector2(1.54, 2.43)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vv6s3"]
+size = Vector3(1.6, 2.5, 0.2)
+
+[node name="Level" type="Node3D" unique_id=423947680]
+script = ExtResource("1_ftk16")
+title = "Aldea del Arroyo"
+
+[node name="World" type="Node3D" parent="." unique_id=1183578583 instance=ExtResource("2_agsj7")]
+
+[node name="Este" type="Node3D" parent="." unique_id=234358479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.25, 0, -0.45)
+script = ExtResource("3_7nmft")
+town = "cerezo"
+door = "Oeste"
+arrival = Vector3(-0.4, 0.1, 1.6)
+
+[node name="Pillar" type="MeshInstance3D" parent="Este" unique_id=425414174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 1.25, 0)
+mesh = SubResource("BoxMesh_72mav")
+
+[node name="Body" type="StaticBody3D" parent="Este/Pillar" unique_id=140335570]
+
+[node name="Shape" type="CollisionShape3D" parent="Este/Pillar/Body" unique_id=2047238428]
+shape = SubResource("BoxShape3D_85ijd")
+
+[node name="Pillar2" type="MeshInstance3D" parent="Este" unique_id=512434986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 1.25, 0)
+mesh = SubResource("BoxMesh_72mav")
+
+[node name="Body" type="StaticBody3D" parent="Este/Pillar2" unique_id=1644752261]
+
+[node name="Shape" type="CollisionShape3D" parent="Este/Pillar2/Body" unique_id=607106599]
+shape = SubResource("BoxShape3D_j3seg")
+
+[node name="Lintel" type="MeshInstance3D" parent="Este" unique_id=741023799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+mesh = SubResource("BoxMesh_rs5ly")
+
+[node name="Veil" type="MeshInstance3D" parent="Este" unique_id=498327170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.215, -0.1)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_vsl8h")
+
+[node name="Body" type="StaticBody3D" parent="Este" unique_id=569973087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -0.6)
+
+[node name="Shape" type="CollisionShape3D" parent="Este/Body" unique_id=91576171]
+shape = SubResource("BoxShape3D_vv6s3")
+
+[node name="Glow" type="OmniLight3D" parent="Este" unique_id=359326243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0.5)
+light_color = Color(0.43529412, 0.9607843, 0.9098039, 1)
+light_energy = 1.2
+light_volumetric_fog_energy = 1.6
+omni_range = 3.4
+script = ExtResource("6_t0lb3")
+
+[node name="RelicStick" type="Node3D" parent="." unique_id=1000790725 instance=ExtResource("7_f7guq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 0.05, 2)
+script = ExtResource("8_x37c2")
+
+[node name="RelicStone" type="Node3D" parent="." unique_id=45899482 instance=ExtResource("7_f7guq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.05, -1.8)
+script = ExtResource("8_x37c2")
+kind = "stone"
+
+[node name="RelicBoard" type="Node3D" parent="." unique_id=308661305 instance=ExtResource("7_f7guq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0.05, -2)
+script = ExtResource("8_x37c2")
+kind = "board"
+
+[node name="RelicStick2" type="Node3D" parent="." unique_id=1637244396 instance=ExtResource("7_f7guq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.2, 0, 3.4)
+script = ExtResource("8_x37c2")
+
+[node name="RelicStone2" type="Node3D" parent="." unique_id=1415416866 instance=ExtResource("7_f7guq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.2, 0, 2.4)
+script = ExtResource("8_x37c2")
+kind = "stone"
+
+[node name="RelicBoard2" type="Node3D" parent="." unique_id=1079460272 instance=ExtResource("7_f7guq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0, 1.6)
+script = ExtResource("8_x37c2")
+kind = "board"
+
+[node name="MagnetPickup" type="Node3D" parent="." unique_id=1881607156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, -0.8)
+script = ExtResource("9_gp2s8")
+
+[node name="Sprite" type="Sprite3D" parent="MagnetPickup" unique_id=873898894]
+material_override = ExtResource("10_3a01y")
+pixel_size = 0.041666668
+texture = ExtResource("11_cwmng")
+hframes = 4
+
+[node name="@OmniLight3D@2" type="OmniLight3D" parent="MagnetPickup" unique_id=1293487065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0.5)
+light_color = Color(1, 0.8156863, 0.7529412, 1)
+light_energy = 1.2
+omni_range = 2.4
+
+[node name="Slime" type="CharacterBody3D" parent="." unique_id=1648432386 instance=ExtResource("12_0lcck")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0.05, 3.2)
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("13_1rqfi")
+
+[node name="Slime2" type="CharacterBody3D" parent="." unique_id=1925621323 instance=ExtResource("12_0lcck")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.05, 4.2)
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("13_1rqfi")
+
+[node name="Slime3" type="CharacterBody3D" parent="." unique_id=1540388335 instance=ExtResource("12_0lcck")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0.05, -3)
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("13_1rqfi")
+
+[node name="Plant" type="CharacterBody3D" parent="." unique_id=1428509656 instance=ExtResource("12_0lcck")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 0.05, 1)
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("13_1rqfi")
+kind = "plant"
+
+[node name="Plant2" type="CharacterBody3D" parent="." unique_id=714063989 instance=ExtResource("12_0lcck")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 0.05, 4.5)
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("13_1rqfi")
+kind = "plant"
+
+[node name="EnergyPickup" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -0.9)
+script = ExtResource("90_energy")
