@@ -17,6 +17,32 @@ func _initialize() -> void:
 		steps()
 		quit()
 		return
+	# "-- fire" draws only the sounds of the campfire.
+	if OS.get_cmdline_user_args().has("fire"):
+		fire()
+		voices()
+		quit()
+		return
+	# "-- animals" draws only the voices of the animals.
+	if OS.get_cmdline_user_args().has("animals"):
+		animals()
+		quit()
+		return
+	# "-- drinks" draws only the sounds of the drinks.
+	if OS.get_cmdline_user_args().has("drinks"):
+		drinks()
+		quit()
+		return
+	# "-- books" draws only the sounds of the books.
+	if OS.get_cmdline_user_args().has("books"):
+		books()
+		quit()
+		return
+	# "-- fishing" draws only the sounds of the rod.
+	if OS.get_cmdline_user_args().has("fishing"):
+		fishing()
+		quit()
+		return
 	fights()
 	weapons()
 	matter()
@@ -25,6 +51,12 @@ func _initialize() -> void:
 	abilities()
 	steps()
 	interface()
+	fishing()
+	books()
+	drinks()
+	fire()
+	voices()
+	animals()
 	quit()
 
 
@@ -431,3 +463,144 @@ func write(id: String, gain: float, fade: bool) -> void:
 	wave.mix_rate = RATE
 	wave.data = data
 	wave.save_to_wav("res://audio/%s.wav" % id)
+
+
+func fishing() -> void:
+	begin(0.5)
+	noise(900, 3200, 0.1, 0.6, 0.8, 0.0, 0.05)
+	pings(7, 1800, 2600, 0.02, 0.18, 0.12, 0.28)
+	save("cast")
+	begin(0.35)
+	tone(320, 780, 0.05, 0.8, 0.0, "sine", 0.004)
+	tone(520, 1100, 0.03, 0.35, 0.07, "sine", 0.004)
+	noise(1400, 700, 0.03, 0.25, 0.9)
+	save("plop")
+	begin(0.6)
+	noise(700, 2200, 0.09, 0.6, 0.7)
+	tone(988, 988, 0.07, 0.6, 0.04, "triangle")
+	tone(1319, 1319, 0.12, 0.6, 0.14, "triangle")
+	save("bite")
+	begin(0.5)
+	tone(900, 180, 0.06, 0.8, 0.0, "triangle")
+	noise(5200, 1800, 0.04, 0.9, 0.9)
+	save("snap")
+	begin(1.0)
+	for i in 4:
+		tone([523, 659, 784, 1047][i], [523, 659, 784, 1047][i], 0.16, 0.5, i * 0.09, "triangle")
+	pings(8, 1500, 3000, 0.05, 0.15, 0.35, 0.4)
+	save("catch")
+	# Clicks of the reel, evenly spaced over one second so it loops.
+	track = PackedFloat32Array()
+	track.resize(RATE)
+	for i in RATE:
+		var t := fmod(float(i) / RATE, 1.0 / 16.0)
+		track[i] = sin(TAU * 1500.0 * t) * exp(-t * 260.0) + 0.5 * sin(TAU * 420.0 * t) * exp(-t * 150.0)
+	save("reel", false)
+
+
+func books() -> void:
+	begin(0.4)
+	noise(2600, 5200, 0.07, 0.5, 0.7, 0.0, 0.05)
+	noise(1500, 700, 0.03, 0.35, 0.8, 0.16, 0.01)
+	save("page")
+	begin(0.9)
+	noise(500, 240, 0.06, 0.7, 0.8)
+	tone(150, 110, 0.06, 0.4, 0.0, "triangle")
+	noise(1800, 4200, 0.16, 0.45, 0.7, 0.16, 0.14)
+	pings(6, 1400, 2400, 0.08, 0.1, 0.35, 0.35)
+	save("book_open")
+	begin(0.6)
+	noise(3600, 1500, 0.1, 0.4, 0.7, 0.0, 0.08)
+	noise(420, 160, 0.06, 1.0, 0.8, 0.26)
+	tone(120, 70, 0.07, 0.7, 0.26, "triangle")
+	save("book_close")
+
+
+func drinks() -> void:
+	begin(1.1)
+	noise(2400, 3800, 0.1, 0.22, 0.5, 0.0, 0.12)
+	for i in 3:
+		tone(190, 420, 0.045, 0.8, 0.3 + i * 0.24, "sine", 0.02)
+		noise(500, 900, 0.03, 0.3, 0.5, 0.32 + i * 0.24, 0.01)
+	save("gulp")
+	begin(0.4)
+	noise(1100, 500, 0.03, 0.7, 0.6)
+	tone(1250, 1180, 0.05, 0.35, 0.0, "triangle")
+	tone(240, 160, 0.05, 0.5, 0.0, "triangle")
+	save("cup_down")
+
+
+func fire() -> void:
+	begin(0.22)
+	noise(2600, 1700, 0.014, 0.8, 0.9, 0.0, 0.003)
+	tone(1250, 1050, 0.025, 0.22, 0.0, "triangle", 0.003)
+	save("flint")
+	begin(1.1)
+	noise(300, 1300, 0.22, 0.9, 0.6, 0.0, 0.12)
+	noise(160, 420, 0.3, 0.7, 0.7, 0.08, 0.1)
+	pings(6, 900, 2400, 0.015, 0.35, 0.3, 0.6)
+	save("ignite")
+	begin(0.35)
+	for i in 4:
+		noise(2600 - i * 300, 1300, 0.018, 0.8, 0.7, i * 0.045)
+	save("crunch")
+	hearth(10.0, 0.8)
+	save("fire_loop", false)
+
+
+## A soft, low breath of fire with a few dull pops, far apart. The end is blended into the start, so it loops unheard.
+func hearth(length: float, blend: float) -> void:
+	begin(length + blend)
+	var deep := 0.0
+	var soft := 0.0
+	var floor_of := 0.0
+	for i in track.size():
+		var t := float(i) / RATE
+		deep += (randf_range(-1.0, 1.0) - deep) * 0.035
+		soft += (deep - soft) * 0.06
+		floor_of += (soft - floor_of) * 0.004
+		var breath := 0.75 + 0.15 * sin(TAU * t / 5.0) + 0.1 * sin(TAU * t / 2.0 + 1.0)
+		track[i] = (soft - floor_of) * 3.2 * breath
+	var at := 0.9
+	while at < length - 0.4:
+		noise(randf_range(480, 1100), 320, randf_range(0.008, 0.02), randf_range(0.05, 0.16), 0.9, at, 0.003)
+		if randf() < 0.3:
+			noise(randf_range(700, 1300), 500, 0.008, 0.06, 0.9, at + randf_range(0.05, 0.12), 0.003)
+		at += randf_range(0.25, 1.1)
+	var kept := int(length * RATE)
+	var over := int(blend * RATE)
+	for i in over:
+		var turn := float(i) / over * PI * 0.5
+		track[i] = track[i] * sin(turn) + track[kept + i] * cos(turn)
+	track.resize(kept)
+
+
+## One syllable of somebody talking; Person plays it higher or lower.
+func voices() -> void:
+	begin(0.09)
+	tone(330, 290, 0.03, 0.6, 0.0, "triangle", 0.008)
+	tone(660, 560, 0.02, 0.2, 0.0, "sine", 0.008)
+	save("voice")
+
+
+## A trembling bleat, a long low, a cluck and two grunts.
+func animals() -> void:
+	begin(0.75)
+	for i in 11:
+		tone(430 - i * 6, 405 - i * 6, 0.03, 0.34 * (1.0 - i * 0.05), i * 0.052, "saw", 0.014)
+		tone(860 - i * 10, 820 - i * 10, 0.02, 0.12, i * 0.052, "triangle", 0.014)
+	save("sheep")
+	begin(1.2)
+	tone(118, 150, 0.32, 0.42, 0.0, "saw", 0.22)
+	tone(236, 296, 0.3, 0.22, 0.0, "triangle", 0.25)
+	save("cow")
+	begin(0.4)
+	for start: float in [0.0, 0.11]:
+		tone(620, 880, 0.022, 0.4, start, "triangle", 0.006)
+	tone(700, 1250, 0.05, 0.42, 0.21, "triangle", 0.012)
+	save("hen")
+	begin(0.5)
+	for start: float in [0.0, 0.2]:
+		tone(150, 105, 0.05, 0.4, start, "saw", 0.012)
+		noise(500, 320, 0.05, 0.35, 3.0, start, 0.01)
+	save("pig")

@@ -1,6 +1,8 @@
 extends Abstractable
 
 @export var wave_reach := 36.0
+## Half of the width and of the length: a stream by default, wider for a lake.
+@export var half := Vector2(1.5, 20.0)
 
 const FLOW := 0.58
 
@@ -47,7 +49,7 @@ func current_speed() -> float:
 
 
 func holds(point: Vector3) -> bool:
-	return value("state") != "ice" and absf(point.x - global_position.x) < 1.5 and point.y < 0.05 and absf(point.z - global_position.z) < 20.0
+	return value("state") != "ice" and absf(point.x - global_position.x) < half.x and point.y < 0.05 and absf(point.z - global_position.z) < half.y
 
 
 func surface_height() -> float:
@@ -122,11 +124,11 @@ func freeze_ground(solid: bool) -> void:
 	for shape: CollisionShape3D in $Barriers.find_children("*", "CollisionShape3D", true, false):
 		shape.set_deferred("disabled", solid)
 	if not solid:
-		var area := AABB(global_position - Vector3(1.6, 1.5, 20), Vector3(3.2, 1.55, 40))
+		var area := AABB(global_position - Vector3(half.x + 0.1, 1.5, half.y), Vector3(half.x * 2.0 + 0.2, 1.55, half.y * 2.0))
 		get_tree().call_group("player", "leave_area", area)
 	for node: Node3D in get_tree().get_nodes_in_group("crates") + get_tree().get_nodes_in_group("relics"):
 		var away := node.global_position - global_position
-		if absf(away.x) < 1.6 and absf(away.z) < 20.0 and node.global_position.y < 0.08:
+		if absf(away.x) < half.x + 0.1 and absf(away.z) < half.y and node.global_position.y < 0.08:
 			if solid and node is AbstractCrate:
 				node.hold_still()
 			release_later(node, solid)

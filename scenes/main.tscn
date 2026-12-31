@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/energy/energy_panel.gd" id="96_energy"]
+[ext_resource type="Script" path="res://scripts/fishing/fishing_panel.gd" id="97_fishing"]
 [ext_resource type="Script" path="res://scripts/levels/levels.gd" id="98_levels"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_gqmmt"]
 [ext_resource type="Script" path="res://scripts/player.gd" id="3_yc10j"]
@@ -196,6 +197,14 @@ offset_right = -24.0
 grow_horizontal = 0
 script = ExtResource("96_energy")
 above = NodePath("../MagnetPanel")
+
+[node name="FishingPanel" type="Control" parent="Interface"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("97_fishing")
 
 [node name="AbstractionPanel" type="Control" parent="Interface" unique_id=1033100063 groups=["abstraction_panel"]]
 layout_mode = 3

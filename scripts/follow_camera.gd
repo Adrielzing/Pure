@@ -15,6 +15,8 @@ var far_blur := 0.0
 
 
 func _ready() -> void:
+	# The scene keeps its own copy between games, so the blur must not be changed there.
+	attributes = attributes.duplicate()
 	near_blur = attributes.dof_blur_near_distance
 	far_blur = attributes.dof_blur_far_distance
 	focus = wanted_focus()

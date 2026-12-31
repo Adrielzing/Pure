@@ -8,6 +8,8 @@ const SHINE := 1.2
 var base_energy := 1.0
 var offset := 0.0
 var drain := 0.0
+## Street lamps are nearly out by day.
+var share := 1.0
 var taken := false
 var dimmed: Array[Dictionary] = []
 var motion: Tween
@@ -21,7 +23,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	var t := Time.get_ticks_msec() * 0.001 + offset
-	light_energy = base_energy * (1.0 - drain) * (1.0 + amount * (sin(t * 7.0) * 0.5 + sin(t * 13.3) * 0.5))
+	light_energy = base_energy * share * (1.0 - drain) * (1.0 + amount * (sin(t * 7.0) * 0.5 + sin(t * 13.3) * 0.5))
 
 
 func is_free() -> bool:

@@ -3,6 +3,8 @@ extends GameMenu
 
 const FADE := 0.25
 
+var saved := false
+
 
 func _ready() -> void:
 	visible = false
@@ -11,7 +13,16 @@ func _ready() -> void:
 
 
 func main_entries() -> Array[Dictionary]:
-	return [named("Continuar", resume), named("Controles", show_page.bind("keys")), named("Opciones", show_page.bind("options")), named("Menú de inicio", to_title), named("Salir", quit)]
+	var list: Array[Dictionary] = [named("Continuar", resume)]
+	if Saves.slot != "":
+		list.append(line(func() -> String: return "Partida guardada" if saved else "Guardar partida", keep))
+	list.append_array([named("Opciones", show_page.bind("options")), named("Menú de inicio", to_title), named("Salir", quit)] as Array[Dictionary])
+	return list
+
+
+func keep() -> void:
+	saved = Saves.save()
+	refresh()
 
 
 func _input(event: InputEvent) -> void:
@@ -30,6 +41,7 @@ func _input(event: InputEvent) -> void:
 
 
 func open() -> void:
+	saved = false
 	show_page("main")
 	enter(FADE)
 
@@ -45,6 +57,4 @@ func resume() -> void:
 
 func to_title() -> void:
 	closing = true
-	Controls.stop_rumble()
-	get_tree().paused = false
-	get_tree().reload_current_scene()
+	to_title_of(get_tree())

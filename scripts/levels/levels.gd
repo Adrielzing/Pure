@@ -9,9 +9,18 @@ const TOWNS := {
 	"desierto": "res://scenes/levels/desierto.tscn",
 	"fragua": "res://scenes/levels/fragua.tscn",
 	"templo": "res://scenes/levels/templo.tscn",
+	"ruinas": "res://scenes/levels/ruinas.tscn",
+	"lago": "res://scenes/levels/lago.tscn",
+	"patio": "res://scenes/levels/patio.tscn",
+	"orilla": "res://scenes/levels/orilla.tscn",
+	"coto": "res://scenes/levels/coto.tscn",
+	"manzano": "res://scenes/levels/manzano.tscn",
+	"valle": "res://scenes/levels/valle.tscn",
 }
 const FADE := 0.22
 const WARM_FRAMES := 3
+## Seconds between the games saved on their own.
+const SAVE_EVERY := 45.0
 
 static var main: Levels
 
@@ -21,6 +30,9 @@ var level: Level
 var town := ""
 var pending := ""
 var travelling := false
+var unsaved := 0.0
+## The door the player went through, or null in the street.
+var inside: HouseDoor
 var curtain: ColorRect
 var sign_label: Label
 
@@ -37,9 +49,37 @@ func _ready() -> void:
 	for argument in OS.get_cmdline_user_args():
 		if argument.begins_with("--town=") and TOWNS.has(argument.trim_prefix("--town=")):
 			first = argument.trim_prefix("--town=")
+	if Saves.slot != "":
+		first = Saves.data.town
+		Saves.give(player)
+		curtain.color.a = 1.0
+	add_child(Daytime.new())
 	show_town(first, load(TOWNS[first]))
+	if Saves.slot != "" and not Saves.is_story():
+		Saves.place(player)
+		camera.focus = camera.wanted_focus()
+		camera.place()
 	player.get_node("Combat").enter_level(player.global_position)
 	announce()
+	if Saves.slot != "":
+		for i in WARM_FRAMES:
+			await get_tree().process_frame
+		fade(0.0)
+
+
+func _process(delta: float) -> void:
+	if Saves.slot == "":
+		return
+	Saves.data.seconds = Saves.data.get("seconds", 0.0) + delta
+	unsaved += delta
+	if unsaved > SAVE_EVERY and not travelling and not player.travelling:
+		unsaved = 0.0
+		Saves.save()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		Saves.save()
 
 
 ## Where things dropped in the world belong, so they leave memory with their town.
@@ -81,6 +121,7 @@ func travel(id: String, door: String) -> void:
 		await get_tree().process_frame
 	player.travelling = false
 	travelling = false
+	Saves.save()
 	announce()
 	await fade(0.0)
 
@@ -90,8 +131,21 @@ func show_town(id: String, scene: PackedScene) -> void:
 	level = scene.instantiate()
 	add_child(level)
 	level.enter()
+	frame_town()
+
+
+func frame_town() -> void:
 	camera.minimum = level.camera_minimum
 	camera.maximum = level.camera_maximum
+
+
+## Back to the light and the limits of the street. Also used when the player faints indoors.
+func leave_house() -> void:
+	if inside == null:
+		return
+	inside = null
+	level.light_up()
+	frame_town()
 
 
 func arrive(at: Vector3) -> void:
@@ -113,8 +167,8 @@ func fade(amount: float) -> void:
 	await tween.finished
 
 
-func announce() -> void:
-	sign_label.text = level.title
+func announce(text := "") -> void:
+	sign_label.text = text if text != "" else level.title
 	var tween := create_tween()
 	tween.tween_property(sign_label, "modulate:a", 1.0, 0.3)
 	tween.tween_interval(1.6)

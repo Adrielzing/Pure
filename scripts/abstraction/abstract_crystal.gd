@@ -1,10 +1,6 @@
 extends Abstractable
 
-const HOURS := {
-	"sunset": {"sun": Color("ffcf9e"), "energy": 1.35, "ambient": Color("8890d0"), "fill": 0.55, "fog": Color("ffd9b0")},
-	"night": {"sun": Color("7f9cff"), "energy": 0.65, "ambient": Color("6a78d8"), "fill": 0.85, "fog": Color("7f90d8")},
-	"day": {"sun": Color("fff6e4"), "energy": 1.75, "ambient": Color("b4c6ff"), "fill": 0.8, "fog": Color("eaf2ff")},
-}
+const HOURS := {"sunset": 18.5, "night": 22.0, "day": 11.0}
 
 var material: StandardMaterial3D
 var energy := 1.0
@@ -37,17 +33,10 @@ func visuals() -> Array[Node]:
 
 
 func apply(id: String) -> void:
-	var tween := create_tween().set_parallel()
 	if id == "hour":
-		var hour: Dictionary = HOURS[value("hour")]
-		var sun: DirectionalLight3D = get_tree().get_first_node_in_group("sun")
-		var environment: Environment = get_tree().get_first_node_in_group("world_environment").environment
-		tween.tween_property(sun, "light_color", hour.sun, 1.6)
-		tween.tween_property(sun, "light_energy", hour.energy, 1.6)
-		tween.tween_property(environment, "ambient_light_color", hour.ambient, 1.6)
-		tween.tween_property(environment, "ambient_light_energy", hour.fill, 1.6)
-		tween.tween_property(environment, "volumetric_fog_albedo", hour.fog, 1.6)
+		Daytime.hurry_to(HOURS[value("hour")], 2.4, self)
 		return
+	var tween := create_tween().set_parallel()
 	var color: Color = value("color")
 	var power: float = value("power")
 	tween.tween_property(material, "albedo_color", color, 0.4)

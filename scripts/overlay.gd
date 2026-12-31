@@ -4,7 +4,10 @@ extends Control
 const LEFT := 130.0
 const VIEW := Vector3(-2.0, 0.1, 0.0)
 const CLOSE := 0.62
-const WORLD := ["TimeVision", "Vignette"]
+const WORLD := ["TimeVision", "Vignette", "Underwater", "Mind"]
+## What the camera looks at while nothing asks for a closer look: the whole body.
+const CHEST := 1.1
+const GLIDE := 6.0
 
 var clock := 0.0
 var blend := 0.0
@@ -15,6 +18,10 @@ var saved_zoom := 1.0
 var living: Dictionary = {}
 var hint: HBoxContainer
 var motion: Tween
+var height := CHEST
+var near := CLOSE
+## Over 1 the traveler goes further to the right, away from the text.
+var aside := 1.0
 
 @onready var player: Player = get_tree().get_first_node_in_group("player")
 @onready var camera: Camera3D = get_tree().get_first_node_in_group("game_camera")
@@ -112,10 +119,21 @@ func unstage() -> void:
 	living.clear()
 
 
+## Height over the ground and zoom that the camera goes to.
+func gaze() -> Vector2:
+	return Vector2(CHEST, CLOSE)
+
+
 func _process(delta: float) -> void:
 	clock += delta
 	if staged:
+		var wanted := gaze()
+		var amount := 1.0 - exp(-GLIDE * delta)
+		height = lerpf(height, wanted.x, amount)
+		near = lerpf(near, wanted.y, amount)
+		aside = lerpf(aside, 1.3 if wanted.y < CLOSE else 1.0, amount)
+		var side := near / CLOSE * aside
 		var middle: Vector3 = camera.wanted_focus() - camera.shift
-		var goal := player.global_position + Vector3.UP * 1.1 + VIEW + Vector3(sin(clock * 0.22) * 0.25, 0, 0) - middle
+		var goal := player.global_position + Vector3.UP * height + VIEW * side + Vector3(sin(clock * 0.22) * 0.25 * side, 0, 0) - middle
 		camera.shift = saved_shift.lerp(goal, blend)
-		camera.zoom = lerpf(saved_zoom, CLOSE, blend)
+		camera.zoom = lerpf(saved_zoom, near, blend)

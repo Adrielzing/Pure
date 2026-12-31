@@ -46,6 +46,7 @@ func setup_input() -> void:
 		"pole": [[KEY_C], JOY_BUTTON_RIGHT_STICK, -1, 0.0],
 		"ride": [[KEY_V], JOY_BUTTON_LEFT_STICK, -1, 0.0],
 		"energy": [[KEY_L], JOY_BUTTON_B, -1, 0.0],
+		"fish": [[KEY_T], JOY_BUTTON_B, -1, 0.0],
 		"cancel": [[KEY_ESCAPE], JOY_BUTTON_B, -1, 0.0],
 		"pause": [[KEY_P], JOY_BUTTON_START, -1, 0.0],
 	}
@@ -678,7 +679,7 @@ func particles(id: String, parent: Node, at: Vector3, count: int, life: float, c
 
 
 func build_bridge() -> void:
-	var b := group("Bridge", root_node, Vector3(12.05, 0, 0.7))
+	var b := abstract_group("Bridge", root_node, Vector3(12.05, 0, 0.7), "abstract_bridge", "Puente", Vector3(0, 0.4, 0), Vector3(4.2, 1.2, 2.0))
 	block(b, "Deck", Vector3(4.0, 0.18, 2.0), Vector3(0, 0.02, 0), "wood")
 	collider(b, Vector3(4.4, 0.3, 2.0), Vector3(0, -0.04, 0))
 	for z in [-1.0, 1.0]:

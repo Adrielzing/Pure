@@ -3,10 +3,10 @@ extends Label
 
 signal changed
 
-const KEYBOARD := {"energy": "L", "magnet": "F", "pole": "C", "ride": "V", "touch": "E", "restore": "R", "eye": "Q", "attack": "J", "defend": "K", "drop": "G", "inventory": "I", "pause": "Esc"}
-const XBOX := {"energy": "B", "magnet": "LT", "pole": "R3", "ride": "L3", "touch": "A", "cancel": "B", "run": "X", "restore": "Y", "era_next": "Y", "eye": "LB", "attack": "RB", "defend": "RT", "inventory": "View", "pause": "Menu"}
-const PLAYSTATION := {"energy": "Círculo", "magnet": "L2", "pole": "R3", "ride": "L3", "touch": "Cruz", "cancel": "Círculo", "run": "Cuadrado", "restore": "Triángulo", "era_next": "Triángulo", "eye": "L1", "attack": "R1", "defend": "R2", "inventory": "Create", "pause": "Options"}
-const NINTENDO := {"energy": "A", "magnet": "ZL", "pole": "R3", "ride": "L3", "touch": "B", "cancel": "A", "run": "Y", "restore": "X", "era_next": "X", "eye": "L", "attack": "R", "defend": "ZR", "inventory": "-", "pause": "+"}
+const KEYBOARD := {"cancel": "Esc", "energy": "L", "fish": "T", "magnet": "F", "pole": "C", "ride": "V", "touch": "E", "restore": "R", "run": "Shift", "eye": "Q", "attack": "J", "defend": "K", "drop": "G", "inventory": "I", "pause": "Esc"}
+const XBOX := {"energy": "B", "fish": "B", "magnet": "LT", "pole": "R3", "ride": "L3", "touch": "A", "cancel": "B", "run": "X", "restore": "Y", "era_next": "Y", "eye": "LB", "attack": "RB", "defend": "RT", "inventory": "View", "pause": "Menu"}
+const PLAYSTATION := {"energy": "Círculo", "fish": "Círculo", "magnet": "L2", "pole": "R3", "ride": "L3", "touch": "Cruz", "cancel": "Círculo", "run": "Cuadrado", "restore": "Triángulo", "era_next": "Triángulo", "eye": "L1", "attack": "R1", "defend": "R2", "inventory": "Create", "pause": "Options"}
+const NINTENDO := {"energy": "A", "fish": "A", "magnet": "ZL", "pole": "R3", "ride": "L3", "touch": "B", "cancel": "A", "run": "Y", "restore": "X", "era_next": "X", "eye": "L", "attack": "R", "defend": "ZR", "inventory": "-", "pause": "+"}
 const STICK_THRESHOLD := 0.5
 const SETTINGS := "user://settings.cfg"
 

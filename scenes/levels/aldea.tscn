@@ -50,53 +50,79 @@ size = Vector2(1.54, 2.43)
 [sub_resource type="BoxShape3D" id="BoxShape3D_rxhm8"]
 size = Vector3(1.6, 2.5, 0.2)
 
-[node name="Level" type="Node3D" unique_id=1632378816]
+[sub_resource type="BoxShape3D" id="BoxShape3D_0nfq0"]
+size = Vector3(0.36, 2.5, 0.42)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v1qmy"]
+size = Vector3(0.36, 2.5, 0.42)
+
+[sub_resource type="QuadMesh" id="QuadMesh_fhmpj"]
+material = ExtResource("5_f7guq")
+size = Vector2(1.54, 2.43)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_htouv"]
+size = Vector3(1.6, 2.5, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u3h71"]
+size = Vector3(0.36, 2.5, 0.42)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l0kt7"]
+size = Vector3(0.36, 2.5, 0.42)
+
+[sub_resource type="QuadMesh" id="QuadMesh_rbh81"]
+material = ExtResource("5_f7guq")
+size = Vector2(1.54, 2.43)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dkvil"]
+size = Vector3(1.6, 2.5, 0.2)
+
+[node name="Level" type="Node3D" unique_id=1426058686]
 script = ExtResource("1_7nmft")
 title = "Aldea del Arroyo"
 
 [node name="World" type="Node3D" parent="." unique_id=1183578583 instance=ExtResource("2_7ptkj")]
 
-[node name="Este" type="Node3D" parent="." unique_id=1365458017]
+[node name="Este" type="Node3D" parent="." unique_id=1597551514]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.25, 0, -0.45)
 script = ExtResource("3_bh5hr")
 town = "cerezo"
 door = "Oeste"
 arrival = Vector3(-0.4, 0.1, 1.6)
 
-[node name="Pillar" type="MeshInstance3D" parent="Este" unique_id=1928329511]
+[node name="Pillar" type="MeshInstance3D" parent="Este" unique_id=1314815392]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 1.25, 0)
 mesh = SubResource("BoxMesh_vsl8h")
 
-[node name="Body" type="StaticBody3D" parent="Este/Pillar" unique_id=1270680583]
+[node name="Body" type="StaticBody3D" parent="Este/Pillar" unique_id=1869496190]
 
-[node name="Shape" type="CollisionShape3D" parent="Este/Pillar/Body" unique_id=1067139852]
+[node name="Shape" type="CollisionShape3D" parent="Este/Pillar/Body" unique_id=1133510885]
 shape = SubResource("BoxShape3D_vv6s3")
 
-[node name="Pillar2" type="MeshInstance3D" parent="Este" unique_id=509476399]
+[node name="Pillar2" type="MeshInstance3D" parent="Este" unique_id=759152541]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 1.25, 0)
 mesh = SubResource("BoxMesh_vsl8h")
 
-[node name="Body" type="StaticBody3D" parent="Este/Pillar2" unique_id=1981765362]
+[node name="Body" type="StaticBody3D" parent="Este/Pillar2" unique_id=149531931]
 
-[node name="Shape" type="CollisionShape3D" parent="Este/Pillar2/Body" unique_id=1372718980]
+[node name="Shape" type="CollisionShape3D" parent="Este/Pillar2/Body" unique_id=536348857]
 shape = SubResource("BoxShape3D_daip3")
 
-[node name="Lintel" type="MeshInstance3D" parent="Este" unique_id=337409886]
+[node name="Lintel" type="MeshInstance3D" parent="Este" unique_id=894867454]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
 mesh = SubResource("BoxMesh_65jck")
 
-[node name="Veil" type="MeshInstance3D" parent="Este" unique_id=48694168]
+[node name="Veil" type="MeshInstance3D" parent="Este" unique_id=513482500]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.215, -0.1)
 cast_shadow = 0
 mesh = SubResource("QuadMesh_nqmes")
 
-[node name="Body" type="StaticBody3D" parent="Este" unique_id=657042103]
+[node name="Body" type="StaticBody3D" parent="Este" unique_id=1898387033]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -0.6)
 
-[node name="Shape" type="CollisionShape3D" parent="Este/Body" unique_id=232741201]
+[node name="Shape" type="CollisionShape3D" parent="Este/Body" unique_id=1912476532]
 shape = SubResource("BoxShape3D_54efl")
 
-[node name="Glow" type="OmniLight3D" parent="Este" unique_id=2127061372]
+[node name="Glow" type="OmniLight3D" parent="Este" unique_id=61559649]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0.5)
 light_color = Color(0.43529412, 0.9607843, 0.9098039, 1)
 light_energy = 1.2
@@ -104,49 +130,144 @@ light_volumetric_fog_energy = 1.6
 omni_range = 3.4
 script = ExtResource("6_x37c2")
 
-[node name="Templo" type="Node3D" parent="." unique_id=311438630]
+[node name="Templo" type="Node3D" parent="." unique_id=1819863912]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 3.9)
 script = ExtResource("3_bh5hr")
 town = "templo"
 door = "Salida"
 
-[node name="Pillar" type="MeshInstance3D" parent="Templo" unique_id=1429101804]
+[node name="Pillar" type="MeshInstance3D" parent="Templo" unique_id=5762518]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 1.25, 0)
 mesh = SubResource("BoxMesh_vsl8h")
 
-[node name="Body" type="StaticBody3D" parent="Templo/Pillar" unique_id=1343873982]
+[node name="Body" type="StaticBody3D" parent="Templo/Pillar" unique_id=1550384761]
 
-[node name="Shape" type="CollisionShape3D" parent="Templo/Pillar/Body" unique_id=1653874412]
+[node name="Shape" type="CollisionShape3D" parent="Templo/Pillar/Body" unique_id=1953599556]
 shape = SubResource("BoxShape3D_v0rkt")
 
-[node name="Pillar2" type="MeshInstance3D" parent="Templo" unique_id=1884016956]
+[node name="Pillar2" type="MeshInstance3D" parent="Templo" unique_id=925642126]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 1.25, 0)
 mesh = SubResource("BoxMesh_vsl8h")
 
-[node name="Body" type="StaticBody3D" parent="Templo/Pillar2" unique_id=421003736]
+[node name="Body" type="StaticBody3D" parent="Templo/Pillar2" unique_id=962326054]
 
-[node name="Shape" type="CollisionShape3D" parent="Templo/Pillar2/Body" unique_id=768741835]
+[node name="Shape" type="CollisionShape3D" parent="Templo/Pillar2/Body" unique_id=1898504301]
 shape = SubResource("BoxShape3D_wqlep")
 
-[node name="Lintel" type="MeshInstance3D" parent="Templo" unique_id=722283916]
+[node name="Lintel" type="MeshInstance3D" parent="Templo" unique_id=1924165888]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
 mesh = SubResource("BoxMesh_65jck")
 
-[node name="Veil" type="MeshInstance3D" parent="Templo" unique_id=1460772355]
+[node name="Veil" type="MeshInstance3D" parent="Templo" unique_id=1404803500]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.215, -0.1)
 material_override = ExtResource("7_gp2s8")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_8o54t")
 
-[node name="Body" type="StaticBody3D" parent="Templo" unique_id=1145829153]
+[node name="Body" type="StaticBody3D" parent="Templo" unique_id=1909083093]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -0.6)
 
-[node name="Shape" type="CollisionShape3D" parent="Templo/Body" unique_id=1847161733]
+[node name="Shape" type="CollisionShape3D" parent="Templo/Body" unique_id=1618679076]
 shape = SubResource("BoxShape3D_rxhm8")
 
-[node name="Glow" type="OmniLight3D" parent="Templo" unique_id=1849302976]
+[node name="Glow" type="OmniLight3D" parent="Templo" unique_id=1041902082]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0.5)
 light_color = Color(1, 0.3529412, 0.41568628, 1)
+light_energy = 1.2
+light_volumetric_fog_energy = 1.6
+omni_range = 3.4
+script = ExtResource("6_x37c2")
+
+[node name="Oeste" type="Node3D" parent="." unique_id=749144042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.2, 0, 2.2)
+script = ExtResource("3_bh5hr")
+town = "ruinas"
+door = "Este"
+
+[node name="Pillar" type="MeshInstance3D" parent="Oeste" unique_id=1836311380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 1.25, 0)
+mesh = SubResource("BoxMesh_vsl8h")
+
+[node name="Body" type="StaticBody3D" parent="Oeste/Pillar" unique_id=504744214]
+
+[node name="Shape" type="CollisionShape3D" parent="Oeste/Pillar/Body" unique_id=1862734079]
+shape = SubResource("BoxShape3D_0nfq0")
+
+[node name="Pillar2" type="MeshInstance3D" parent="Oeste" unique_id=1192503768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 1.25, 0)
+mesh = SubResource("BoxMesh_vsl8h")
+
+[node name="Body" type="StaticBody3D" parent="Oeste/Pillar2" unique_id=262828964]
+
+[node name="Shape" type="CollisionShape3D" parent="Oeste/Pillar2/Body" unique_id=1653522421]
+shape = SubResource("BoxShape3D_v1qmy")
+
+[node name="Lintel" type="MeshInstance3D" parent="Oeste" unique_id=610657343]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+mesh = SubResource("BoxMesh_65jck")
+
+[node name="Veil" type="MeshInstance3D" parent="Oeste" unique_id=452469870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.215, -0.1)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_fhmpj")
+
+[node name="Body" type="StaticBody3D" parent="Oeste" unique_id=558169828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -0.6)
+
+[node name="Shape" type="CollisionShape3D" parent="Oeste/Body" unique_id=989399041]
+shape = SubResource("BoxShape3D_htouv")
+
+[node name="Glow" type="OmniLight3D" parent="Oeste" unique_id=1431327785]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0.5)
+light_color = Color(0.43529412, 0.9607843, 0.9098039, 1)
+light_energy = 1.2
+light_volumetric_fog_energy = 1.6
+omni_range = 3.4
+script = ExtResource("6_x37c2")
+
+[node name="Lago" type="Node3D" parent="." unique_id=439097964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 4.2)
+script = ExtResource("3_bh5hr")
+town = "lago"
+door = "Oeste"
+arrival = Vector3(0, 0.1, 1.2)
+
+[node name="Pillar" type="MeshInstance3D" parent="Lago" unique_id=360039832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 1.25, 0)
+mesh = SubResource("BoxMesh_vsl8h")
+
+[node name="Body" type="StaticBody3D" parent="Lago/Pillar" unique_id=1106186279]
+
+[node name="Shape" type="CollisionShape3D" parent="Lago/Pillar/Body" unique_id=423923424]
+shape = SubResource("BoxShape3D_u3h71")
+
+[node name="Pillar2" type="MeshInstance3D" parent="Lago" unique_id=298732122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 1.25, 0)
+mesh = SubResource("BoxMesh_vsl8h")
+
+[node name="Body" type="StaticBody3D" parent="Lago/Pillar2" unique_id=1208698078]
+
+[node name="Shape" type="CollisionShape3D" parent="Lago/Pillar2/Body" unique_id=2078918565]
+shape = SubResource("BoxShape3D_l0kt7")
+
+[node name="Lintel" type="MeshInstance3D" parent="Lago" unique_id=705592521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+mesh = SubResource("BoxMesh_65jck")
+
+[node name="Veil" type="MeshInstance3D" parent="Lago" unique_id=971994416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.215, -0.1)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_rbh81")
+
+[node name="Body" type="StaticBody3D" parent="Lago" unique_id=1717356930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -0.6)
+
+[node name="Shape" type="CollisionShape3D" parent="Lago/Body" unique_id=1384658883]
+shape = SubResource("BoxShape3D_dkvil")
+
+[node name="Glow" type="OmniLight3D" parent="Lago" unique_id=536866488]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0.5)
+light_color = Color(0.43529412, 0.9607843, 0.9098039, 1)
 light_energy = 1.2
 light_volumetric_fog_energy = 1.6
 omni_range = 3.4
@@ -156,47 +277,47 @@ script = ExtResource("6_x37c2")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 0.05, 2)
 script = ExtResource("9_cwmng")
 
-[node name="RelicStone" type="Node3D" parent="." unique_id=1379014426 instance=ExtResource("8_3a01y")]
+[node name="RelicStone" type="Node3D" parent="." unique_id=1172346963 instance=ExtResource("8_3a01y")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.05, -1.8)
 script = ExtResource("9_cwmng")
 kind = "stone"
 
-[node name="RelicBoard" type="Node3D" parent="." unique_id=1586013867 instance=ExtResource("8_3a01y")]
+[node name="RelicBoard" type="Node3D" parent="." unique_id=2092530897 instance=ExtResource("8_3a01y")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0.05, -2)
 script = ExtResource("9_cwmng")
 kind = "board"
 
-[node name="RelicStick2" type="Node3D" parent="." unique_id=2098781109 instance=ExtResource("8_3a01y")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.2, 0, 3.4)
+[node name="RelicStick2" type="Node3D" parent="." unique_id=1810371546 instance=ExtResource("8_3a01y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, 5.8)
 script = ExtResource("9_cwmng")
 
-[node name="RelicStone2" type="Node3D" parent="." unique_id=990737057 instance=ExtResource("8_3a01y")]
+[node name="RelicStone2" type="Node3D" parent="." unique_id=1193987994 instance=ExtResource("8_3a01y")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.2, 0, 2.4)
 script = ExtResource("9_cwmng")
 kind = "stone"
 
-[node name="RelicBoard2" type="Node3D" parent="." unique_id=968011964 instance=ExtResource("8_3a01y")]
+[node name="RelicBoard2" type="Node3D" parent="." unique_id=1400135399 instance=ExtResource("8_3a01y")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0, 1.6)
 script = ExtResource("9_cwmng")
 kind = "board"
 
-[node name="MagnetPickup" type="Node3D" parent="." unique_id=1716520759]
+[node name="MagnetPickup" type="Node3D" parent="." unique_id=313074042]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, -0.8)
 script = ExtResource("10_0lcck")
 
-[node name="Sprite" type="Sprite3D" parent="MagnetPickup" unique_id=1163817069]
+[node name="Sprite" type="Sprite3D" parent="MagnetPickup" unique_id=141111246]
 material_override = ExtResource("11_1rqfi")
 pixel_size = 0.041666668
 texture = ExtResource("12_72mav")
 hframes = 4
 
-[node name="@OmniLight3D@2" type="OmniLight3D" parent="MagnetPickup" unique_id=1470621396]
+[node name="@OmniLight3D@2" type="OmniLight3D" parent="MagnetPickup" unique_id=160787310]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0.5)
 light_color = Color(1, 0.8156863, 0.7529412, 1)
 light_energy = 1.2
 omni_range = 2.4
 
-[node name="EnergyPickup" type="Node3D" parent="." unique_id=20988588]
+[node name="EnergyPickup" type="Node3D" parent="." unique_id=439186196]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -0.9)
 script = ExtResource("13_85ijd")
 
@@ -206,26 +327,26 @@ collision_layer = 2
 collision_mask = 5
 script = ExtResource("15_rs5ly")
 
-[node name="Slime2" type="CharacterBody3D" parent="." unique_id=1865678430 instance=ExtResource("14_j3seg")]
+[node name="Slime2" type="CharacterBody3D" parent="." unique_id=1685433314 instance=ExtResource("14_j3seg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.05, 4.2)
 collision_layer = 2
 collision_mask = 5
 script = ExtResource("15_rs5ly")
 
-[node name="Slime3" type="CharacterBody3D" parent="." unique_id=497757991 instance=ExtResource("14_j3seg")]
+[node name="Slime3" type="CharacterBody3D" parent="." unique_id=288985166 instance=ExtResource("14_j3seg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0.05, -3)
 collision_layer = 2
 collision_mask = 5
 script = ExtResource("15_rs5ly")
 
-[node name="Plant" type="CharacterBody3D" parent="." unique_id=1621455820 instance=ExtResource("14_j3seg")]
+[node name="Plant" type="CharacterBody3D" parent="." unique_id=56458701 instance=ExtResource("14_j3seg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 0.05, 1)
 collision_layer = 2
 collision_mask = 5
 script = ExtResource("15_rs5ly")
 kind = "plant"
 
-[node name="Plant2" type="CharacterBody3D" parent="." unique_id=48060478 instance=ExtResource("14_j3seg")]
+[node name="Plant2" type="CharacterBody3D" parent="." unique_id=942344944 instance=ExtResource("14_j3seg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 0.05, 4.5)
 collision_layer = 2
 collision_mask = 5

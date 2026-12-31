@@ -89,6 +89,9 @@ func explode() -> void:
 		if flat_distance(crate) < area:
 			var way := crate.global_position - global_position
 			crate.shove(Vector3(way.x, 0, way.z).normalized() if Vector2(way.x, way.z).length() > 0.1 else velocity.normalized())
+	for solid: AbstractSolid in get_tree().get_nodes_in_group("solids"):
+		if flat_distance(solid) < area:
+			solid.strike(velocity.normalized())
 	give_back(DARK_TIME)
 
 

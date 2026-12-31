@@ -27,6 +27,8 @@ const SHIELDS := [
 	{"push": 8.0, "damage": 0, "stun": 0.5, "recoil": 0.0, "color": Color("4df0ff"), "reflect": true, "around": true},
 ]
 const SWINGS := {"stick": ["swing", "swing", "swing_light", "laser_swing"], "stone": ["swing_heavy", "swing_light", "swing_light", "swing_light"]}
+const ACHE := 1.1
+const SORROW := 5.0
 const BLOCKS := ["block_metal", "block_wood", "block_wood", "block_energy"]
 
 var health := TOTAL
@@ -42,6 +44,9 @@ var struck: Array[Node] = []
 var safe_time := 0.0
 var spawn := Vector3.ZERO
 var dead := false
+## How long the last blow still hurts, and how long the last faint is still felt. The face shows both.
+var ache := 0.0
+var sorrow := 0.0
 var slash_fade: Tween
 var tufts: Array[Dictionary] = []
 
@@ -68,6 +73,8 @@ func enter_level(at: Vector3) -> void:
 
 func _physics_process(delta: float) -> void:
 	safe_time = maxf(safe_time - delta, 0.0)
+	ache = maxf(ache - delta, 0.0)
+	sorrow = maxf(sorrow - delta, 0.0)
 	player.sprite.visible = not dead and (safe_time <= 0.0 or int(safe_time * 14.0) % 2 == 0)
 	# A press during a blow is remembered for a moment, so blows can be chained.
 	wanted = BUFFER if Input.is_action_just_pressed("attack") else maxf(wanted - delta, 0.0)
@@ -88,6 +95,10 @@ func begin() -> void:
 	sounded = false
 	pause = 0.0
 	wanted = 0.0
+	# Facing is locked during a blow, so chained blows turn here.
+	var input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	if player.seeing and input.length() > 0.1:
+		player.turn(input)
 	player.swinging = true
 	poses.begin(time_eye.held, move)
 	poses.pose(0.0)
@@ -107,6 +118,7 @@ func swing(delta: float) -> void:
 		strike_enemies()
 		strike_trees()
 		strike_crates()
+		strike_solids()
 		if time_eye.held == null:
 			return
 	if progress >= 0.5 and not fired:
@@ -143,6 +155,7 @@ func strike_enemies() -> void:
 			struck.append(enemy)
 			enemy.hit(move.damage, player.global_position, move.push, move.get("stun", 0.0), move.get("cause", ""))
 			pause = HIT_PAUSE
+			poses.shake(0.03)
 
 
 func strike_trees() -> void:
@@ -173,6 +186,21 @@ func strike_crates() -> void:
 		else:
 			crate.shove(look)
 			Controls.rumble(0.3, 0.7, 0.2)
+
+
+func strike_solids() -> void:
+	for solid: AbstractSolid in get_tree().get_nodes_in_group("solids"):
+		if time_eye.held == null:
+			return
+		if solid.broken or struck.has(solid) or not covers(solid.closest_point(player.global_position), 0.0):
+			continue
+		struck.append(solid)
+		solid.strike(player.look_direction())
+		Controls.rumble(0.5, 0.6, 0.18)
+		if solid.is_hard() and time_eye.held.kind == "stick" and time_eye.held.era == Relic.Era.PRESENT:
+			player.swinging = false
+			fade_slash()
+			time_eye.break_held()
 
 
 func touches(crate: AbstractCrate) -> bool:
@@ -212,7 +240,7 @@ func cut_grass() -> void:
 
 
 func receive(damage: int, from: Vector3, attacker: Enemy, cause := "throw") -> String:
-	if safe_time > 0.0 or player.travelling:
+	if safe_time > 0.0 or player.travelling or player.reading:
 		return "ignored"
 	var away := from - player.global_position
 	away.y = 0.0
@@ -224,6 +252,7 @@ func receive(damage: int, from: Vector3, attacker: Enemy, cause := "throw") -> S
 	Sfx.at("hurt", player.global_position)
 	life_circle.show_health(health, TOTAL)
 	safe_time = 1.0
+	ache = ACHE
 	player.push(-away.normalized() * 7.0)
 	Effects.burst(player.get_parent(), player.global_position + Vector3(0, 0.8, 0.2), Color("e8404a"), 12)
 	if health == 0:
@@ -287,12 +316,14 @@ func faint(way: String, direction: Vector3) -> void:
 
 func revive() -> void:
 	dead = false
+	Levels.main.leave_house()
 	time_eye.visible = true
 	player.global_position = spawn
 	player.velocity = Vector3.ZERO
 	player.travelling = false
 	health = TOTAL
 	safe_time = 2.0
+	sorrow = SORROW
 	life_circle.show_health(health, TOTAL)
 	Effects.ring(player.get_parent(), spawn, Color("6ff5e8"), 1.4)
 	Effects.burst(player.get_parent(), spawn + Vector3(0, 0.3, 0.2), Color("6ff5e8"), 16, 2.0, 1.2)

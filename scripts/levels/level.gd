@@ -14,6 +14,25 @@ extends Node3D
 
 
 func enter() -> void:
+	light_up()
+	HouseDoor.furnish(self, Levels.main.town)
+	AbstractSolid.furnish(self)
+	Campfire.furnish(self, Levels.main.town)
+	Rest.furnish(self, Levels.main.town)
+	Person.furnish(self, Levels.main.town, "calle")
+	Chest.furnish(self, Levels.main.town, "calle")
+	Shoal.fill(self, Levels.main.town)
+	Childhood.furnish(self, Levels.main.town)
+	Shore.furnish(self, Levels.main.town)
+	Trespass.furnish(self, Levels.main.town)
+	Lesson.furnish(self, Levels.main.town)
+	Homecoming.furnish(self, Levels.main.town)
+	for water in find_children("*", "Node3D", true, false):
+		if water.has_meta("frozen"):
+			water.change(water.properties[0], 1, water.global_position)
+
+
+func light_up() -> void:
 	var sun: DirectionalLight3D = get_tree().get_first_node_in_group("sun")
 	sun.light_color = sun_color
 	sun.light_energy = sun_energy
@@ -22,9 +41,6 @@ func enter() -> void:
 	environment.ambient_light_energy = ambient_energy
 	environment.volumetric_fog_albedo = fog_color
 	environment.background_color = background
-	for water in find_children("*", "Node3D", true, false):
-		if water.has_meta("frozen"):
-			water.change(water.properties[0], 1, water.global_position)
 
 
 func door(id: String) -> Portal:

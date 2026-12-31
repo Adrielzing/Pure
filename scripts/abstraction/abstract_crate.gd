@@ -226,13 +226,7 @@ func shove(direction: Vector3) -> void:
 
 
 func split(direction: Vector3) -> void:
-	broken = true
-	loose = false
-	velocity = Vector3.ZERO
-	remove_from_group("abstractable")
-	remove_from_group("crates")
-	mesh.visible = false
-	shape.set_deferred("disabled", true)
+	vanish()
 	Effects.flash(get_parent(), global_position, CUT, 3.0)
 	Sfx.at("laser_cut", global_position)
 	Sfx.at("ice_break" if value("matter") == "ice" else knock_sound(), global_position)
@@ -240,9 +234,34 @@ func split(direction: Vector3) -> void:
 	var side := direction.cross(Vector3.UP).normalized()
 	for way: float in [-1.0, 1.0]:
 		throw_half(side * way)
+	come_back()
+
+
+## Something growing beside it breaks it to pieces.
+func smash(direction: Vector3) -> void:
+	vanish()
+	var ice: bool = value("matter") == "ice"
+	Sfx.at("ice_break" if ice else knock_sound(), global_position, 3.0)
+	Effects.burst(get_parent(), center(), dust(), 26, 3.6)
+	for i in 8:
+		Matter.chip(Levels.room(), center(), "ice" if ice else "wood", direction)
+	come_back()
+
+
+func vanish() -> void:
+	broken = true
+	loose = false
+	velocity = Vector3.ZERO
+	remove_from_group("abstractable")
+	remove_from_group("crates")
+	mesh.visible = false
+	shape.set_deferred("disabled", true)
+
+
+func come_back() -> void:
 	await get_tree().create_timer(REBUILD_TIME, false).timeout
-	var player: Player = get_tree().get_first_node_in_group("player")
-	while home.distance_to(player.global_position) < 1.8:
+	var size := EDGE * float(value("size"))
+	while Outgrowth.blocks(get_tree(), AABB(home - Vector3(size * 0.5, 0, size * 0.5), Vector3.ONE * size)):
 		await get_tree().create_timer(0.5, false).timeout
 	go_home()
 	broken = false
@@ -314,10 +333,25 @@ func apply(id: String) -> void:
 			set_highlight(0.35)
 		"size":
 			mesh.material_override = surface()
-			create_tween().tween_method(resize, edge, EDGE * float(value("size")), 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			var before := edge
+			var after := EDGE * float(value("size"))
+			create_tween().tween_method(resize, before, after, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			if after > before + 0.05:
+				await get_tree().create_timer(0.12, false).timeout
+				outgrow(after, after - before)
 		"gravity":
 			loose = true
 			create_tween().tween_property(self, "lift", value("gravity"), 0.8).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+func outgrow(size: float, gained: float) -> void:
+	var middle := Vector3(global_position.x, global_position.y + size * 0.5 + mesh.position.y - edge * 0.5, global_position.z)
+	Outgrowth.burst(self, middle, size * 0.5, gained * 0.5, lift < 0.3 and not in_water)
+	var player: Player = get_tree().get_first_node_in_group("player")
+	var away := player.global_position - global_position
+	away.y = 0.0
+	if maxf(absf(away.x), absf(away.z)) < size * 0.5 + 0.35 and not away.is_zero_approx():
+		player.push(away.normalized() * 4.0)
 
 
 func resize(length: float) -> void:

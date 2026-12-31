@@ -117,6 +117,19 @@ static func key(caption: String) -> PanelContainer:
 	return cap
 
 
+## A row at the bottom of the screen with pairs of key and what it does.
+static func keys(pairs: Array) -> HBoxContainer:
+	var line := row(12)
+	line.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	line.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	line.offset_top = -74
+	for pair: Array in pairs:
+		line.add_child(key(pair[0]))
+		line.add_child(outlined(pair[1], 28, PAPER))
+		line.add_child(space(10))
+	return line
+
+
 static func rule(color: Color) -> ColorRect:
 	var line := ColorRect.new()
 	line.color = color

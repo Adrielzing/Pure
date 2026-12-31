@@ -15,6 +15,7 @@ var ball: EnergyBall
 var wait := 0.0
 
 @onready var player: Player = get_parent()
+@onready var fishing: Fishing = $"../Fishing"
 @onready var timeline: Control = get_tree().get_first_node_in_group("timeline_panel")
 
 
@@ -29,7 +30,7 @@ func _physics_process(delta: float) -> void:
 			gather(delta)
 		else:
 			throw()
-	elif free and Input.is_action_just_pressed("energy"):
+	elif free and Input.is_action_just_pressed("energy") and not (Controls.on_pad() and fishing.can_fish()):
 		begin()
 
 

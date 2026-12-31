@@ -10,6 +10,11 @@ const LOUDNESS := {
 	"swing": -12.0, "swing_light": -13.0, "swing_heavy": -9.0, "laser_swing": -13.0, "laser": -13.0,
 	"hit": -4.0, "ice_hit": -5.0, "hurt": -4.0, "quake": -3.0, "boom": -5.0, "freeze": -5.0, "steam": -10.0, "sizzle": -8.0,
 	"stun": -14.0, "touch": -12.0, "touch_end": -14.0, "change": -12.0, "switch": -8.0,
+	"flint": -14.0, "ignite": -11.0, "crunch": -8.0,
+	"sheep": -15.0, "cow": -13.0, "hen": -17.0, "pig": -14.0,
+	"gulp": -7.0, "cup_down": -11.0,
+	"page": -13.0, "book_open": -9.0, "book_close": -9.0,
+	"cast": -13.0, "plop": -13.0, "bite": -7.0, "snap": -6.0,
 	"ui_move": -16.0, "ui_accept": -13.0, "ui_open": -14.0, "ui_close": -14.0,
 }
 const USUAL := -9.0

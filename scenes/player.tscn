@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/energy/energy.gd" id="90_energy"]
+[ext_resource type="Script" path="res://scripts/fishing/fishing.gd" id="91_fishing"]
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_3v2ag"]
 [ext_resource type="Material" path="res://materials/traveler.tres" id="2_jej6c"]
 [ext_resource type="Texture2D" path="res://art/characters/traveler.png" id="3_f1ej7"]
@@ -203,3 +204,6 @@ vframes = 2
 
 [node name="Energy" type="Node3D" parent="."]
 script = ExtResource("90_energy")
+
+[node name="Fishing" type="Node3D" parent="."]
+script = ExtResource("91_fishing")

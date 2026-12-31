@@ -39,14 +39,16 @@ void fragment() {
 	}
 	vec3 upright = camera_position + ray * (eye_position.z - camera_position.z) / min(ray.z, -0.001) - eye_position;
 	upright = (floor(upright * 24.0) + 0.5) / 24.0;
-	float body = step(length(vec2(upright.x / 0.95, (upright.y - 1.2) / 1.4)), 1.0);
+	float body = step(length(vec2(upright.x / 0.48, (upright.y - 0.75) / 0.9)), 1.0);
 	float edge = grown - seen;
 	vec3 color = texture(screen, SCREEN_UV).rgb;
 	float gray = dot(color, vec3(0.3, 0.59, 0.11));
-	vec3 hidden = gray * mix(vec3(0.5, 0.5, 0.75), era_color, 0.35) * 0.3;
-	vec3 visible = mix(color, gray * era_color * 1.5, 0.22) * 1.12;
-	vec3 result = mix(hidden, visible, seen);
+	float wave = pow(0.5 + 0.5 * sin(length(ground) * 5.0 - TIME * 5.0), 6.0);
+	// Lifts the dark tones most, so bright things keep their drawing.
+	vec3 lit = 1.0 - pow(1.0 - clamp(mix(color, gray * era_color * 1.5, 0.22), 0.0, 1.0), vec3(1.65));
+	vec3 visible = lit + era_color * (0.03 + 0.06 * wave) * (1.0 - lit);
+	vec3 result = mix(color, visible, seen);
 	result = mix(result, color, body);
-	result += era_color * edge * 0.55 * (1.0 - body);
+	result += era_color * edge * 0.9 * (1.0 - body);
 	COLOR = vec4(mix(color, result, strength), 1.0);
 }

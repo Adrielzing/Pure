@@ -4,7 +4,7 @@ extends Overlay
 const MARK := preload("res://art/ui/title_mark.png")
 const KEYS := [
 	["Mover", "WASD", ""], ["Correr", "Shift", "run"], ["Tocar o agarrar", "", "touch"], ["Atacar", "", "attack"], ["Defender", "", "defend"], ["Inventario", "", "inventory"], ["Soltar", "G", "inventory"],
-	["Ojo del tiempo", "", "eye"], ["Cambiar época", "1-3", "era_next"], ["Imán", "", "magnet"], ["Cambiar polo", "", "pole"], ["Patineta", "", "ride"], ["Energía", "", "energy"], ["Pausa", "", "pause"],
+	["Ojo del tiempo", "", "eye"], ["Cambiar época", "1-3", "era_next"], ["Imán", "", "magnet"], ["Cambiar polo", "", "pole"], ["Patineta", "", "ride"], ["Energía", "", "energy"], ["Pescar", "", "fish"], ["Pausa", "", "pause"],
 ]
 
 var entries: Array[Dictionary] = []
@@ -47,20 +47,24 @@ func named(caption: String, action: Callable) -> Dictionary:
 	return line(func() -> String: return caption, action)
 
 
-func show_page(id: String) -> void:
-	page = id
-	selected = 0
+func entries_of(id: String) -> Array[Dictionary]:
 	match id:
-		"main":
-			entries = main_entries()
 		"options":
-			entries = [
+			return [
 				line(func() -> String: return "Vibración: " + yes(Controls.vibration), toggle_vibration),
 				line(func() -> String: return "Pantalla completa: " + yes(is_fullscreen()), toggle_fullscreen),
+				named("Controles", show_page.bind("keys")),
 				named("Volver", show_page.bind("main")),
 			]
 		"keys":
-			entries = [named("Volver", show_page.bind("main"))]
+			return [named("Volver", show_page.bind("options"))]
+	return main_entries()
+
+
+func show_page(id: String) -> void:
+	page = id
+	selected = 0
+	entries = entries_of(id)
 	UiKit.clear(stack)
 	buttons.clear()
 	for entry in entries:
@@ -172,6 +176,16 @@ func toggle_fullscreen() -> void:
 	refresh.call_deferred()
 
 
+## Leaves the game that was open and shows the title again.
+static func to_title_of(tree: SceneTree) -> void:
+	Controls.stop_rumble()
+	Saves.save()
+	Saves.close()
+	tree.paused = false
+	tree.reload_current_scene()
+
+
 func quit() -> void:
+	Saves.save()
 	Controls.stop_rumble()
 	get_tree().quit()

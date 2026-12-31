@@ -43,6 +43,8 @@ var pieces: Array[Dictionary] = []
 
 static func of_player(player: Player, way: String, direction: Vector3) -> void:
 	var cloth: PlayerCloth = player.sprite.get_node("Cloth")
+	cloth.face.mood = Face.Mood.PAIN
+	cloth.paint()
 	leave(player.get_parent(), cloth.canvas.duplicate(), player.global_position, cloth.offset.y, true, way, direction, Color("e8404a"))
 
 

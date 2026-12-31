@@ -26,7 +26,10 @@ func _physics_process(_delta: float) -> void:
 		return
 	if player.seeing:
 		return
-	target = null if not equipped or time_eye.nearest_relic() else find_target()
+	if player.fishing or player.reading:
+		panel.show_prompt("")
+		return
+	target = null if not equipped or time_eye.nearest_relic() or CloseUp.at_hand(get_tree()) else find_target()
 	panel.show_prompt(Controls.key("touch") + "   Tocar: " + target.title if target else "")
 	if target and Input.is_action_just_pressed("touch"):
 		begin()
@@ -54,7 +57,7 @@ func find_target() -> Abstractable:
 		var flat := Vector3(away.x, 0, away.z)
 		if flat.length() > reach or absf(away.y) > 1.2:
 			continue
-		var score := flat.length() - 0.7 * flat.normalized().dot(player.look_direction())
+		var score := flat.length() - 0.7 * flat.normalized().dot(player.look_direction()) - candidate.appeal
 		if score < best_score:
 			best_score = score
 			best = candidate

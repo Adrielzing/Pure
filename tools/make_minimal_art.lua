@@ -130,14 +130,7 @@ local function hand(c, d)
   rect(10, 13, 24, 22, c) rect(22, 13, 24, 22, d) rect(6, 13, 9, 15, c) rect(7, 15, 9, 18, c)
   rect(11, 23, 23, 27, STEEL) rect(21, 23, 23, 27, STEEL2)
 end
-local function magnet(c, d)
-  shape(function(x, y) local r = (x - 15.5) ^ 2 + (y - 17) ^ 2 return y >= 17 and r <= 110 and r > 25 end, c)
-  rect(6, 6, 10, 17, c) rect(21, 6, 25, 17, c) rect(6, 4, 10, 8, STEEL) rect(21, 4, 25, 8, STEEL)
-end
-local NORTH, SOUTH = 0xf0544c, 0x4a8cf0
-sheet("magnet", "magnet", 32, 32, {
-  function() hand(NORTH, 0xb8343c) end, function() hand(SOUTH, 0x2f62bc) end,
-  function() magnet(NORTH) end, function() magnet(SOUTH) end }, 4, true, false)
+-- The lodestone and its gauntlet (magnet/magnet.png) come from tools/make_lodestone_art.gd
 sheet("inventory", "glove", 32, 32, { function() hand(0x4fe0d0, 0x2f9c9c) end }, 1, true, false)
 
 local function frame(size, fill, border, width)

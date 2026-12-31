@@ -28,6 +28,12 @@ const HANDS := {
 }
 const SHOULDERS := {"down": Vector2(21, 20), "up": Vector2(10, 20), "side": Vector2(16, 20)}
 const COMBO_TIME := 0.45
+## Part of the sweep spent cutting. The rest is the weapon's own weight carrying it past the end.
+const CUT := 0.62
+const CARRY_ON := 0.34
+const GHOSTS := 5
+const GHOST_LIFE := 0.13
+const DUST := Color("d8c7a6")
 
 var player: Player
 var time_eye: Node3D
@@ -42,6 +48,13 @@ var body_moved := false
 var kicked := false
 var camera_kick: Tween
 var flat_basis := Basis.IDENTITY
+var planted := false
+## 0 standing still, 1 at full run.
+var rush := 0.0
+var ghosts: Array[Sprite3D] = []
+var next_ghost := 0
+var since_ghost := 0
+var last_tip := Vector3.ZERO
 
 
 func setup(owner_player: Player, eye: Node3D, trail: MeshInstance3D) -> void:
@@ -49,9 +62,22 @@ func setup(owner_player: Player, eye: Node3D, trail: MeshInstance3D) -> void:
 	time_eye = eye
 	slash = trail
 	flat_basis = trail.transform.basis
+	for i in GHOSTS:
+		var ghost := Sprite3D.new()
+		ghost.top_level = true
+		ghost.visible = false
+		ghost.shaded = false
+		ghost.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		ghost.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		time_eye.add_child(ghost)
+		ghosts.append(ghost)
 
 
 func _physics_process(delta: float) -> void:
+	for ghost in ghosts:
+		if ghost.visible:
+			ghost.modulate.a -= delta * 0.5 / GHOST_LIFE
+			ghost.visible = ghost.modulate.a > 0.0
 	if not player.swinging:
 		rested += delta
 		if body_moved:
@@ -66,6 +92,9 @@ func begin(weapon: Relic, new_move: Dictionary) -> void:
 	last_weapon = weapon
 	rested = 0.0
 	kicked = false
+	planted = false
+	since_ghost = 0
+	last_tip = Vector3.ZERO
 	carried = weapon.transform
 	if carried.basis.determinant() < 0.0:
 		carried.basis = carried.basis.scaled_local(Vector3(-1, 1, 1))
@@ -74,17 +103,21 @@ func begin(weapon: Relic, new_move: Dictionary) -> void:
 
 func pose(clock: float) -> void:
 	rested = 0.0
+	rush = clampf(Vector2(player.velocity.x, player.velocity.z).length() / player.run_speed, 0.0, 1.0)
 	var ready := clampf(clock / move.wind, 0.0, 1.0)
 	var raw := clampf((clock - move.wind) / move.sweep, 0.0, 1.0)
 	var after := maxf(clock - move.wind - move.sweep, 0.0) / 0.08
 	var target: Transform3D
 	var hand: Vector3
+	step(raw)
 	match style.way:
 		"slam":
 			var fall := pow(minf(raw * 2.0, 1.0), 2.2)
 			hand = overhead(fall)
-			target = Transform3D(standing(lerpf(-style.pull, deg_to_rad(98.0), fall)), Vector3.ZERO)
-			move_body(-0.4 * ready + 1.4 * fall, 0.16 * sin(minf(ready * 0.5 + fall * 0.5, 1.0) * PI), 0.09 * fall * (1.0 - after))
+			# The weapon bounces off the ground.
+			var bounce := sin(clampf(raw * 2.0 - 1.0, 0.0, 1.0) * PI) * 0.22
+			target = Transform3D(standing(lerpf(-style.pull, deg_to_rad(98.0), fall) - bounce), Vector3.ZERO)
+			move_body(-0.6 * ready + 1.7 * fall, 0.2 * sin(minf(ready * 0.5 + fall * 0.5, 1.0) * PI), -0.05 * ready * (1.0 - fall) + 0.13 * fall * (1.0 - after), -7.0 * ready * (1.0 - fall) + 10.0 * fall * (1.0 - after))
 			if fall >= 1.0:
 				kick()
 		"spin":
@@ -92,7 +125,7 @@ func pose(clock: float) -> void:
 			var angle: float = heading() + mirror() * (lerpf(-PI, PI, turned) - style.pull * smoothstep(0.0, 1.0, ready) * (1.0 - turned))
 			hand = around(angle)
 			target = Transform3D(lying(angle), Vector3.ZERO)
-			move_body(sin(raw * PI), 0.0, 0.05 * sin(raw * PI))
+			move_body(sin(raw * PI), 0.05 * sin(raw * PI), 0.07 * ready * (1.0 - raw), 0.0, sin(raw * TAU) * 7.0)
 			if raw > 0.5:
 				kick()
 		"twirl":
@@ -101,12 +134,18 @@ func pose(clock: float) -> void:
 			var angle: float = heading() + mirror() * (whirl - 1.0) * TAU * 1.5
 			hand = overhead(let_go * 0.6)
 			target = Transform3D(lying(angle), Vector3.ZERO).interpolate_with(Transform3D(standing(deg_to_rad(115.0)), Vector3.ZERO), smoothstep(0.0, 1.0, let_go))
-			move_body(let_go, 0.0, 0.0)
+			move_body(let_go, 0.0, 0.05 * let_go * (1.0 - after), -5.0 * (1.0 - let_go) + 8.0 * let_go * (1.0 - after))
 		"bash", "push":
 			var out := sin(minf(raw * 1.25, 1.0) * PI * 0.5) if raw < 0.8 else 1.0 - (raw - 0.8)
-			hand = ahead(lerpf(-style.pull * ready, 0.42, out))
-			target = Transform3D(standing(deg_to_rad(18.0) * out), Vector3.ZERO)
-			move_body(-0.5 * ready + 1.5 * out, 0.0, 0.05 * out)
+			var heavy: bool = style.way == "bash"
+			hand = ahead(lerpf(-style.pull * ready, 0.45 if heavy else 0.42, out))
+			# A rock is raised to the shoulder and comes down on the target.
+			hand.y += (0.42 * ready * (1.0 - out)) if heavy else 0.0
+			# From the front and back a rock that tips over would only look flat.
+			var tip := lerpf(-35.0, 42.0, out) * (1.0 if player.facing == "side" else 0.3) if heavy else 18.0 * out
+			target = Transform3D(standing(deg_to_rad(tip)), Vector3.ZERO)
+			var recoil := 0.0 if heavy or raw < 0.5 else sin((raw - 0.5) * TAU) * 1.6
+			move_body(-0.7 * ready + 1.9 * out - recoil, 0.0, 0.08 * out * (1.0 - after), -7.0 * ready * (1.0 - out) + 9.0 * out * (1.0 - after) - recoil * 6.0)
 			if style.way == "push":
 				var charge := smoothstep(0.0, 1.0, ready) if raw < 0.5 else 0.0
 				var swell := 1.0 + 0.4 * charge if raw < 0.5 else lerpf(0.45, 1.0, (raw - 0.5) * 2.0)
@@ -114,15 +153,19 @@ func pose(clock: float) -> void:
 				if raw >= 0.5:
 					kick()
 		_:
-			var turned := ease_out(raw)
+			var turned := cut(raw)
+			var speed := sin(clampf(raw / CUT, 0.0, 1.0) * PI)
 			var half: float = deg_to_rad(move.arc) * 0.5
-			# Pull back first, cut through fast, and drift a little past the end.
-			var angle: float = lerpf(-half, half, turned) - style.pull * smoothstep(0.0, 1.0, ready) * (1.0 - turned) + 0.12 * after
+			# Pull back first, cut through fast, then let the weight carry the blade on and bring it back.
+			var past := sin(clampf((raw - CUT) / (1.0 - CUT), 0.0, 1.0) * PI * 0.5)
+			var angle: float = lerpf(-half, half, turned) - style.pull * 1.6 * smoothstep(0.0, 1.0, ready) * (1.0 - turned) + CARRY_ON * past * (1.0 - 0.6 * after)
 			angle = heading() + mirror() * side * angle
 			hand = between(turned if side > 0.0 else 1.0 - turned)
-			target = Transform3D(lying(angle), Vector3.ZERO)
-			move_body(-0.5 * ready * (1.0 - turned) + turned, 0.0, 0.05 * sin(raw * PI))
-	target.origin = hand
+			target = Transform3D(lying(angle).scaled_local(Vector3(1.0, 1.0 + 0.16 * speed, 1.0)), Vector3.ZERO)
+			var strain := turned * (1.0 - 0.7 * after)
+			move_body(-0.8 * ready * (1.0 - turned) + 1.4 * strain, 0.05 * speed, 0.06 * ready * (1.0 - turned) + 0.06 * past * (1.0 - after), -6.0 * ready * (1.0 - turned) + 9.0 * strain, side * lerpf(-5.0 * ready, 6.0, turned) * (1.0 - after))
+	# The hand rides on the body, which goes up and down with the legs.
+	target.origin = hand + Vector3(0, body_bob() * PIXEL, 0) + player.look_direction() * (0.06 * rush)
 	if ready < 1.0:
 		var blend := ease_out(ready)
 		var size := target.basis.get_scale()
@@ -130,6 +173,59 @@ func pose(clock: float) -> void:
 		target = Transform3D(Basis(turn).scaled_local(size), carried.origin.lerp(target.origin, blend))
 	time_eye.held.transform = target
 	show_arm(target.origin)
+	if raw > 0.0:
+		leave_ghost()
+
+
+## How much of the cut is done: a quick start, full speed in the middle and a dead stop.
+func cut(raw: float) -> float:
+	var t := clampf(raw / CUT, 0.0, 1.0)
+	return lerpf(ease_out(t), smoothstep(0.0, 1.0, t), 0.6)
+
+
+func body_bob() -> float:
+	return Player.bob(player.sprite.frame % Player.COLUMNS)
+
+
+## Lift a foot while winding up and plant it when the blow goes out. Runners keep running.
+func step(raw: float) -> void:
+	var second: bool = side < 0.0
+	if style.way == "spin" and raw > 0.0 and raw < 1.0:
+		player.strike_column = [4, 5, 7, 2][int(raw * 4.0)]
+	elif raw <= 0.0:
+		player.strike_column = 4 if second else 7
+	else:
+		player.strike_column = 5 if second else 2
+	if raw > 0.0 and not planted:
+		planted = true
+		if player.is_on_floor() and not player.riding:
+			var back := player.look_direction() * (-0.35 if rush > 0.6 else 0.2)
+			Effects.burst(player.get_parent(), player.global_position + back + Vector3(0, 0.08, 0.05), DUST, 9 if rush > 0.6 else 5, 1.7)
+
+
+## Faint copies of the weapon along its way, so fast blows can be read.
+func leave_ghost() -> void:
+	var drawn: Sprite3D = time_eye.held.sprite
+	var tip: Vector3 = time_eye.held.transform * Vector3(0, 0.8, 0)
+	var moved := tip.distance_to(last_tip)
+	last_tip = tip
+	if moved < 0.09:
+		return
+	since_ghost += 1
+	if since_ghost % 2 == 1:
+		return
+	var ghost := ghosts[next_ghost]
+	next_ghost = (next_ghost + 1) % GHOSTS
+	ghost.texture = drawn.texture
+	ghost.hframes = drawn.hframes
+	ghost.vframes = drawn.vframes
+	ghost.frame = drawn.frame
+	ghost.offset = drawn.offset
+	ghost.pixel_size = drawn.pixel_size
+	ghost.global_transform = drawn.global_transform.translated(Vector3(0, 0, -0.02))
+	var color: Color = move.color
+	ghost.modulate = Color(color.r * 1.3, color.g * 1.3, color.b * 1.3, 0.5)
+	ghost.visible = true
 
 
 func ease_out(value: float) -> float:
@@ -169,12 +265,17 @@ func between(amount: float) -> Vector3:
 func overhead(fall: float) -> Vector3:
 	var look := player.look_direction()
 	var high := Vector3(0, 1.32, 0.05) + look * -0.04
-	var low := Vector3(0, 0.52, 0.0) + look * 0.36
+	var low := Vector3(0, 0.52, 0.0) + look * 0.36 + aside()
 	return high.lerp(low, fall) + look * sin(fall * PI) * 0.14
 
 
 func ahead(amount: float) -> Vector3:
-	return Vector3(0, 0.62, 0) + player.look_direction() * (0.26 + amount)
+	return Vector3(0, 0.62, 0) + player.look_direction() * (0.26 + amount) + aside()
+
+
+## Seen from behind the body would hide the blow, so it goes out past the arm.
+func aside() -> Vector3:
+	return Vector3(-0.42, 0.22, 0) if player.facing == "up" else Vector3.ZERO
 
 
 func around(angle: float) -> Vector3:
@@ -189,17 +290,21 @@ func show_arm(grip: Vector3) -> void:
 	arm.position.z = grip.z + 0.02
 	var fist := Vector2(16.0 + grip.x * flip / PIXEL, 37.5 - grip.y / PIXEL)
 	arm.lit = true
-	arm.reach(fist.clamp(Vector2(2, 3), Vector2(30, 37)), SHOULDERS[player.facing], true, time_eye.skin())
+	var shoulder: Vector2 = SHOULDERS[player.facing] + Vector2(2.0 if player.facing == "side" and rush > 0.6 else 0.0, -body_bob())
+	arm.reach(fist.clamp(Vector2(2, 3), Vector2(30, 37)), shoulder, true, time_eye.skin())
 
 
-## The whole body goes with the blow: "forward" from -1 to 1, then a hop and a squash.
-func move_body(forward: float, hop: float, squash: float) -> void:
+## The whole body goes with the blow: "forward" from -1 to 1, a hop, a squash and, in degrees, how far it
+## leans into it (seen from the side) or twists with it (seen from the front and back).
+func move_body(forward: float, hop: float, squash: float, lean := 0.0, twist := 0.0) -> void:
 	body_moved = true
 	var step: Vector3 = player.look_direction() * style.lunge * forward
+	var tilt := deg_to_rad(-lean * (1.0 + 0.2 * rush) * mirror() if player.facing == "side" else twist)
 	for node: Node3D in [player.sprite, time_eye]:
 		node.position.x = step.x
 		node.position.z = step.z
 		if not player.riding:
+			node.rotation.z = tilt
 			node.position.y = hop
 	player.sprite.scale = Vector3(1.0 + squash, 1.0 - squash, 1.0)
 
@@ -207,10 +312,12 @@ func move_body(forward: float, hop: float, squash: float) -> void:
 func settle_body(delta: float) -> void:
 	var amount := 1.0 - exp(-20.0 * delta)
 	var left := Vector3(player.sprite.position.x, 0, player.sprite.position.z)
-	body_moved = left.length() > 0.004 or absf(player.sprite.scale.y - 1.0) > 0.004
+	body_moved = left.length() > 0.004 or (not player.riding and absf(player.sprite.rotation.z) > 0.005) or absf(player.sprite.scale.y - 1.0) > 0.004
 	for node: Node3D in [player.sprite, time_eye]:
 		var goal := Vector3(0, node.position.y if player.riding else 0.0, 0)
 		node.position = node.position.lerp(goal, amount) if body_moved else goal
+		if not player.riding:
+			node.rotation.z = lerpf(node.rotation.z, 0.0, amount) if body_moved else 0.0
 	player.sprite.scale = player.sprite.scale.lerp(Vector3.ONE, amount) if body_moved else Vector3.ONE
 
 
@@ -218,12 +325,16 @@ func kick() -> void:
 	if kicked or not style.has("kick"):
 		return
 	kicked = true
+	shake(style.kick)
+
+
+func shake(amount: float) -> void:
 	var camera := player.get_viewport().get_camera_3d()
 	if camera_kick:
 		camera_kick.kill()
 	camera_kick = create_tween()
 	for i in 4:
-		camera_kick.tween_property(camera, "v_offset", style.kick * (0.5 - i % 2) * 2.0 * (1.0 - i * 0.25), 0.035)
+		camera_kick.tween_property(camera, "v_offset", amount * (0.5 - i % 2) * 2.0 * (1.0 - i * 0.25), 0.035)
 	camera_kick.tween_property(camera, "v_offset", 0.0, 0.05)
 
 
@@ -250,10 +361,10 @@ func draw_trail(progress: float) -> bool:
 			head = heading() + way * lerpf(-PI, PI, smoothstep(0.0, 1.0, progress))
 			tail = deg_to_rad(250.0) * smoothstep(0.0, 0.5, progress)
 		_:
-			var turned := ease_out(progress)
-			head = heading() + way * lerpf(-arc * 0.5, arc * 0.5, turned)
+			var turned := cut(progress)
+			head = heading() + way * (lerpf(-arc * 0.5, arc * 0.5, turned) + 0.1 * turned)
 			# It stretches out with the cut and then catches up with the blade.
-			tail = arc * turned * lerpf(0.95, 0.45, smoothstep(0.55, 1.0, progress))
+			tail = arc * turned * lerpf(0.95, 0.12, smoothstep(CUT * 0.8, 1.0, progress))
 	var material: ShaderMaterial = slash.material_override
 	material.set_shader_parameter("color", move.color)
 	material.set_shader_parameter("turn", way)

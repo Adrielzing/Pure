@@ -74,9 +74,10 @@ local function shield(cx, cy, tint)
       dot(cx + x, cy + y, c)
     end
   end
-  -- horseshoe magnet that lights up with the pole of the player
-  for _, x in ipairs({ -3, 3 }) do rect(cx + x - (x > 0 and 1 or 0), cy - 5, cx + x + (x < 0 and 1 or 0), cy + 1, tint[2]) rect(cx + x - (x > 0 and 1 or 0), cy - 5, cx + x + (x < 0 and 1 or 0), cy - 4, tint[3]) end
-  rect(cx - 2, cy + 2, cx + 2, cy + 3, tint[2]) rect(cx - 1, cy + 4, cx + 1, cy + 4, tint[1]) dot(cx - 3, cy - 1, tint[3])
+  -- lodestone that lights up with the pole of the player
+  for y, row in ipairs({ "...k...", "..k3k..", ".k332k.", "k33222k", "k32222k", "k22221k", ".k221k.", "..k1k..", "...k..." }) do
+    for x = 1, 7 do local mark = row:sub(x, x) if mark ~= "." then dot(cx + x - 4, cy + y - 6, mark == "k" and PLATE[1] or tint[tonumber(mark)]) end end
+  end
 end
 
 local function guardian(d, look, p)

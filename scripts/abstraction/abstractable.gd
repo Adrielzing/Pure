@@ -5,6 +5,9 @@ extends Node3D
 @export var reach_center := Vector3.ZERO
 @export var reach_size := Vector3.ONE
 
+## Makes it win over something as near, such as the water around a boat.
+var appeal := 0.0
+
 const HOLOGRAM := preload("res://materials/hologram.tres")
 
 var properties: Array[Dictionary] = []

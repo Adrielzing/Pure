@@ -48,8 +48,15 @@ func apply(id: String) -> void:
 		var size: float = value("age")
 		change_leaves()
 		$Visual.scale *= grown / size
+		if size > grown:
+			outgrow(size)
 		grown = size
 	tween.tween_property($Visual, "scale", Vector3.ONE, 0.6).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+
+
+## The trunk pushes from below: the zone is as wide as its roots, not as its leaves.
+func outgrow(size: float) -> void:
+	Outgrowth.burst(self, global_position + Vector3.UP * 0.5, 0.5, (size - grown) * 0.45, true)
 
 
 ## A blow shakes the leaves and sometimes knocks a branch down.

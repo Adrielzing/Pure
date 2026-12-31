@@ -3,10 +3,15 @@ extends Overlay
 
 const GLOVE_ICON := preload("res://art/inventory/glove.png")
 const EYE_ICON := preload("res://art/relics/time_eye.png")
-const SLOTS := 6
-const ABILITIES := 4
+const SLOTS := 10
+const CARRIED := 7
+const WEAR := ["head", "cape", "scarf"]
+const ABILITIES := 5
 const WIDTH := 580.0
 const FADE := 0.25
+const PLACES := {"aldea": "Aldea", "lago": "Lago", "cerezo": "Cerezos", "nevado": "Nieve", "desierto": "Desierto", "fragua": "Fragua", "ruinas": "Ruinas"}
+## Where the camera goes for each piece: height, zoom and the side the traveler shows.
+const GAZE := {"head": [1.5, 0.27, Vector2.DOWN], "cape": [0.95, 0.36, Vector2.UP], "scarf": [1.12, 0.27, Vector2.DOWN]}
 const DIM := Color(0.42, 0.4, 0.55, 0.8)
 
 var items: Array[Dictionary] = []
@@ -16,11 +21,15 @@ var item_name: Label
 var item_state: Label
 var details: Label
 var ages: HBoxContainer
+var posed := ""
+var old_way := Vector2.DOWN
+var bounce: Tween
 
 @onready var glove: Node3D = player.get_node("Glove")
 @onready var eye: Node3D = player.get_node("TimeEye")
 @onready var magnet: Magnet = player.get_node("Magnet")
 @onready var energy: Energy = player.get_node("Energy")
+@onready var fishing: Fishing = player.get_node("Fishing")
 @onready var timeline: Control = get_tree().get_first_node_in_group("timeline_panel")
 
 
@@ -31,7 +40,8 @@ func _ready() -> void:
 	var groups := UiKit.row(34)
 	place(groups, Vector2(LEFT - 10, 245))
 	groups.add_child(make_group("Habilidades", 0, ABILITIES))
-	groups.add_child(make_group("Equipo", ABILITIES, SLOTS))
+	groups.add_child(make_group("Equipo", ABILITIES, CARRIED))
+	groups.add_child(make_group("Ropa", CARRIED, SLOTS))
 	var words := UiKit.column(10)
 	words.custom_minimum_size.x = WIDTH
 	place(words, Vector2(LEFT, 410))
@@ -53,7 +63,7 @@ func _input(event: InputEvent) -> void:
 	if visible:
 		if event.is_action_pressed("inventory") or event.is_action_pressed("cancel"):
 			close()
-	elif event.is_action_pressed("inventory") and not get_tree().paused and not player.touching and not player.travelling and not player.swinging:
+	elif event.is_action_pressed("inventory") and not get_tree().paused and not player.small and not player.touching and not player.travelling and not player.swinging:
 		open()
 
 
@@ -66,6 +76,45 @@ func _physics_process(_delta: float) -> void:
 		select(wrapi(selected + 1, 0, SLOTS))
 	elif Input.is_action_just_pressed("touch"):
 		use_item()
+	elif items[selected].has("slot") and (Input.is_action_just_pressed("move_up") or Input.is_action_just_pressed("move_down")):
+		Wardrobe.change(items[selected].slot, 1 if Input.is_action_just_pressed("move_down") else -1)
+		Sfx.ui("ui_accept")
+		show_off()
+		refresh()
+
+
+func gaze() -> Vector2:
+	var slot := worn_slot()
+	return Vector2(GAZE[slot][0], GAZE[slot][1]) if slot else super()
+
+
+func worn_slot() -> String:
+	return items[selected].get("slot", "") if not closing and selected < items.size() else ""
+
+
+## The traveler turns to show the chosen piece and goes back to how he was on leaving it.
+func pose() -> void:
+	var slot := worn_slot()
+	if not staged or slot == posed:
+		return
+	if posed == "":
+		var way := player.look_direction()
+		old_way = Vector2(way.x, way.z)
+	posed = slot
+	player.turn(GAZE[slot][2] if slot else old_way)
+	player.sprite.frame = Player.ROWS[player.facing] * Player.COLUMNS
+
+
+## A small hop of the drawing when something is put on.
+func show_off() -> void:
+	if not staged:
+		return
+	if bounce:
+		bounce.kill()
+	var cloth: Node3D = player.sprite.get_node("Cloth")
+	cloth.scale = Vector3(1.07, 0.94, 1.0)
+	bounce = create_tween()
+	bounce.tween_property(cloth, "scale", Vector3.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 func open() -> void:
@@ -77,6 +126,7 @@ func close() -> void:
 	if closing:
 		return
 	closing = true
+	pose()
 	await leave(FADE)
 	get_tree().paused = false
 	closing = false
@@ -93,6 +143,8 @@ func use_item() -> void:
 	var action: Callable = items[selected].action
 	if action.is_valid():
 		action.call()
+		if items[selected].has("slot"):
+			show_off()
 		Sfx.ui("ui_accept")
 		Controls.rumble(0.3, 0.1, 0.08)
 		refresh()
@@ -116,8 +168,20 @@ func collect_items() -> void:
 		items.append(ability("Esfera de energía", "Mantén %s para absorber la luz cercana y suelta para lanzarla.\nMás luces, más fuerza." % Controls.key("energy"), Energy.ICON, energy))
 	else:
 		items.append({"name": "???", "details": "Aún no has encontrado este objeto.", "icon": Energy.ICON, "state": "Falta", "on": false, "hidden": true, "verb": "", "action": Callable()})
+	items.append(ability("Pesca", "Frente al agua, mantén %s para apuntar y suelta para lanzar.\nLa herramienta cambia con la época." % Controls.key("fish"), fishing.icon(), fishing))
+	items[-1].fish = true
 	items.append(carried(eye.held, "Arma", "attack"))
 	items.append(carried(eye.shield, "Escudo", "defend"))
+	for slot: String in WEAR:
+		items.append(clothing(slot))
+
+
+func clothing(slot: String) -> Dictionary:
+	var id: String = Wardrobe.worn[slot]
+	var many := Wardrobe.choices(slot).size() > 1
+	return {"name": Garments.ALL[id].name if id else "Sin nada", "details": Garments.ALL[id].about if id else "Abre cofres por los pueblos para encontrar ropa.",
+		"icon": Garments.icon(id) if id else null, "state": Garments.SLOTS[slot], "on": id != "", "hidden": false, "slot": slot,
+		"verb": "cambiar" if many else "", "action": Wardrobe.change.bind(slot, 1) if many else Callable()}
 
 
 func ability(title: String, about: String, picture: Texture2D, owner_node: Node) -> Dictionary:
@@ -137,6 +201,7 @@ func refresh() -> void:
 	if not visible:
 		return
 	collect_items()
+	pose()
 	for i in SLOTS:
 		var item := items[i]
 		var medal := medals[i]
@@ -153,7 +218,11 @@ func refresh() -> void:
 	item_state.add_theme_color_override("font_color", UiKit.CYAN if current.on else Color(UiKit.PAPER, 0.5))
 	details.text = current.details
 	UiKit.clear(ages)
-	ages.visible = relic != null
+	ages.visible = relic != null or current.has("fish") or current.has("slot")
+	if current.has("slot"):
+		ages.add_child(make_closet(current.slot))
+	if current.has("fish"):
+		ages.add_child(make_collection())
 	if relic:
 		for era in Relic.ERAS.size():
 			ages.add_child(make_age(relic, era))
@@ -161,6 +230,32 @@ func refresh() -> void:
 	if current.verb:
 		add_hint(Controls.key("touch"), current.verb.capitalize())
 	add_hint(Controls.key("inventory"), "Cerrar")
+
+
+## Everything that goes in that place; what is still missing is an outline, and says in which town it is.
+func make_closet(slot: String) -> VBoxContainer:
+	var all := Garments.of_slot(slot)
+	var column := UiKit.column(6)
+	var have := all.filter(func(id: String) -> bool: return Wardrobe.found.has(id)).size()
+	column.add_child(UiKit.text("Encontradas: %d de %d" % [have, all.size()], 28, UiKit.GOLD))
+	var grid := GridContainer.new()
+	grid.columns = 4
+	grid.add_theme_constant_override("h_separation", 10)
+	grid.add_theme_constant_override("v_separation", 6)
+	column.add_child(grid)
+	for id: String in all:
+		var owned: bool = Wardrobe.found.has(id)
+		var cell := UiKit.column(0)
+		cell.custom_minimum_size.x = 132
+		var medal := Medallion.make(Garments.icon(id), Vector2(64, 64), UiKit.GOLD if Wardrobe.worn[slot] == id else Color.TRANSPARENT)
+		medal.tint = Color.WHITE if owned else Color(0, 0, 0, 0.6)
+		cell.add_child(medal)
+		var where: String = "" if owned else PLACES[Garments.ALL[id].town]
+		var label := UiKit.text(where, 20, Color(UiKit.PAPER, 0.7))
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		cell.add_child(label)
+		grid.add_child(cell)
+	return column
 
 
 func icon_size(item: Dictionary) -> Vector2:
@@ -209,4 +304,26 @@ func make_age(relic: Relic, era: int) -> VBoxContainer:
 	var label := UiKit.text(Relic.ERAS[era].name, 24, color if active else Color(UiKit.PAPER, 0.5))
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(label)
+	return column
+
+
+## Every kind of fish; the ones not caught yet are only an outline.
+func make_collection() -> VBoxContainer:
+	var column := UiKit.column(6)
+	column.add_child(UiKit.text("Colección: %d de %d" % [fishing.caught.size(), Fish.SPECIES.size()], 28, UiKit.GOLD))
+	var grid := GridContainer.new()
+	grid.columns = 5
+	grid.add_theme_constant_override("h_separation", 14)
+	grid.add_theme_constant_override("v_separation", 4)
+	column.add_child(grid)
+	for id: String in Fish.SPECIES:
+		var cell := UiKit.column(0)
+		cell.custom_minimum_size.x = 100
+		var picture := UiKit.picture(Vector2(64, 64), Fish.icon(id))
+		picture.modulate = Color.WHITE if fishing.caught.has(id) else Color(0, 0, 0, 0.6)
+		cell.add_child(picture)
+		var count := UiKit.text("x%d" % fishing.caught[id] if fishing.caught.has(id) else "?", 22, Color(UiKit.PAPER, 0.8))
+		count.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		cell.add_child(count)
+		grid.add_child(cell)
 	return column

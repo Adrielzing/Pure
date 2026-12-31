@@ -3,7 +3,7 @@ class_name Ground
 
 const STEPS := {
 	"grass": "step_grass", "snow": "step_snow", "sand": "step_sand", "ash": "step_ash", "ice": "step_ice",
-	"cobble": "step_stone", "stone_wall": "step_stone", "wood": "step_wood", "wood_dark": "step_wood", "crate": "step_wood", "barrel": "step_wood",
+	"cobble": "step_stone", "stone": "step_stone", "stone_wall": "step_stone", "wood": "step_wood", "wood_dark": "step_wood", "crate": "step_wood", "barrel": "step_wood",
 	"iron": "step_metal", "iron_plate": "step_metal", "gold": "step_metal",
 }
 
@@ -33,6 +33,8 @@ static func material_of(body: Node) -> String:
 	var owner := body.get_parent()
 	if owner.get_parent() is AbstractCrate:
 		return owner.get_parent().value("matter")
+	if owner is AbstractBridge:
+		return owner.value("matter")
 	var meshes := [owner] + owner.get_children()
 	for mesh in meshes:
 		if mesh is MeshInstance3D and mesh.get_active_material(0):

@@ -1,0 +1,1638 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/wood.tres" id="1_8rpn3"]
+[ext_resource type="Material" path="res://materials/wood_dark.tres" id="2_k4g6m"]
+[ext_resource type="Material" path="res://materials/plaster.tres" id="3_mea2o"]
+[ext_resource type="Material" path="res://materials/cloth_teal.tres" id="4_jc12l"]
+[ext_resource type="Material" path="res://materials/gold.tres" id="5_40th6"]
+[ext_resource type="Script" path="res://scripts/flicker_light.gd" id="6_m6kom"]
+[ext_resource type="Material" path="res://materials/paper.tres" id="7_0w3ni"]
+[ext_resource type="Material" path="res://materials/cloth_blue.tres" id="8_wxtjm"]
+[ext_resource type="Material" path="res://materials/leaf.tres" id="9_wdnpf"]
+[ext_resource type="Material" path="res://materials/clay.tres" id="10_p6lxp"]
+[ext_resource type="Material" path="res://materials/cloth_red.tres" id="11_4yhmv"]
+[ext_resource type="Material" path="res://materials/linen.tres" id="12_eqfgp"]
+[ext_resource type="Material" path="res://materials/lamp.tres" id="13_07bwg"]
+[ext_resource type="Material" path="res://materials/tuft_3.tres" id="14_kau7m"]
+[ext_resource type="Material" path="res://materials/tuft_4.tres" id="15_gisik"]
+[ext_resource type="Material" path="res://materials/tuft_5.tres" id="16_dqatn"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_jixqb"]
+material = ExtResource("1_8rpn3")
+size = Vector3(10, 0.3, 5.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nq316"]
+size = Vector3(10, 0.3, 5.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wtam0"]
+material = ExtResource("2_k4g6m")
+size = Vector3(10.6, 0.5, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mlghf"]
+material = ExtResource("3_mea2o")
+size = Vector3(10.6, 3.1, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mgrba"]
+size = Vector3(10.6, 3.1, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_otanh"]
+material = ExtResource("1_8rpn3")
+size = Vector3(10, 0.55, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fw8au"]
+material = ExtResource("2_k4g6m")
+size = Vector3(10, 0.1, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nhxoh"]
+material = ExtResource("2_k4g6m")
+size = Vector3(10.7, 0.2, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vso55"]
+material = ExtResource("3_mea2o")
+size = Vector3(0.3, 3.1, 5.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tfxic"]
+size = Vector3(0.3, 3.1, 5.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qgod5"]
+material = ExtResource("2_k4g6m")
+size = Vector3(0.44, 0.2, 5.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6tym8"]
+material = ExtResource("2_k4g6m")
+size = Vector3(0.24, 3.1, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ilrfr"]
+material = ExtResource("2_k4g6m")
+size = Vector3(0.2, 3.1, 0.16)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v7plo"]
+size = Vector3(0.3, 3.1, 5.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tc6m1"]
+size = Vector3(11, 4, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gb7ma"]
+material = ExtResource("4_jc12l")
+size = Vector3(1.5, 0.04, 0.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1imtp"]
+material = ExtResource("5_40th6")
+size = Vector3(1.66, 0.03, 0.82)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kxfdj"]
+material = ExtResource("2_k4g6m")
+size = Vector3(2.5, 2.5, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_71nyu"]
+material = ExtResource("1_8rpn3")
+size = Vector3(0.1, 2.5, 0.46)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fi1wi"]
+material = ExtResource("1_8rpn3")
+size = Vector3(2.5, 0.08, 0.46)
+
+[sub_resource type="BoxMesh" id="BoxMesh_coxky"]
+material = ExtResource("7_0w3ni")
+size = Vector3(0.16, 0.36, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_035nn"]
+material = ExtResource("7_0w3ni")
+size = Vector3(0.08, 0.32, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sv7a7"]
+material = ExtResource("4_jc12l")
+size = Vector3(0.08, 0.44, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_i3l75"]
+material = ExtResource("8_wxtjm")
+size = Vector3(0.08, 0.44, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_snqbc"]
+material = ExtResource("9_wdnpf")
+size = Vector3(0.12, 0.32, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_j6ikd"]
+material = ExtResource("10_p6lxp")
+size = Vector3(0.16, 0.44, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nrn6k"]
+material = ExtResource("11_4yhmv")
+size = Vector3(0.12, 0.44, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_t5jfh"]
+material = ExtResource("7_0w3ni")
+size = Vector3(0.12, 0.4, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_goqa1"]
+material = ExtResource("7_0w3ni")
+size = Vector3(0.16, 0.32, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fymfg"]
+material = ExtResource("11_4yhmv")
+size = Vector3(0.16, 0.32, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0mtka"]
+material = ExtResource("4_jc12l")
+size = Vector3(0.12, 0.44, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1pig2"]
+material = ExtResource("10_p6lxp")
+size = Vector3(0.08, 0.44, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_t3011"]
+material = ExtResource("10_p6lxp")
+size = Vector3(0.16, 0.32, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hjdhf"]
+material = ExtResource("4_jc12l")
+size = Vector3(0.12, 0.36, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4mlk4"]
+material = ExtResource("10_p6lxp")
+size = Vector3(0.12, 0.36, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5do18"]
+material = ExtResource("4_jc12l")
+size = Vector3(0.08, 0.32, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pq6km"]
+material = ExtResource("9_wdnpf")
+size = Vector3(0.08, 0.4, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1ld07"]
+material = ExtResource("11_4yhmv")
+size = Vector3(0.12, 0.32, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8ejut"]
+material = ExtResource("9_wdnpf")
+size = Vector3(0.08, 0.36, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jc0gt"]
+material = ExtResource("11_4yhmv")
+size = Vector3(0.12, 0.4, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_b0yu8"]
+material = ExtResource("7_0w3ni")
+size = Vector3(0.16, 0.44, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jb1dk"]
+material = ExtResource("8_wxtjm")
+size = Vector3(0.16, 0.4, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_or4lj"]
+material = ExtResource("8_wxtjm")
+size = Vector3(0.16, 0.32, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bsngx"]
+material = ExtResource("4_jc12l")
+size = Vector3(0.16, 0.36, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_osfyn"]
+material = ExtResource("4_jc12l")
+size = Vector3(0.08, 0.4, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_w32hr"]
+material = ExtResource("8_wxtjm")
+size = Vector3(0.12, 0.44, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qqcw2"]
+material = ExtResource("8_wxtjm")
+size = Vector3(0.12, 0.32, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yfo18"]
+material = ExtResource("11_4yhmv")
+size = Vector3(0.16, 0.44, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_upjxf"]
+material = ExtResource("4_jc12l")
+size = Vector3(0.08, 0.36, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6dthd"]
+material = ExtResource("8_wxtjm")
+size = Vector3(0.16, 0.36, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2t6jk"]
+material = ExtResource("10_p6lxp")
+size = Vector3(0.08, 0.36, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5pt43"]
+material = ExtResource("10_p6lxp")
+size = Vector3(0.08, 0.4, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0qlhb"]
+material = ExtResource("4_jc12l")
+size = Vector3(0.12, 0.32, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_d3fg7"]
+material = ExtResource("7_0w3ni")
+size = Vector3(0.08, 0.4, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cju65"]
+material = ExtResource("8_wxtjm")
+size = Vector3(0.08, 0.36, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g6tw5"]
+material = ExtResource("11_4yhmv")
+size = Vector3(0.12, 0.36, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_p8fvr"]
+material = ExtResource("8_wxtjm")
+size = Vector3(0.12, 0.4, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0pul0"]
+material = ExtResource("7_0w3ni")
+size = Vector3(0.16, 0.4, 0.28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dvxa6"]
+size = Vector3(2.5, 2.6, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fpt1k"]
+material = ExtResource("10_p6lxp")
+size = Vector3(0.16, 0.36, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_h1yux"]
+material = ExtResource("4_jc12l")
+size = Vector3(0.16, 0.32, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_d3i2w"]
+material = ExtResource("9_wdnpf")
+size = Vector3(0.12, 0.4, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_imrx5"]
+material = ExtResource("9_wdnpf")
+size = Vector3(0.12, 0.36, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8vknw"]
+material = ExtResource("7_0w3ni")
+size = Vector3(0.08, 0.36, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jmrxc"]
+material = ExtResource("7_0w3ni")
+size = Vector3(0.12, 0.44, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_35tm1"]
+material = ExtResource("7_0w3ni")
+size = Vector3(0.12, 0.36, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xt3e6"]
+material = ExtResource("8_wxtjm")
+size = Vector3(0.08, 0.32, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nd1ys"]
+material = ExtResource("9_wdnpf")
+size = Vector3(0.16, 0.44, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lliad"]
+material = ExtResource("4_jc12l")
+size = Vector3(0.12, 0.4, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wbu66"]
+material = ExtResource("7_0w3ni")
+size = Vector3(0.12, 0.32, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7hxcg"]
+material = ExtResource("11_4yhmv")
+size = Vector3(0.16, 0.36, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_b0e3d"]
+material = ExtResource("10_p6lxp")
+size = Vector3(0.12, 0.44, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rqojp"]
+material = ExtResource("10_p6lxp")
+size = Vector3(0.12, 0.32, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sujet"]
+material = ExtResource("9_wdnpf")
+size = Vector3(0.16, 0.36, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_c2ege"]
+material = ExtResource("7_0w3ni")
+size = Vector3(0.08, 0.44, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wa423"]
+material = ExtResource("8_wxtjm")
+size = Vector3(0.12, 0.36, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sc0kj"]
+material = ExtResource("9_wdnpf")
+size = Vector3(0.08, 0.44, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_184q1"]
+material = ExtResource("11_4yhmv")
+size = Vector3(0.08, 0.36, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_l85nl"]
+material = ExtResource("10_p6lxp")
+size = Vector3(0.12, 0.4, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ykwok"]
+material = ExtResource("9_wdnpf")
+size = Vector3(0.16, 0.4, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_230ht"]
+material = ExtResource("9_wdnpf")
+size = Vector3(0.12, 0.44, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6tpgg"]
+material = ExtResource("11_4yhmv")
+size = Vector3(0.08, 0.4, 0.28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lnvdj"]
+size = Vector3(2.5, 2.6, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_r5x47"]
+material = ExtResource("11_4yhmv")
+size = Vector3(0.08, 0.44, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2qjeg"]
+material = ExtResource("11_4yhmv")
+size = Vector3(0.16, 0.4, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lnv0l"]
+material = ExtResource("11_4yhmv")
+size = Vector3(0.08, 0.32, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_modcp"]
+material = ExtResource("8_wxtjm")
+size = Vector3(0.16, 0.44, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hyxre"]
+material = ExtResource("9_wdnpf")
+size = Vector3(0.16, 0.32, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2q8s0"]
+material = ExtResource("8_wxtjm")
+size = Vector3(0.08, 0.4, 0.28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nbptj"]
+size = Vector3(2.5, 2.6, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_w1tcj"]
+material = ExtResource("5_40th6")
+size = Vector3(0.18, 0.03, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_60n4y"]
+material = ExtResource("12_eqfgp")
+size = Vector3(0.08, 0.17, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bl24h"]
+material = ExtResource("13_07bwg")
+size = Vector3(0.05, 0.09, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qs87h"]
+material = ExtResource("2_k4g6m")
+size = Vector3(0.26, 0.08, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_67f4t"]
+material = ExtResource("12_eqfgp")
+size = Vector3(4.4, 0.03, 1.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_o5ikv"]
+material = ExtResource("8_wxtjm")
+size = Vector3(4.1600003, 0.03, 1.66)
+
+[sub_resource type="BoxMesh" id="BoxMesh_eeyay"]
+material = ExtResource("5_40th6")
+size = Vector3(3.6000001, 0.03, 1.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_41lqr"]
+material = ExtResource("8_wxtjm")
+size = Vector3(3.48, 0.03, 0.97999996)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4h4jk"]
+material = ExtResource("1_8rpn3")
+size = Vector3(2, 0.1, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_w1ye6"]
+material = ExtResource("2_k4g6m")
+size = Vector3(1.84, 0.12, 0.73999995)
+
+[sub_resource type="BoxMesh" id="BoxMesh_q0dwu"]
+material = ExtResource("2_k4g6m")
+size = Vector3(0.12, 0.68, 0.12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p8dwr"]
+size = Vector3(2, 1.4, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5rjbj"]
+material = ExtResource("7_0w3ni")
+size = Vector3(0.3, 0.05, 0.36)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lqpgu"]
+material = ExtResource("1_8rpn3")
+size = Vector3(0.46, 0.09, 0.42)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pm11r"]
+material = ExtResource("2_k4g6m")
+size = Vector3(0.08, 0.4, 0.32)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ju6fa"]
+size = Vector3(0.44, 1, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_d8aat"]
+material = ExtResource("11_4yhmv")
+size = Vector3(0.42, 0.11, 0.32)
+
+[sub_resource type="BoxMesh" id="BoxMesh_03d15"]
+material = ExtResource("4_jc12l")
+size = Vector3(0.42, 0.11, 0.32)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rrlb8"]
+material = ExtResource("10_p6lxp")
+size = Vector3(0.42, 0.11, 0.32)
+
+[sub_resource type="BoxMesh" id="BoxMesh_acnbs"]
+material = ExtResource("8_wxtjm")
+size = Vector3(0.42, 0.11, 0.32)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tcbcl"]
+material = ExtResource("5_40th6")
+size = Vector3(0.42, 0.11, 0.32)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xrg10"]
+size = Vector3(0.5, 1.2, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_petew"]
+material = ExtResource("10_p6lxp")
+size = Vector3(0.42000002, 0.42000002, 0.42000002)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8x6up"]
+material = ExtResource("10_p6lxp")
+size = Vector3(0.504, 0.098, 0.504)
+
+[sub_resource type="QuadMesh" id="QuadMesh_4470q"]
+material = ExtResource("14_kau7m")
+size = Vector2(0.53333336, 0.46666667)
+center_offset = Vector3(0, 0.23333333, 0)
+
+[sub_resource type="QuadMesh" id="QuadMesh_ycxsp"]
+material = ExtResource("15_gisik")
+size = Vector2(0.53333336, 0.46666667)
+center_offset = Vector3(0, 0.23333333, 0)
+
+[sub_resource type="QuadMesh" id="QuadMesh_lndre"]
+material = ExtResource("16_dqatn")
+size = Vector2(0.53333336, 0.46666667)
+center_offset = Vector3(0, 0.23333333, 0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x2tfq"]
+material = ExtResource("2_k4g6m")
+size = Vector3(0.4, 0.5, 0.4)
+
+[sub_resource type="SphereMesh" id="SphereMesh_ppjk3"]
+material = ExtResource("4_jc12l")
+radius = 0.32
+height = 0.64
+radial_segments = 12
+rings = 6
+
+[sub_resource type="BoxMesh" id="BoxMesh_nny0j"]
+material = ExtResource("5_40th6")
+size = Vector3(0.76, 0.05, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eriwy"]
+size = Vector3(0.5, 1.4, 0.5)
+
+[node name="Room" type="Node3D" unique_id=1533481201]
+
+[node name="Shell" type="Node3D" parent="." unique_id=1569619779]
+
+[node name="Floor" type="MeshInstance3D" parent="Shell" unique_id=520516654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
+mesh = SubResource("BoxMesh_jixqb")
+
+[node name="Body" type="StaticBody3D" parent="Shell/Floor" unique_id=1505206471]
+
+[node name="Shape" type="CollisionShape3D" parent="Shell/Floor/Body" unique_id=60260337]
+shape = SubResource("BoxShape3D_nq316")
+
+[node name="FloorEdge" type="MeshInstance3D" parent="Shell" unique_id=238475673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 2.92)
+mesh = SubResource("BoxMesh_wtam0")
+
+[node name="Back" type="MeshInstance3D" parent="Shell" unique_id=1877999995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, -2.95)
+mesh = SubResource("BoxMesh_mlghf")
+
+[node name="Body" type="StaticBody3D" parent="Shell/Back" unique_id=2047826756]
+
+[node name="Shape" type="CollisionShape3D" parent="Shell/Back/Body" unique_id=775597319]
+shape = SubResource("BoxShape3D_mgrba")
+
+[node name="Skirting" type="MeshInstance3D" parent="Shell" unique_id=218997929]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, -2.76)
+mesh = SubResource("BoxMesh_otanh")
+
+[node name="Rail" type="MeshInstance3D" parent="Shell" unique_id=575013081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, -2.74)
+mesh = SubResource("BoxMesh_fw8au")
+
+[node name="Top" type="MeshInstance3D" parent="Shell" unique_id=234134952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, -2.85)
+mesh = SubResource("BoxMesh_nhxoh")
+
+[node name="Side" type="MeshInstance3D" parent="Shell" unique_id=298305527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.15, 1.55, 0)
+mesh = SubResource("BoxMesh_vso55")
+
+[node name="Body" type="StaticBody3D" parent="Shell/Side" unique_id=374295065]
+
+[node name="Shape" type="CollisionShape3D" parent="Shell/Side/Body" unique_id=821640244]
+shape = SubResource("BoxShape3D_tfxic")
+
+[node name="SideTop" type="MeshInstance3D" parent="Shell" unique_id=74061731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.15, 3.1, 0)
+mesh = SubResource("BoxMesh_qgod5")
+
+[node name="Post" type="MeshInstance3D" parent="Shell" unique_id=1235697028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.55, -2.7)
+mesh = SubResource("BoxMesh_6tym8")
+
+[node name="Post2" type="MeshInstance3D" parent="Shell" unique_id=1355960602]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 1.55, -2.75)
+mesh = SubResource("BoxMesh_ilrfr")
+
+[node name="Side2" type="MeshInstance3D" parent="Shell" unique_id=1344749485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.15, 1.55, 0)
+mesh = SubResource("BoxMesh_vso55")
+
+[node name="Body" type="StaticBody3D" parent="Shell/Side2" unique_id=1347454223]
+
+[node name="Shape" type="CollisionShape3D" parent="Shell/Side2/Body" unique_id=1131614442]
+shape = SubResource("BoxShape3D_v7plo")
+
+[node name="SideTop2" type="MeshInstance3D" parent="Shell" unique_id=1230901333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.15, 3.1, 0)
+mesh = SubResource("BoxMesh_qgod5")
+
+[node name="Post3" type="MeshInstance3D" parent="Shell" unique_id=683708244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.55, -2.7)
+mesh = SubResource("BoxMesh_6tym8")
+
+[node name="Post4" type="MeshInstance3D" parent="Shell" unique_id=421440712]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 1.55, -2.75)
+mesh = SubResource("BoxMesh_ilrfr")
+
+[node name="Body" type="StaticBody3D" parent="Shell" unique_id=673825944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 3.05)
+
+[node name="Shape" type="CollisionShape3D" parent="Shell/Body" unique_id=2095596793]
+shape = SubResource("BoxShape3D_tc6m1")
+
+[node name="Mat" type="MeshInstance3D" parent="Shell" unique_id=1292991201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 2.4)
+mesh = SubResource("BoxMesh_gb7ma")
+
+[node name="MatEdge" type="MeshInstance3D" parent="Shell" unique_id=1313500611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 2.4)
+mesh = SubResource("BoxMesh_1imtp")
+
+[node name="Glow" type="OmniLight3D" parent="Shell" unique_id=1774065530]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 2.6)
+light_color = Color(0.7490196, 0.9019608, 1, 1)
+light_energy = 0.7
+light_volumetric_fog_energy = 1.6
+omni_range = 2.6
+script = ExtResource("6_m6kom")
+
+[node name="Heart" type="Marker3D" parent="." unique_id=1794290812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3, 0.05, 1.5)
+
+[node name="Furniture" type="Node3D" parent="." unique_id=1555407312]
+
+[node name="Bookcase" type="Node3D" parent="Furniture" unique_id=201717084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, -2.52)
+
+[node name="Backing" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=1790870376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -0.18)
+mesh = SubResource("BoxMesh_kxfdj")
+
+[node name="Side" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=698700651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 1.25, 0)
+mesh = SubResource("BoxMesh_71nyu")
+
+[node name="Side2" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=1685558535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 1.25, 0)
+mesh = SubResource("BoxMesh_71nyu")
+
+[node name="Board" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=1404610352]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("BoxMesh_fi1wi")
+
+[node name="Book" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=775278690]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 0.32, 0.03)
+mesh = SubResource("BoxMesh_coxky")
+
+[node name="Book2" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=545407523]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.915, 0.3, 0.03)
+mesh = SubResource("BoxMesh_035nn")
+
+[node name="Book3" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=2100634069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.645, 0.36, 0.03)
+mesh = SubResource("BoxMesh_sv7a7")
+
+[node name="Book4" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=463603863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.36, 0.03)
+mesh = SubResource("BoxMesh_i3l75")
+
+[node name="Book5" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=2039404504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.435, 0.3, 0.03)
+mesh = SubResource("BoxMesh_snqbc")
+
+[node name="Book6" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=63811784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 0.36, 0.03)
+mesh = SubResource("BoxMesh_j6ikd")
+
+[node name="Book7" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=852415202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.125, 0.36, 0.03)
+mesh = SubResource("BoxMesh_nrn6k")
+
+[node name="Book8" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=996293037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01, 0.34, 0.03)
+mesh = SubResource("BoxMesh_t5jfh")
+
+[node name="Book9" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=1143629102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.165, 0.3, 0.03)
+mesh = SubResource("BoxMesh_goqa1")
+
+[node name="Book10" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=186450422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 0.3, 0.03)
+mesh = SubResource("BoxMesh_fymfg")
+
+[node name="Book11" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=965230464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.495, 0.36, 0.03)
+mesh = SubResource("BoxMesh_0mtka")
+
+[node name="Book12" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=1837243558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.61, 0.36, 0.03)
+mesh = SubResource("BoxMesh_1pig2")
+
+[node name="Book13" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=1150103428]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.745, 0.3, 0.03)
+mesh = SubResource("BoxMesh_t3011")
+
+[node name="Book14" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=212778945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0.32, 0.03)
+mesh = SubResource("BoxMesh_hjdhf")
+
+[node name="Board2" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=416959620]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+mesh = SubResource("BoxMesh_fi1wi")
+
+[node name="Book15" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=802206347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.07, 0.92, 0.03)
+mesh = SubResource("BoxMesh_4mlk4")
+
+[node name="Book16" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=315400782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.955, 0.9, 0.03)
+mesh = SubResource("BoxMesh_5do18")
+
+[node name="Book17" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=591517269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.84, 0.96, 0.03)
+mesh = SubResource("BoxMesh_nrn6k")
+
+[node name="Book18" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=170510707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.725, 0.94, 0.03)
+mesh = SubResource("BoxMesh_pq6km")
+
+[node name="Book19" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=1797628813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.61, 0.9, 0.03)
+mesh = SubResource("BoxMesh_1ld07")
+
+[node name="Book20" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=1312361494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.495, 0.92, 0.03)
+mesh = SubResource("BoxMesh_8ejut")
+
+[node name="Book21" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=458644651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, 0.96, 0.03)
+mesh = SubResource("BoxMesh_j6ikd")
+
+[node name="Book22" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=1901406736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.205, 0.94, 0.03)
+mesh = SubResource("BoxMesh_jc0gt")
+
+[node name="Book23" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=767851356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0.96, 0.03)
+mesh = SubResource("BoxMesh_b0yu8")
+
+[node name="Book24" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=720827361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.94, 0.03)
+mesh = SubResource("BoxMesh_t5jfh")
+
+[node name="Book25" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=1033327930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.355, 0.94, 0.03)
+mesh = SubResource("BoxMesh_jb1dk")
+
+[node name="Book26" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=1230595228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.53, 0.9, 0.03)
+mesh = SubResource("BoxMesh_or4lj")
+
+[node name="Book27" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=801442215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.685, 0.9, 0.03)
+mesh = SubResource("BoxMesh_snqbc")
+
+[node name="Book28" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=660264921]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.84, 0.92, 0.03)
+mesh = SubResource("BoxMesh_bsngx")
+
+[node name="Book29" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=1764403193]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.07, 0.94, 0.03)
+mesh = SubResource("BoxMesh_osfyn")
+
+[node name="Board3" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=1260501477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+mesh = SubResource("BoxMesh_fi1wi")
+
+[node name="Book30" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=1959478254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.09, 1.56, 0.03)
+mesh = SubResource("BoxMesh_1pig2")
+
+[node name="Book31" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=2067359620]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.975, 1.56, 0.03)
+mesh = SubResource("BoxMesh_w32hr")
+
+[node name="Book32" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=175255725]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.685, 1.5, 0.03)
+mesh = SubResource("BoxMesh_goqa1")
+
+[node name="Book33" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=1295086639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.51, 1.56, 0.03)
+mesh = SubResource("BoxMesh_j6ikd")
+
+[node name="Book34" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=992803160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.355, 1.5, 0.03)
+mesh = SubResource("BoxMesh_qqcw2")
+
+[node name="Book35" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=2078131021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.065, 1.56, 0.03)
+mesh = SubResource("BoxMesh_yfo18")
+
+[node name="Book36" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=466539986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, 1.52, 0.03)
+mesh = SubResource("BoxMesh_upjxf")
+
+[node name="Book37" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=1930230421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.185, 1.52, 0.03)
+mesh = SubResource("BoxMesh_4mlk4")
+
+[node name="Book38" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=1439011663]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 1.52, 0.03)
+mesh = SubResource("BoxMesh_6dthd")
+
+[node name="Book39" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=1129669462]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.475, 1.52, 0.03)
+mesh = SubResource("BoxMesh_2t6jk")
+
+[node name="Book40" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=63652176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.59, 1.5, 0.03)
+mesh = SubResource("BoxMesh_snqbc")
+
+[node name="Book41" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=2021705028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.84, 1.54, 0.03)
+mesh = SubResource("BoxMesh_5pt43")
+
+[node name="Book42" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=316709693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.955, 1.5, 0.03)
+mesh = SubResource("BoxMesh_0qlhb")
+
+[node name="Book43" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=1728911065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.07, 1.54, 0.03)
+mesh = SubResource("BoxMesh_d3fg7")
+
+[node name="Board4" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=1154761227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+mesh = SubResource("BoxMesh_fi1wi")
+
+[node name="Book44" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=525431742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.915, 2.12, 0.03)
+mesh = SubResource("BoxMesh_cju65")
+
+[node name="Book45" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=1524289968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 2.16, 0.03)
+mesh = SubResource("BoxMesh_w32hr")
+
+[node name="Book46" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=1963204039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.665, 2.12, 0.03)
+mesh = SubResource("BoxMesh_g6tw5")
+
+[node name="Book47" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=76544602]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53, 2.12, 0.03)
+mesh = SubResource("BoxMesh_g6tw5")
+
+[node name="Book48" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=304270257]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.395, 2.14, 0.03)
+mesh = SubResource("BoxMesh_p8fvr")
+
+[node name="Book49" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=1932819551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.105, 2.14, 0.03)
+mesh = SubResource("BoxMesh_jb1dk")
+
+[node name="Book50" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=1557089788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, 2.14, 0.03)
+mesh = SubResource("BoxMesh_0pul0")
+
+[node name="Book51" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=1185875984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.205, 2.16, 0.03)
+mesh = SubResource("BoxMesh_sv7a7")
+
+[node name="Book52" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=614072646]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.435, 2.1, 0.03)
+mesh = SubResource("BoxMesh_t3011")
+
+[node name="Book53" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=376936393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.61, 2.1, 0.03)
+mesh = SubResource("BoxMesh_goqa1")
+
+[node name="Book54" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=1325034795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.765, 2.1, 0.03)
+mesh = SubResource("BoxMesh_1ld07")
+
+[node name="Book55" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=667055469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.92, 2.16, 0.03)
+mesh = SubResource("BoxMesh_yfo18")
+
+[node name="Board5" type="MeshInstance3D" parent="Furniture/Bookcase" unique_id=948119324]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+mesh = SubResource("BoxMesh_fi1wi")
+
+[node name="Body" type="StaticBody3D" parent="Furniture/Bookcase" unique_id=934678777]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Furniture/Bookcase/Body" unique_id=438928842]
+shape = SubResource("BoxShape3D_dvxa6")
+
+[node name="Bookcase2" type="Node3D" parent="Furniture" unique_id=2072629908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.52)
+
+[node name="Backing" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=1272923732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -0.18)
+mesh = SubResource("BoxMesh_kxfdj")
+
+[node name="Side" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=262705473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 1.25, 0)
+mesh = SubResource("BoxMesh_71nyu")
+
+[node name="Side2" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=2081562511]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 1.25, 0)
+mesh = SubResource("BoxMesh_71nyu")
+
+[node name="Board" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=1410463537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("BoxMesh_fi1wi")
+
+[node name="Book" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=794948618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 0.32, 0.03)
+mesh = SubResource("BoxMesh_fpt1k")
+
+[node name="Book2" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=1044064694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.875, 0.3, 0.03)
+mesh = SubResource("BoxMesh_h1yux")
+
+[node name="Book3" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=661177283]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 0.34, 0.03)
+mesh = SubResource("BoxMesh_d3i2w")
+
+[node name="Book4" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=177580322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.565, 0.36, 0.03)
+mesh = SubResource("BoxMesh_j6ikd")
+
+[node name="Book5" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=341349540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.41, 0.32, 0.03)
+mesh = SubResource("BoxMesh_imrx5")
+
+[node name="Book6" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=1148901514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.295, 0.32, 0.03)
+mesh = SubResource("BoxMesh_8vknw")
+
+[node name="Book7" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=98601805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 0.34, 0.03)
+mesh = SubResource("BoxMesh_d3i2w")
+
+[node name="Book8" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=803283128]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.045, 0.36, 0.03)
+mesh = SubResource("BoxMesh_jmrxc")
+
+[node name="Book9" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=1193252857]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.32, 0.03)
+mesh = SubResource("BoxMesh_35tm1")
+
+[node name="Book10" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=1087578051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.225, 0.32, 0.03)
+mesh = SubResource("BoxMesh_hjdhf")
+
+[node name="Book11" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=609055373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0.34, 0.03)
+mesh = SubResource("BoxMesh_p8fvr")
+
+[node name="Book12" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=2071655887]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.495, 0.3, 0.03)
+mesh = SubResource("BoxMesh_snqbc")
+
+[node name="Book13" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=1303753269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0.32, 0.03)
+mesh = SubResource("BoxMesh_bsngx")
+
+[node name="Book14" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=1985812268]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.805, 0.32, 0.03)
+mesh = SubResource("BoxMesh_35tm1")
+
+[node name="Book15" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=1150062441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.92, 0.32, 0.03)
+mesh = SubResource("BoxMesh_upjxf")
+
+[node name="Book16" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=1837289035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.015, 0.3, 0.03)
+mesh = SubResource("BoxMesh_xt3e6")
+
+[node name="Book17" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=2119334349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 0.36, 0.03)
+mesh = SubResource("BoxMesh_nd1ys")
+
+[node name="Board2" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=1115135978]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+mesh = SubResource("BoxMesh_fi1wi")
+
+[node name="Book18" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=12907093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.07, 0.94, 0.03)
+mesh = SubResource("BoxMesh_lliad")
+
+[node name="Book19" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=1770789230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.915, 0.9, 0.03)
+mesh = SubResource("BoxMesh_h1yux")
+
+[node name="Book20" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=1022105609]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49, 0.9, 0.03)
+mesh = SubResource("BoxMesh_1ld07")
+
+[node name="Book21" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=1194052612]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.375, 0.96, 0.03)
+mesh = SubResource("BoxMesh_sv7a7")
+
+[node name="Book22" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=2083376346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 0.9, 0.03)
+mesh = SubResource("BoxMesh_wbu66")
+
+[node name="Book23" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=507802839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0.92, 0.03)
+mesh = SubResource("BoxMesh_2t6jk")
+
+[node name="Book24" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=1025020906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.085, 0.92, 0.03)
+mesh = SubResource("BoxMesh_7hxcg")
+
+[node name="Book25" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=810985765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26, 0.9, 0.03)
+mesh = SubResource("BoxMesh_or4lj")
+
+[node name="Book26" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=864277793]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.415, 0.96, 0.03)
+mesh = SubResource("BoxMesh_b0e3d")
+
+[node name="Book27" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=278018076]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.53, 0.92, 0.03)
+mesh = SubResource("BoxMesh_upjxf")
+
+[node name="Book28" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=1925704153]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0.9, 0.03)
+mesh = SubResource("BoxMesh_0qlhb")
+
+[node name="Book29" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=1746003723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.975, 0.94, 0.03)
+mesh = SubResource("BoxMesh_jb1dk")
+
+[node name="Book30" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=2086962986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.13, 0.9, 0.03)
+mesh = SubResource("BoxMesh_qqcw2")
+
+[node name="Board3" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=1334071145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+mesh = SubResource("BoxMesh_fi1wi")
+
+[node name="Book31" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=200539772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.07, 1.5, 0.03)
+mesh = SubResource("BoxMesh_rqojp")
+
+[node name="Book32" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=186108515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78, 1.56, 0.03)
+mesh = SubResource("BoxMesh_nd1ys")
+
+[node name="Book33" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=413775106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.605, 1.52, 0.03)
+mesh = SubResource("BoxMesh_sujet")
+
+[node name="Book34" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=949185016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.47, 1.56, 0.03)
+mesh = SubResource("BoxMesh_c2ege")
+
+[node name="Book35" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=83532825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, 1.56, 0.03)
+mesh = SubResource("BoxMesh_0mtka")
+
+[node name="Book36" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=1713841479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.105, 1.56, 0.03)
+mesh = SubResource("BoxMesh_c2ege")
+
+[node name="Book37" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=1000616628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01, 1.52, 0.03)
+mesh = SubResource("BoxMesh_wa423")
+
+[node name="Book38" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=858944755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.145, 1.56, 0.03)
+mesh = SubResource("BoxMesh_b0e3d")
+
+[node name="Book39" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=433431048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.5, 0.03)
+mesh = SubResource("BoxMesh_or4lj")
+
+[node name="Book40" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=1547057652]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.435, 1.56, 0.03)
+mesh = SubResource("BoxMesh_sc0kj")
+
+[node name="Book41" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=1807244686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 1.54, 0.03)
+mesh = SubResource("BoxMesh_p8fvr")
+
+[node name="Book42" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=267836648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.665, 1.56, 0.03)
+mesh = SubResource("BoxMesh_c2ege")
+
+[node name="Book43" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=284140043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78, 1.54, 0.03)
+mesh = SubResource("BoxMesh_lliad")
+
+[node name="Book44" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=1201805763]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.915, 1.52, 0.03)
+mesh = SubResource("BoxMesh_35tm1")
+
+[node name="Board4" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=1773761119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+mesh = SubResource("BoxMesh_fi1wi")
+
+[node name="Book45" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=570684981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.09, 2.12, 0.03)
+mesh = SubResource("BoxMesh_184q1")
+
+[node name="Book46" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=127395301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.84, 2.14, 0.03)
+mesh = SubResource("BoxMesh_l85nl")
+
+[node name="Book47" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=2112135610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.725, 2.12, 0.03)
+mesh = SubResource("BoxMesh_8ejut")
+
+[node name="Book48" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=1963728247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.59, 2.14, 0.03)
+mesh = SubResource("BoxMesh_ykwok")
+
+[node name="Book49" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=1905786736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.455, 2.16, 0.03)
+mesh = SubResource("BoxMesh_sv7a7")
+
+[node name="Book50" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=574687837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 2.14, 0.03)
+mesh = SubResource("BoxMesh_jb1dk")
+
+[node name="Book51" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=2077816388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.165, 2.1, 0.03)
+mesh = SubResource("BoxMesh_snqbc")
+
+[node name="Book52" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=1551263314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 2.12, 0.03)
+mesh = SubResource("BoxMesh_7hxcg")
+
+[node name="Book53" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=1678756448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, 2.12, 0.03)
+mesh = SubResource("BoxMesh_cju65")
+
+[node name="Book54" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=1262158782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, 2.1, 0.03)
+mesh = SubResource("BoxMesh_wbu66")
+
+[node name="Book55" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=480211965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.355, 2.14, 0.03)
+mesh = SubResource("BoxMesh_d3fg7")
+
+[node name="Book56" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=1713390307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49, 2.1, 0.03)
+mesh = SubResource("BoxMesh_fymfg")
+
+[node name="Book57" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=311842971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.645, 2.1, 0.03)
+mesh = SubResource("BoxMesh_qqcw2")
+
+[node name="Book58" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=1730308665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78, 2.16, 0.03)
+mesh = SubResource("BoxMesh_230ht")
+
+[node name="Book59" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=848227903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.935, 2.1, 0.03)
+mesh = SubResource("BoxMesh_or4lj")
+
+[node name="Book60" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=1230632009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.07, 2.14, 0.03)
+mesh = SubResource("BoxMesh_6tpgg")
+
+[node name="Board5" type="MeshInstance3D" parent="Furniture/Bookcase2" unique_id=1957413314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+mesh = SubResource("BoxMesh_fi1wi")
+
+[node name="Body" type="StaticBody3D" parent="Furniture/Bookcase2" unique_id=1002114511]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Furniture/Bookcase2/Body" unique_id=317526578]
+shape = SubResource("BoxShape3D_lnvdj")
+
+[node name="Bookcase3" type="Node3D" parent="Furniture" unique_id=593369342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, -2.52)
+
+[node name="Backing" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=607638036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -0.18)
+mesh = SubResource("BoxMesh_kxfdj")
+
+[node name="Side" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=916483767]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 1.25, 0)
+mesh = SubResource("BoxMesh_71nyu")
+
+[node name="Side2" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=2074477889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 1.25, 0)
+mesh = SubResource("BoxMesh_71nyu")
+
+[node name="Board" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=1386153068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("BoxMesh_fi1wi")
+
+[node name="Book" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=353046277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.07, 0.32, 0.03)
+mesh = SubResource("BoxMesh_4mlk4")
+
+[node name="Book2" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=715659509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.935, 0.34, 0.03)
+mesh = SubResource("BoxMesh_jc0gt")
+
+[node name="Book3" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=155218097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.34, 0.03)
+mesh = SubResource("BoxMesh_p8fvr")
+
+[node name="Book4" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=336209902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.685, 0.36, 0.03)
+mesh = SubResource("BoxMesh_r5x47")
+
+[node name="Book5" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=1382912676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.57, 0.34, 0.03)
+mesh = SubResource("BoxMesh_lliad")
+
+[node name="Book6" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=807936122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.415, 0.34, 0.03)
+mesh = SubResource("BoxMesh_2qjeg")
+
+[node name="Book7" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=1082428770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24, 0.3, 0.03)
+mesh = SubResource("BoxMesh_t3011")
+
+[node name="Book8" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=376364541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.085, 0.3, 0.03)
+mesh = SubResource("BoxMesh_wbu66")
+
+[node name="Book9" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=1373895426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, 0.32, 0.03)
+mesh = SubResource("BoxMesh_7hxcg")
+
+[node name="Book10" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=1800423235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.225, 0.32, 0.03)
+mesh = SubResource("BoxMesh_imrx5")
+
+[node name="Book11" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=1036644866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0.34, 0.03)
+mesh = SubResource("BoxMesh_d3i2w")
+
+[node name="Book12" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=263285477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.495, 0.34, 0.03)
+mesh = SubResource("BoxMesh_l85nl")
+
+[node name="Book13" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=1239734559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.765, 0.34, 0.03)
+mesh = SubResource("BoxMesh_lliad")
+
+[node name="Board2" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=1178233118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+mesh = SubResource("BoxMesh_fi1wi")
+
+[node name="Book14" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=2128486598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.07, 0.94, 0.03)
+mesh = SubResource("BoxMesh_t5jfh")
+
+[node name="Book15" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=1432025510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.955, 0.94, 0.03)
+mesh = SubResource("BoxMesh_5pt43")
+
+[node name="Book16" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=2111848135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.645, 0.96, 0.03)
+mesh = SubResource("BoxMesh_nd1ys")
+
+[node name="Book17" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=457536425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49, 0.96, 0.03)
+mesh = SubResource("BoxMesh_nrn6k")
+
+[node name="Book18" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=734077538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.375, 0.94, 0.03)
+mesh = SubResource("BoxMesh_6tpgg")
+
+[node name="Book19" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=2052531939]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 0.92, 0.03)
+mesh = SubResource("BoxMesh_wa423")
+
+[node name="Book20" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=179127908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.125, 0.9, 0.03)
+mesh = SubResource("BoxMesh_qqcw2")
+
+[node name="Book21" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=702470518]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01, 0.94, 0.03)
+mesh = SubResource("BoxMesh_lliad")
+
+[node name="Book22" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=668659748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, 0.9, 0.03)
+mesh = SubResource("BoxMesh_lnv0l")
+
+[node name="Book23" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=1708515986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.435, 0.92, 0.03)
+mesh = SubResource("BoxMesh_6dthd")
+
+[node name="Book24" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=2000705732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.59, 0.92, 0.03)
+mesh = SubResource("BoxMesh_imrx5")
+
+[node name="Book25" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=710908986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.725, 0.94, 0.03)
+mesh = SubResource("BoxMesh_jc0gt")
+
+[node name="Book26" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=1352921333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.86, 0.94, 0.03)
+mesh = SubResource("BoxMesh_t5jfh")
+
+[node name="Book27" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=1337361404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.975, 0.96, 0.03)
+mesh = SubResource("BoxMesh_sc0kj")
+
+[node name="Board3" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=1808997084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+mesh = SubResource("BoxMesh_fi1wi")
+
+[node name="Book28" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=996354390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.07, 1.56, 0.03)
+mesh = SubResource("BoxMesh_0mtka")
+
+[node name="Book29" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=1959281476]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.935, 1.56, 0.03)
+mesh = SubResource("BoxMesh_w32hr")
+
+[node name="Book30" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=1919868061]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 1.54, 0.03)
+mesh = SubResource("BoxMesh_pq6km")
+
+[node name="Book31" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=884935324]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.705, 1.54, 0.03)
+mesh = SubResource("BoxMesh_d3i2w")
+
+[node name="Book32" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=194709373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.495, 1.54, 0.03)
+mesh = SubResource("BoxMesh_6tpgg")
+
+[node name="Book33" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=456593001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, 1.56, 0.03)
+mesh = SubResource("BoxMesh_modcp")
+
+[node name="Book34" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=1743073453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.225, 1.52, 0.03)
+mesh = SubResource("BoxMesh_upjxf")
+
+[node name="Book35" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=685044974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13, 1.52, 0.03)
+mesh = SubResource("BoxMesh_184q1")
+
+[node name="Book36" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=1661405235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 1.52, 0.03)
+mesh = SubResource("BoxMesh_imrx5")
+
+[node name="Book37" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=205631220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.215, 1.54, 0.03)
+mesh = SubResource("BoxMesh_t5jfh")
+
+[node name="Book38" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=60459792]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 1.5, 0.03)
+mesh = SubResource("BoxMesh_snqbc")
+
+[node name="Book39" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=1161746478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.505, 1.5, 0.03)
+mesh = SubResource("BoxMesh_goqa1")
+
+[node name="Book40" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=1168939945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 1.5, 0.03)
+mesh = SubResource("BoxMesh_hyxre")
+
+[node name="Book41" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=1601122661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.815, 1.54, 0.03)
+mesh = SubResource("BoxMesh_2q8s0")
+
+[node name="Book42" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=2104385066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.93, 1.54, 0.03)
+mesh = SubResource("BoxMesh_jc0gt")
+
+[node name="Book43" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=1278159021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.065, 1.52, 0.03)
+mesh = SubResource("BoxMesh_wa423")
+
+[node name="Board4" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=1840394651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+mesh = SubResource("BoxMesh_fi1wi")
+
+[node name="Book44" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=1244064811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.975, 2.16, 0.03)
+mesh = SubResource("BoxMesh_w32hr")
+
+[node name="Book45" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=686164638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 2.16, 0.03)
+mesh = SubResource("BoxMesh_yfo18")
+
+[node name="Book46" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=312673746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.665, 2.16, 0.03)
+mesh = SubResource("BoxMesh_230ht")
+
+[node name="Book47" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=372741906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.51, 2.1, 0.03)
+mesh = SubResource("BoxMesh_t3011")
+
+[node name="Book48" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=828189085]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.355, 2.12, 0.03)
+mesh = SubResource("BoxMesh_35tm1")
+
+[node name="Book49" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=519417721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, 2.16, 0.03)
+mesh = SubResource("BoxMesh_jmrxc")
+
+[node name="Book50" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=1915087402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.085, 2.1, 0.03)
+mesh = SubResource("BoxMesh_1ld07")
+
+[node name="Book51" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=678659003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 2.1, 0.03)
+mesh = SubResource("BoxMesh_qqcw2")
+
+[node name="Book52" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=867775279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.185, 2.16, 0.03)
+mesh = SubResource("BoxMesh_230ht")
+
+[node name="Book53" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=1213304699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.57, 2.16, 0.03)
+mesh = SubResource("BoxMesh_sc0kj")
+
+[node name="Book54" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=760249820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.705, 2.1, 0.03)
+mesh = SubResource("BoxMesh_h1yux")
+
+[node name="Book55" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=971210079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.86, 2.1, 0.03)
+mesh = SubResource("BoxMesh_wbu66")
+
+[node name="Book56" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=416200295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.015, 2.12, 0.03)
+mesh = SubResource("BoxMesh_6dthd")
+
+[node name="Board5" type="MeshInstance3D" parent="Furniture/Bookcase3" unique_id=639096535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+mesh = SubResource("BoxMesh_fi1wi")
+
+[node name="Body" type="StaticBody3D" parent="Furniture/Bookcase3" unique_id=1422697221]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Furniture/Bookcase3/Body" unique_id=763756364]
+shape = SubResource("BoxShape3D_nbptj")
+
+[node name="Candle" type="Node3D" parent="Furniture" unique_id=1520779878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 1.5, -2.6)
+
+[node name="Dish" type="MeshInstance3D" parent="Furniture/Candle" unique_id=175481501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+mesh = SubResource("BoxMesh_w1tcj")
+
+[node name="Wax" type="MeshInstance3D" parent="Furniture/Candle" unique_id=879190527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
+mesh = SubResource("BoxMesh_60n4y")
+
+[node name="Flame" type="MeshInstance3D" parent="Furniture/Candle" unique_id=1095170536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0)
+mesh = SubResource("BoxMesh_bl24h")
+
+[node name="Glow" type="OmniLight3D" parent="Furniture/Candle" unique_id=1400672075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0.15)
+light_color = Color(1, 0.7058824, 0.36862746, 1)
+light_energy = 1.2
+light_volumetric_fog_energy = 1.6
+omni_range = 3.0
+script = ExtResource("6_m6kom")
+
+[node name="Bracket" type="MeshInstance3D" parent="Furniture" unique_id=184318710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 1.46, -2.62)
+mesh = SubResource("BoxMesh_qs87h")
+
+[node name="Candle2" type="Node3D" parent="Furniture" unique_id=662836248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.5, -2.6)
+
+[node name="Dish" type="MeshInstance3D" parent="Furniture/Candle2" unique_id=364412513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+mesh = SubResource("BoxMesh_w1tcj")
+
+[node name="Wax" type="MeshInstance3D" parent="Furniture/Candle2" unique_id=815838494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
+mesh = SubResource("BoxMesh_60n4y")
+
+[node name="Flame" type="MeshInstance3D" parent="Furniture/Candle2" unique_id=1059677117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0)
+mesh = SubResource("BoxMesh_bl24h")
+
+[node name="Glow" type="OmniLight3D" parent="Furniture/Candle2" unique_id=46924928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0.15)
+light_color = Color(1, 0.7058824, 0.36862746, 1)
+light_energy = 1.2
+light_volumetric_fog_energy = 1.6
+omni_range = 3.0
+script = ExtResource("6_m6kom")
+
+[node name="Bracket2" type="MeshInstance3D" parent="Furniture" unique_id=757481473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.46, -2.62)
+mesh = SubResource("BoxMesh_qs87h")
+
+[node name="Rug" type="MeshInstance3D" parent="Furniture" unique_id=1472707332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.012, 0.1)
+mesh = SubResource("BoxMesh_67f4t")
+
+[node name="Rug2" type="MeshInstance3D" parent="Furniture" unique_id=1534568645]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.02, 0.1)
+mesh = SubResource("BoxMesh_o5ikv")
+
+[node name="Rug3" type="MeshInstance3D" parent="Furniture" unique_id=1394116912]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.028, 0.1)
+mesh = SubResource("BoxMesh_eeyay")
+
+[node name="Rug4" type="MeshInstance3D" parent="Furniture" unique_id=266035390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.034, 0.1)
+mesh = SubResource("BoxMesh_41lqr")
+
+[node name="Table" type="Node3D" parent="Furniture" unique_id=1924142737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0, -0.2)
+
+[node name="Top" type="MeshInstance3D" parent="Furniture/Table" unique_id=1459860157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+mesh = SubResource("BoxMesh_4h4jk")
+
+[node name="Apron" type="MeshInstance3D" parent="Furniture/Table" unique_id=1084344277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
+mesh = SubResource("BoxMesh_w1ye6")
+
+[node name="Leg" type="MeshInstance3D" parent="Furniture/Table" unique_id=1185921146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.88, 0.34, -0.32999998)
+mesh = SubResource("BoxMesh_q0dwu")
+
+[node name="Leg2" type="MeshInstance3D" parent="Furniture/Table" unique_id=1496460783]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.88, 0.34, 0.32999998)
+mesh = SubResource("BoxMesh_q0dwu")
+
+[node name="Leg3" type="MeshInstance3D" parent="Furniture/Table" unique_id=1575546651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.88, 0.34, -0.32999998)
+mesh = SubResource("BoxMesh_q0dwu")
+
+[node name="Leg4" type="MeshInstance3D" parent="Furniture/Table" unique_id=1119737925]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.88, 0.34, 0.32999998)
+mesh = SubResource("BoxMesh_q0dwu")
+
+[node name="Body" type="StaticBody3D" parent="Furniture/Table" unique_id=410664164]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Furniture/Table/Body" unique_id=832873424]
+shape = SubResource("BoxShape3D_p8dwr")
+
+[node name="Candle3" type="Node3D" parent="Furniture" unique_id=687515017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.77, -0.3)
+
+[node name="Dish" type="MeshInstance3D" parent="Furniture/Candle3" unique_id=386073538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+mesh = SubResource("BoxMesh_w1tcj")
+
+[node name="Wax" type="MeshInstance3D" parent="Furniture/Candle3" unique_id=205115104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
+mesh = SubResource("BoxMesh_60n4y")
+
+[node name="Flame" type="MeshInstance3D" parent="Furniture/Candle3" unique_id=857222356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0)
+mesh = SubResource("BoxMesh_bl24h")
+
+[node name="Glow" type="OmniLight3D" parent="Furniture/Candle3" unique_id=284195548]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0.15)
+light_color = Color(1, 0.7058824, 0.36862746, 1)
+light_energy = 1.4
+light_volumetric_fog_energy = 1.6
+omni_range = 3.0
+script = ExtResource("6_m6kom")
+
+[node name="Page" type="MeshInstance3D" parent="Furniture" unique_id=456821838]
+transform = Transform3D(0.99254614, -0.12186935, 0, 0.12186935, 0.99254614, 0, 0, 0, 1, -0.56, 0.8, -0.15)
+mesh = SubResource("BoxMesh_5rjbj")
+
+[node name="Page2" type="MeshInstance3D" parent="Furniture" unique_id=1745890996]
+transform = Transform3D(0.99254614, 0.12186935, 0, -0.12186935, 0.99254614, 0, 0, 0, 1, -0.27, 0.8, -0.15)
+mesh = SubResource("BoxMesh_5rjbj")
+
+[node name="Stool" type="Node3D" parent="Furniture" unique_id=1826040043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0, 0.75)
+
+[node name="Seat" type="MeshInstance3D" parent="Furniture/Stool" unique_id=581452662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+mesh = SubResource("BoxMesh_lqpgu")
+
+[node name="Leg" type="MeshInstance3D" parent="Furniture/Stool" unique_id=1982385582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, 0.2, 0)
+mesh = SubResource("BoxMesh_pm11r")
+
+[node name="Leg2" type="MeshInstance3D" parent="Furniture/Stool" unique_id=1534300579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 0.2, 0)
+mesh = SubResource("BoxMesh_pm11r")
+
+[node name="Body" type="StaticBody3D" parent="Furniture/Stool" unique_id=1079487892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Furniture/Stool/Body" unique_id=240607320]
+shape = SubResource("BoxShape3D_ju6fa")
+
+[node name="Pile" type="MeshInstance3D" parent="Furniture" unique_id=750650735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.06, 0.9)
+mesh = SubResource("BoxMesh_d8aat")
+
+[node name="Pile2" type="MeshInstance3D" parent="Furniture" unique_id=466913355]
+transform = Transform3D(0.9563048, 0, 0.2923717, 0, 1, 0, -0.2923717, 0, 0.9563048, -4.2, 0.17, 0.9)
+mesh = SubResource("BoxMesh_03d15")
+
+[node name="Pile3" type="MeshInstance3D" parent="Furniture" unique_id=2013429538]
+transform = Transform3D(0.8290376, 0, 0.5591929, 0, 1, 0, -0.5591929, 0, 0.8290376, -4.2, 0.28, 0.9)
+mesh = SubResource("BoxMesh_rrlb8")
+
+[node name="Pile4" type="MeshInstance3D" parent="Furniture" unique_id=187627219]
+transform = Transform3D(0.62932044, 0, 0.7771459, 0, 1, 0, -0.7771459, 0, 0.62932044, -4.2, 0.39, 0.9)
+mesh = SubResource("BoxMesh_acnbs")
+
+[node name="Pile5" type="MeshInstance3D" parent="Furniture" unique_id=2036136711]
+transform = Transform3D(0.37460664, 0, 0.92718387, 0, 1, 0, -0.92718387, 0, 0.37460664, -4.2, 0.5, 0.9)
+mesh = SubResource("BoxMesh_tcbcl")
+
+[node name="Body" type="StaticBody3D" parent="Furniture" unique_id=1968199995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.6, 0.9)
+
+[node name="Shape" type="CollisionShape3D" parent="Furniture/Body" unique_id=1631335841]
+shape = SubResource("BoxShape3D_xrg10")
+
+[node name="Pot" type="Node3D" parent="Furniture" unique_id=1966081627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 2.1)
+
+[node name="Clay" type="MeshInstance3D" parent="Furniture/Pot" unique_id=788453197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0)
+mesh = SubResource("BoxMesh_petew")
+
+[node name="Lip" type="MeshInstance3D" parent="Furniture/Pot" unique_id=1315275484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+mesh = SubResource("BoxMesh_8x6up")
+
+[node name="Tuft3" type="MeshInstance3D" parent="Furniture/Pot" unique_id=1071489589]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.42, 0)
+cast_shadow = 2
+mesh = SubResource("QuadMesh_4470q")
+
+[node name="Tuft4" type="MeshInstance3D" parent="Furniture/Pot" unique_id=195164562]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.42, 0.02)
+cast_shadow = 2
+mesh = SubResource("QuadMesh_ycxsp")
+
+[node name="Tuft5" type="MeshInstance3D" parent="Furniture/Pot" unique_id=1248634189]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.42, 0.04)
+cast_shadow = 2
+mesh = SubResource("QuadMesh_lndre")
+
+[node name="Globe" type="Node3D" parent="Furniture" unique_id=480134013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, -0.6)
+
+[node name="Stand" type="MeshInstance3D" parent="Furniture/Globe" unique_id=1078379105]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+mesh = SubResource("BoxMesh_x2tfq")
+
+[node name="Ball" type="MeshInstance3D" parent="Furniture/Globe" unique_id=147698445]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
+mesh = SubResource("SphereMesh_ppjk3")
+
+[node name="Ring" type="MeshInstance3D" parent="Furniture/Globe" unique_id=1297571645]
+transform = Transform3D(0.92718387, -0.37460658, 0, 0.37460658, 0.92718387, 0, 0, 0, 1, 0, 0.88, 0)
+mesh = SubResource("BoxMesh_nny0j")
+
+[node name="Body" type="StaticBody3D" parent="Furniture/Globe" unique_id=1325180483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Furniture/Globe/Body" unique_id=1558597256]
+shape = SubResource("BoxShape3D_eriwy")

@@ -19,6 +19,7 @@
 [ext_resource type="Material" path="res://materials/tuft_3.tres" id="17_3l05q"]
 [ext_resource type="Script" path="res://scripts/floating_crystal.gd" id="18_x28ej"]
 [ext_resource type="Material" path="res://materials/crystal.tres" id="19_1jxku"]
+[ext_resource type="Script" path="res://scripts/abstraction/abstract_bridge.gd" id="90_bridge"]
 [ext_resource type="Script" path="res://scripts/abstraction/abstract_crystal.gd" id="20_1dgkn"]
 [ext_resource type="Script" path="res://scripts/abstraction/abstract_lamp.gd" id="21_e68xj"]
 [ext_resource type="Material" path="res://materials/iron.tres" id="22_5hglh"]
@@ -2949,6 +2950,10 @@ mesh = SubResource("QuadMesh_edwmm")
 
 [node name="Bridge" type="Node3D" parent="." unique_id=665212062]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.05, 0, 0.7)
+script = ExtResource("90_bridge")
+title = "Puente"
+reach_center = Vector3(0, 0.4, 0)
+reach_size = Vector3(4.2, 1.2, 2)
 
 [node name="Deck" type="MeshInstance3D" parent="Bridge" unique_id=1516324598]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
